@@ -68,13 +68,16 @@ const { variant = 'deal-summary', bookOpens, id, flush = false } = Astro.props;
 </section>
 
 <script>
-  // Demo forms: show the confirmation in place of the form. Nothing is sent.
-  document.querySelectorAll<HTMLElement>('[data-cta-box]').forEach((box) => {
-    const form = box.querySelector('form');
-    form?.addEventListener('submit', (e) => {
-      e.preventDefault();
-      box.querySelector<HTMLElement>('[data-cta-form]')!.hidden = true;
-      box.querySelector<HTMLElement>('[data-cta-done]')!.hidden = false;
+  // Runs on every page view (page transitions swap the page without a full reload)
+  document.addEventListener('astro:page-load', () => {
+    // Demo forms: show the confirmation in place of the form. Nothing is sent.
+    document.querySelectorAll<HTMLElement>('[data-cta-box]').forEach((box) => {
+      const form = box.querySelector('form');
+      form?.addEventListener('submit', (e) => {
+        e.preventDefault();
+        box.querySelector<HTMLElement>('[data-cta-form]')!.hidden = true;
+        box.querySelector<HTMLElement>('[data-cta-done]')!.hidden = false;
+      });
     });
   });
 </script>

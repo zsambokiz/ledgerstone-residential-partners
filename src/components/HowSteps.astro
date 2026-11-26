@@ -69,19 +69,22 @@ const simple = variant === 'simple';
 </section>
 
 <script>
-  // One step open at a time: hover (pointer devices) or click/tap opens it.
-  document.querySelectorAll<HTMLElement>('[data-hw]').forEach((list) => {
-    const rows = [...list.children] as HTMLElement[];
-    const open = (row: HTMLElement) => {
+  // Runs on every page view (page transitions swap the page without a full reload)
+  document.addEventListener('astro:page-load', () => {
+    // One step open at a time: hover (pointer devices) or click/tap opens it.
+    document.querySelectorAll<HTMLElement>('[data-hw]').forEach((list) => {
+      const rows = [...list.children] as HTMLElement[];
+      const open = (row: HTMLElement) => {
+        rows.forEach((r) => {
+          const on = r === row;
+          r.classList.toggle('hw-on', on);
+          r.querySelector('.hw-t')?.setAttribute('aria-expanded', String(on));
+        });
+      };
       rows.forEach((r) => {
-        const on = r === row;
-        r.classList.toggle('hw-on', on);
-        r.querySelector('.hw-t')?.setAttribute('aria-expanded', String(on));
+        r.addEventListener('mouseenter', () => open(r));
+        r.addEventListener('click', () => open(r));
       });
-    };
-    rows.forEach((r) => {
-      r.addEventListener('mouseenter', () => open(r));
-      r.addEventListener('click', () => open(r));
     });
   });
 </script>

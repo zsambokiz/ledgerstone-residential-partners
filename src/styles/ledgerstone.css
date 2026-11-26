@@ -139,3 +139,12 @@ dialog.mdl::backdrop {
     --b: 24px;
   }
 }
+
+/* Page transitions (Astro ClientRouter / View Transitions API), as on zoltanzsamboki.dev.
+   Astro turns these off for visitors who ask for reduced motion. */
+::view-transition-group(*),
+::view-transition-old(*),
+::view-transition-new(*) {
+  animation-duration: 0.6s;
+  animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}

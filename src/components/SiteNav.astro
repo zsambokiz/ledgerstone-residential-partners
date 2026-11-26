@@ -48,48 +48,54 @@ const investCurrent = current === 'offering' || current === 'how';
 </header>
 
 <script>
-  document.querySelectorAll<HTMLElement>('[data-site-nav]').forEach((bar) => {
-    const ddBtn = bar.querySelector<HTMLButtonElement>('[data-dd-btn]');
-    const dd = bar.querySelector<HTMLElement>('.v3-dd');
-    const menuBtn = bar.querySelector<HTMLButtonElement>('[data-menu-btn]');
+  // Runs on every page view (page transitions swap the page without a full reload)
+  document.addEventListener('astro:page-load', () => {
+    // Listeners on document outlive the page; drop them when the next page swaps in
+    const ac = new AbortController();
+    document.addEventListener('astro:before-swap', () => ac.abort(), { once: true });
+    document.querySelectorAll<HTMLElement>('[data-site-nav]').forEach((bar) => {
+      const ddBtn = bar.querySelector<HTMLButtonElement>('[data-dd-btn]');
+      const dd = bar.querySelector<HTMLElement>('.v3-dd');
+      const menuBtn = bar.querySelector<HTMLButtonElement>('[data-menu-btn]');
 
-    const setDd = (open: boolean) => {
-      if (!ddBtn || !dd) return;
-      ddBtn.setAttribute('aria-expanded', String(open));
-      dd.hidden = !open;
-    };
-    const setMenu = (open: boolean) => {
-      bar.classList.toggle('v3-bar-open', open);
-      menuBtn?.setAttribute('aria-expanded', String(open));
-      if (menuBtn) menuBtn.textContent = open ? 'Close' : 'Menu';
-    };
+      const setDd = (open: boolean) => {
+        if (!ddBtn || !dd) return;
+        ddBtn.setAttribute('aria-expanded', String(open));
+        dd.hidden = !open;
+      };
+      const setMenu = (open: boolean) => {
+        bar.classList.toggle('v3-bar-open', open);
+        menuBtn?.setAttribute('aria-expanded', String(open));
+        if (menuBtn) menuBtn.textContent = open ? 'Close' : 'Menu';
+      };
 
-    ddBtn?.addEventListener('click', (e) => {
-      e.stopPropagation();
-      setDd(ddBtn.getAttribute('aria-expanded') !== 'true');
-    });
-    menuBtn?.addEventListener('click', () => setMenu(!bar.classList.contains('v3-bar-open')));
+      ddBtn?.addEventListener('click', (e) => {
+        e.stopPropagation();
+        setDd(ddBtn.getAttribute('aria-expanded') !== 'true');
+      });
+      menuBtn?.addEventListener('click', () => setMenu(!bar.classList.contains('v3-bar-open')));
 
-    // Close on outside click or Escape
-    document.addEventListener('click', (e) => {
-      if (dd && !dd.hidden && !(e.target as Element).closest?.('.nav-dd-item')) setDd(false);
+      // Close on outside click or Escape
+      document.addEventListener('click', (e) => {
+        if (dd && !dd.hidden && !(e.target as Element).closest?.('.nav-dd-item')) setDd(false);
+      }, { signal: ac.signal });
+      document.addEventListener('keydown', (e) => {
+        if (e.key !== 'Escape') return;
+        if (dd && !dd.hidden) {
+          setDd(false);
+          ddBtn?.focus();
+        } else if (bar.classList.contains('v3-bar-open')) {
+          setMenu(false);
+          menuBtn?.focus();
+        }
+      }, { signal: ac.signal });
+      // Following a link closes everything
+      bar.querySelectorAll('a').forEach((a) =>
+        a.addEventListener('click', () => {
+          setDd(false);
+          setMenu(false);
+        }),
+      );
     });
-    document.addEventListener('keydown', (e) => {
-      if (e.key !== 'Escape') return;
-      if (dd && !dd.hidden) {
-        setDd(false);
-        ddBtn?.focus();
-      } else if (bar.classList.contains('v3-bar-open')) {
-        setMenu(false);
-        menuBtn?.focus();
-      }
-    });
-    // Following a link closes everything
-    bar.querySelectorAll('a').forEach((a) =>
-      a.addEventListener('click', () => {
-        setDd(false);
-        setMenu(false);
-      }),
-    );
   });
 </script>

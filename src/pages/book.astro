@@ -143,63 +143,66 @@ const chips = (from: number, to: number) => slots.slice(from, to).map((t, k) => 
 </Layout>
 
 <script>
-  type Person = { name: string; role: string; av: string; mark: string; first: string };
-  const root = document.querySelector<HTMLElement>('[data-book]');
-  if (root) {
-    const people: Person[] = JSON.parse(root.dataset.people!);
-    const days: [number, string][] = JSON.parse(root.dataset.days!);
-    const slots: string[] = JSON.parse(root.dataset.slots!);
-    // ?with=daniel | elena | any preselects the partner (from "Book a call with ..." on Home and Team)
-    const withParam = new URLSearchParams(location.search).get('with');
-    const who = Math.max(0, ['daniel', 'elena', 'any'].indexOf(withParam ?? ''));
-    const s = { step: 'time', day: 0, slot: 5, who };
-    const order = ['time', 'details', 'done'];
+  // Runs on every page view (page transitions swap the page without a full reload)
+  document.addEventListener('astro:page-load', () => {
+    type Person = { name: string; role: string; av: string; mark: string; first: string };
+    const root = document.querySelector<HTMLElement>('[data-book]');
+    if (root) {
+      const people: Person[] = JSON.parse(root.dataset.people!);
+      const days: [number, string][] = JSON.parse(root.dataset.days!);
+      const slots: string[] = JSON.parse(root.dataset.slots!);
+      // ?with=daniel | elena | any preselects the partner (from "Book a call with ..." on Home and Team)
+      const withParam = new URLSearchParams(location.search).get('with');
+      const who = Math.max(0, ['daniel', 'elena', 'any'].indexOf(withParam ?? ''));
+      const s = { step: 'time', day: 0, slot: 5, who };
+      const order = ['time', 'details', 'done'];
 
-    const pick = (sel: string, attr: string, i: number) =>
-      root.querySelectorAll<HTMLElement>(sel).forEach((b) => {
-        const on = Number(b.dataset[attr]) === i;
-        b.classList.toggle('sel', on);
-        b.setAttribute('aria-pressed', String(on));
-      });
+      const pick = (sel: string, attr: string, i: number) =>
+        root.querySelectorAll<HTMLElement>(sel).forEach((b) => {
+          const on = Number(b.dataset[attr]) === i;
+          b.classList.toggle('sel', on);
+          b.setAttribute('aria-pressed', String(on));
+        });
 
-    const render = () => {
-      const idx = order.indexOf(s.step);
-      root.querySelectorAll<HTMLElement>('[data-step]').forEach((el) => (el.hidden = el.dataset.step !== s.step));
-      root.querySelectorAll<HTMLElement>('.bp-steps li').forEach((li, i) => {
-        li.className = i === idx ? 'on' : i < idx ? 'done' : '';
-        li.querySelector('button')?.setAttribute('aria-current', i === idx ? 'step' : 'false');
-      });
-      pick('[data-who]', 'who', s.who);
-      pick('[data-day]', 'day', s.day);
-      pick('[data-slot]', 'slot', s.slot);
-      const [d, w] = days[s.day];
-      const p = people[s.who];
-      const when = `${w} ${d} December, ${slots[s.slot]} ET`;
-      root.querySelectorAll('[data-when]').forEach((el) => (el.textContent = when));
-      root.querySelectorAll('[data-who-name]').forEach((el) => (el.textContent = p.name));
-      root.querySelectorAll('[data-who-role]').forEach((el) => (el.textContent = p.role));
-      root.querySelectorAll('[data-who-first]').forEach((el) => (el.textContent = p.first));
-      const av = root.querySelector<HTMLElement>('[data-who-av]')!;
-      av.className = p.av;
-      av.textContent = p.mark;
-      root.querySelector('[data-ref]')!.textContent = 'LS-1226-' + String(1000 + d * 37 + s.slot * 11).slice(-4);
-    };
+      const render = () => {
+        const idx = order.indexOf(s.step);
+        root.querySelectorAll<HTMLElement>('[data-step]').forEach((el) => (el.hidden = el.dataset.step !== s.step));
+        root.querySelectorAll<HTMLElement>('.bp-steps li').forEach((li, i) => {
+          li.className = i === idx ? 'on' : i < idx ? 'done' : '';
+          li.querySelector('button')?.setAttribute('aria-current', i === idx ? 'step' : 'false');
+        });
+        pick('[data-who]', 'who', s.who);
+        pick('[data-day]', 'day', s.day);
+        pick('[data-slot]', 'slot', s.slot);
+        const [d, w] = days[s.day];
+        const p = people[s.who];
+        const when = `${w} ${d} December, ${slots[s.slot]} ET`;
+        root.querySelectorAll('[data-when]').forEach((el) => (el.textContent = when));
+        root.querySelectorAll('[data-who-name]').forEach((el) => (el.textContent = p.name));
+        root.querySelectorAll('[data-who-role]').forEach((el) => (el.textContent = p.role));
+        root.querySelectorAll('[data-who-first]').forEach((el) => (el.textContent = p.first));
+        const av = root.querySelector<HTMLElement>('[data-who-av]')!;
+        av.className = p.av;
+        av.textContent = p.mark;
+        root.querySelector('[data-ref]')!.textContent = 'LS-1226-' + String(1000 + d * 37 + s.slot * 11).slice(-4);
+      };
 
-    root.addEventListener('click', (e) => {
-      const t = (e.target as Element).closest<HTMLElement>('[data-go],[data-who],[data-day],[data-slot]');
-      if (!t) return;
-      if (t.dataset.go) {
-        s.step = t.dataset.go;
+      root.addEventListener('click', (e) => {
+        const t = (e.target as Element).closest<HTMLElement>('[data-go],[data-who],[data-day],[data-slot]');
+        if (!t) return;
+        if (t.dataset.go) {
+          s.step = t.dataset.go;
+          render();
+          root.querySelector('.bp-top')?.scrollIntoView({ block: 'start' });
+          return;
+        }
+        if (t.dataset.who !== undefined) s.who = Number(t.dataset.who);
+        if (t.dataset.day !== undefined) s.day = Number(t.dataset.day);
+        if (t.dataset.slot !== undefined) s.slot = Number(t.dataset.slot);
         render();
-        root.querySelector('.bp-top')?.scrollIntoView({ block: 'start' });
-        return;
-      }
-      if (t.dataset.who !== undefined) s.who = Number(t.dataset.who);
-      if (t.dataset.day !== undefined) s.day = Number(t.dataset.day);
-      if (t.dataset.slot !== undefined) s.slot = Number(t.dataset.slot);
+      });
+      root.querySelector('[data-details-form]')?.addEventListener('submit', (e) => e.preventDefault());
       render();
-    });
-    root.querySelector('[data-details-form]')?.addEventListener('submit', (e) => e.preventDefault());
-    render();
-  }
+    }
+  });
 </script>

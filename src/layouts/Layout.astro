@@ -2,6 +2,7 @@
 import '../styles/global.css';
 import '../styles/ledgerstone.css';
 import '../styles/site.css';
+import { ClientRouter } from 'astro:transitions';
 
 interface Props {
   title?: string;
@@ -32,6 +33,25 @@ const {
     />
     <title>{title}</title>
     {description && <meta name="description" content={description} />}
+    <slot name="head" />
+    <!-- Page transitions between pages (same setup as zoltanzsamboki.dev) -->
+    <ClientRouter />
+    <script is:inline>
+      // A page transition replaces the <html> classes with the new page's.
+      // Carry over the ones set at runtime: Lenis smooth scroll and "loader already played".
+      if (!window.__lsKeepClasses) {
+        window.__lsKeepClasses = true;
+        document.addEventListener('astro:before-swap', (e) => {
+          const next = e.newDocument.documentElement.classList;
+          document.documentElement.classList.forEach((c) => {
+            if (c.startsWith('lenis') || c === 'ld-skip') next.add(c);
+          });
+          try {
+            if (sessionStorage.getItem('ls-loader-played') === '1') next.add('ld-skip');
+          } catch (err) {}
+        });
+      }
+    </script>
   </head>
   <body class:list={[bodyClass, 'antialiased']}>
     <slot />
@@ -51,5 +71,12 @@ const {
       anchors: { offset: -24 },
     });
     (window as Window & { lenis?: Lenis }).lenis = lenis;
+
+    // After a page transition: measure the new page and start at the top (or at #hash)
+    document.addEventListener('astro:after-swap', () => {
+      lenis.resize();
+      const target = location.hash && document.getElementById(decodeURIComponent(location.hash.slice(1)));
+      lenis.scrollTo(target instanceof HTMLElement ? target : 0, { immediate: true, force: true, offset: target ? -24 : 0 });
+    });
   }
 </script>

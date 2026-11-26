@@ -4,9 +4,15 @@
  *
  * Timeline, plays once:
  *   0.00–0.54s  wordmark + tagline fade up, line draws (0.27–0.99s)
- *   1.08–1.71s  navy veil lifts away in three steps
- *   1.35–1.98s  hero heading and button rise in (see .ld-rise in index.astro)
- *   1.17–2.34s  hero photo settles from a slight zoom (.ld-zoom)
+ *   0.95–1.30s  wordmark + tagline fade out upwards
+ *   1.05–1.76s  navy veil lifts away in three columns (right, middle, left)
+ *   1.35–2.25s  hero heading and button rise in (see .ld-rise in index.astro)
+ *   1.17–2.77s  hero photo settles from a slight zoom (.ld-zoom)
+ *
+ * Smoothness: everything animates only transform and opacity, so it runs on the
+ * GPU compositor and stays smooth even while the page is still loading. The whole
+ * timeline waits (max 0.6s) for the wordmark fonts, so the text never jumps when
+ * the web font swaps in.
  *
  * It plays on the first homepage load of a browser session only, and never
  * for visitors who ask for reduced motion.
@@ -14,52 +20,109 @@
 ---
 
 <script is:inline>
-  // Runs before the veil paints: skip the loader if it already played this session.
-  try {
-    if (sessionStorage.getItem('ls-loader-played') === '1') document.documentElement.classList.add('ld-skip');
-  } catch (e) {}
+  // Runs before the veil paints: skip the loader if it already played this session,
+  // otherwise hold the timeline until the wordmark fonts are ready.
+  (function () {
+    var html = document.documentElement;
+    try {
+      if (sessionStorage.getItem('ls-loader-played') === '1') {
+        html.classList.add('ld-skip');
+        return;
+      }
+    } catch (e) {}
+    if (!document.fonts || !document.fonts.load) return;
+    html.classList.add('ld-hold');
+    var go = function () {
+      html.classList.remove('ld-hold');
+    };
+    Promise.race([
+      Promise.all([
+        document.fonts.load('300 1em Newsreader'),
+        document.fonts.load('italic 300 1em Newsreader'),
+        document.fonts.load('400 1em "IBM Plex Mono"'),
+      ]),
+      new Promise(function (r) {
+        setTimeout(r, 600);
+      }),
+    ]).then(go, go);
+  })();
 </script>
 
 <div class="ld-veil" role="status" aria-label="Loading" data-loader>
-  <div class="ld-mark">Ledgerstone <em>Residential</em></div>
-  <div class="ld-line"></div>
-  <div class="ld-tag">Real assets. Open books.</div>
+  <div class="ld-cols" aria-hidden="true">
+    <span class="ld-col ld-c1"></span>
+    <span class="ld-col ld-c2"></span>
+    <span class="ld-col ld-c3"></span>
+  </div>
+  <div class="ld-content">
+    <div class="ld-mark">Ledgerstone <em>Residential</em></div>
+    <div class="ld-line"></div>
+    <div class="ld-tag">Real assets. Open books.</div>
+  </div>
 </div>
 
 <script>
-  const veil = document.querySelector<HTMLElement>('[data-loader]');
-  const done = () => {
-    try {
-      sessionStorage.setItem('ls-loader-played', '1');
-    } catch (e) {}
-    veil?.remove();
-  };
-  if (!veil || getComputedStyle(veil).display === 'none') {
-    done();
-  } else {
-    // The veil's own lift animation is the last thing it does
-    veil.addEventListener('animationend', (e) => {
-      if (e.target === veil) done();
-    });
+  // Runs on every page view (page transitions swap the page without a full reload)
+  document.addEventListener('astro:page-load', () => {
+    const veil = document.querySelector<HTMLElement>('[data-loader]');
+    if (!veil) return;
+    const done = () => {
+      try {
+        sessionStorage.setItem('ls-loader-played', '1');
+      } catch (e) {}
+      veil.remove();
+    };
+    if (getComputedStyle(veil).display === 'none') {
+      done();
+      return;
+    }
+    // The left column is the last thing to lift
+    veil.querySelector('.ld-c1')?.addEventListener('animationend', done, { once: true });
     // Fallback in case animation events don't fire (e.g. background tab)
-    setTimeout(done, 3000);
-  }
+    setTimeout(done, 4000);
+  });
 </script>
 
 <style is:global>
   .ld-veil {
-    --ld-loop: 4.5s;
     position: fixed;
     inset: 0;
     z-index: 100;
-    background-color: var(--bg-dark);
     display: flex;
-    flex-direction: column;
     align-items: center;
     justify-content: center;
     padding: 0 var(--space-4);
     text-align: center;
-    animation: ld-lift var(--ld-loop) cubic-bezier(0.76, 0, 0.24, 1) 1 both;
+    pointer-events: none;
+  }
+
+  /* The navy veil: three columns (0–40%, 40–70%, 70–100%) that slide up, right one first */
+  .ld-cols {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+  }
+  .ld-col {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    background-color: var(--bg-dark);
+    will-change: transform;
+    backface-visibility: hidden;
+    animation: ld-lift 0.55s cubic-bezier(0.76, 0, 0.24, 1) both;
+  }
+  /* Each column overlaps the next by 1px so no seam shows while they move */
+  .ld-c1 { left: 0; width: calc(40% + 1px); animation-delay: 1.21s; }
+  .ld-c2 { left: 40%; width: calc(30% + 1px); animation-delay: 1.13s; }
+  .ld-c3 { left: 70%; right: 0; animation-delay: 1.05s; }
+
+  .ld-content {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    will-change: transform, opacity;
+    animation: ld-mark 1.3s linear both;
   }
   .ld-mark {
     font-family: var(--font-serif);
@@ -68,7 +131,6 @@
     letter-spacing: -0.03em;
     color: var(--text-on-dark);
     line-height: 1;
-    animation: ld-mark var(--ld-loop) ease 1 both;
   }
   .ld-mark em {
     color: var(--accent-on-dark);
@@ -87,7 +149,7 @@
     inset: 0;
     background: var(--panel);
     transform-origin: left;
-    animation: ld-draw var(--ld-loop) cubic-bezier(0.6, 0, 0.2, 1) 1 both;
+    animation: ld-draw 0.72s cubic-bezier(0.6, 0, 0.2, 1) 0.27s both;
   }
   .ld-tag {
     margin-top: var(--space-4);
@@ -96,39 +158,47 @@
     letter-spacing: 0.16em;
     text-transform: uppercase;
     color: var(--text-on-dark-muted);
-    animation: ld-mark var(--ld-loop) ease 1 both;
   }
 
+  /* In (ease-out) → hold → out (ease-in), one layer for the whole wordmark block */
   @keyframes ld-mark {
-    0% { opacity: 0; transform: translateY(10px); }
-    12%, 24% { opacity: 1; transform: none; }
-    32%, 100% { opacity: 0; transform: translateY(-14px); }
+    0% { opacity: 0; transform: translate3d(0, 10px, 0); animation-timing-function: cubic-bezier(0.2, 0.7, 0.2, 1); }
+    41.5% { opacity: 1; transform: translate3d(0, 0, 0); }
+    73% { opacity: 1; transform: translate3d(0, 0, 0); animation-timing-function: cubic-bezier(0.5, 0, 0.75, 0); }
+    100% { opacity: 0; transform: translate3d(0, -14px, 0); }
   }
   @keyframes ld-draw {
-    0%, 6% { transform: scaleX(0); }
-    22%, 100% { transform: scaleX(1); }
+    from { transform: scaleX(0); }
+    to { transform: scaleX(1); }
   }
   @keyframes ld-lift {
-    0%, 24% { clip-path: polygon(0 0, 100% 0, 100% 100%, 70% 100%, 70% 100%, 40% 100%, 40% 100%, 0 100%); }
-    30% { clip-path: polygon(0 0, 100% 0, 100% 62%, 70% 62%, 70% 84%, 40% 84%, 40% 100%, 0 100%); }
-    34% { clip-path: polygon(0 0, 100% 0, 100% 22%, 70% 22%, 70% 48%, 40% 48%, 40% 72%, 0 72%); }
-    38%, 100% { clip-path: polygon(0 0, 100% 0, 100% 0, 70% 0, 70% 0, 40% 0, 40% 0, 0 0); visibility: hidden; }
+    from { transform: translate3d(0, 0, 0); }
+    to { transform: translate3d(0, -100%, 0); }
   }
   @keyframes ld-rise {
-    0%, 30% { opacity: 0; transform: translateY(24px); }
-    44%, 100% { opacity: 1; transform: none; }
+    from { opacity: 0; transform: translate3d(0, 24px, 0); }
+    to { opacity: 1; transform: translate3d(0, 0, 0); }
   }
   @keyframes ld-zoom {
-    0%, 26% { transform: scale(1.06); }
-    52%, 100% { transform: scale(1); }
+    from { transform: scale(1.06); }
+    to { transform: scale(1); }
   }
 
   /* Hero pieces that animate in as the veil lifts */
   html:not(.ld-skip) .ld-rise {
-    animation: ld-rise 4.5s cubic-bezier(0.2, 0.7, 0.2, 1) 1 both;
+    animation: ld-rise 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) 1.35s both;
   }
   html:not(.ld-skip) .ld-zoom {
-    animation: ld-zoom 4.5s cubic-bezier(0.2, 0.7, 0.2, 1) 1 both;
+    will-change: transform;
+    animation: ld-zoom 1.6s cubic-bezier(0.2, 0.7, 0.2, 1) 1.17s both;
+  }
+
+  /* Waiting for the wordmark fonts: the whole timeline stays on its first frame */
+  html.ld-hold .ld-veil *,
+  html.ld-hold .ld-veil *::after,
+  html.ld-hold .ld-rise,
+  html.ld-hold .ld-zoom {
+    animation-play-state: paused;
   }
 
   html.ld-skip .ld-veil {

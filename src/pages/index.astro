@@ -49,6 +49,7 @@ const pastDeals = [
   title="Ledgerstone Residential · Apartment investing with the books open"
   description="Apartment investing with the books open. Every Ledgerstone deal is published with its result."
 >
+  <link slot="head" rel="preload" as="image" href="/images/hero-facade.jpg" fetchpriority="high" />
   <PageLoader />
   <div class="v3-light page">
     <!-- HERO (nav sits inside, as on the canvas) -->
@@ -200,90 +201,93 @@ const pastDeals = [
 </Layout>
 
 <script>
-  // Testimonials slider: 3 positions. Arrows, dots, left/right keys, mouse or finger drag,
-  // and two-finger touchpad swipes. Under 900px the track is a native scroll strip (touch works there);
-  // the keys and a mouse drag scroll it.
-  document.querySelectorAll<HTMLElement>('[data-ts]').forEach((sec) => {
-    const track = sec.querySelector<HTMLElement>('[data-ts-track]')!;
-    const prev = sec.querySelector<HTMLButtonElement>('[data-ts-prev]')!;
-    const next = sec.querySelector<HTMLButtonElement>('[data-ts-next]')!;
-    const dots = [...sec.querySelectorAll<HTMLButtonElement>('[data-ts-dot]')];
-    const narrow = window.matchMedia('(max-width: 900px)');
-    const last = 2;
-    let i = 0;
-    const go = (n: number) => {
-      i = Math.max(0, Math.min(last, n));
-      track.classList.remove('ts-i1', 'ts-i2');
-      if (i) track.classList.add(`ts-i${i}`);
-      prev.classList.toggle('ts-off', i === 0);
-      next.classList.toggle('ts-off', i === last);
-      dots.forEach((d, k) => {
-        d.classList.toggle('ts-on', k === i);
-        d.setAttribute('aria-current', String(k === i));
+  // Runs on every page view (page transitions swap the page without a full reload)
+  document.addEventListener('astro:page-load', () => {
+    // Testimonials slider: 3 positions. Arrows, dots, left/right keys, mouse or finger drag,
+    // and two-finger touchpad swipes. Under 900px the track is a native scroll strip (touch works there);
+    // the keys and a mouse drag scroll it.
+    document.querySelectorAll<HTMLElement>('[data-ts]').forEach((sec) => {
+      const track = sec.querySelector<HTMLElement>('[data-ts-track]')!;
+      const prev = sec.querySelector<HTMLButtonElement>('[data-ts-prev]')!;
+      const next = sec.querySelector<HTMLButtonElement>('[data-ts-next]')!;
+      const dots = [...sec.querySelectorAll<HTMLButtonElement>('[data-ts-dot]')];
+      const narrow = window.matchMedia('(max-width: 900px)');
+      const last = 2;
+      let i = 0;
+      const go = (n: number) => {
+        i = Math.max(0, Math.min(last, n));
+        track.classList.remove('ts-i1', 'ts-i2');
+        if (i) track.classList.add(`ts-i${i}`);
+        prev.classList.toggle('ts-off', i === 0);
+        next.classList.toggle('ts-off', i === last);
+        dots.forEach((d, k) => {
+          d.classList.toggle('ts-on', k === i);
+          d.setAttribute('aria-current', String(k === i));
+        });
+      };
+      const cardStep = () => {
+        const c = track.querySelector<HTMLElement>('.ts-card');
+        return c ? c.offsetWidth + parseFloat(getComputedStyle(track).columnGap || '0') : track.clientWidth;
+      };
+      const step = (dir: 1 | -1) => {
+        if (narrow.matches) track.scrollBy({ left: dir * cardStep(), behavior: 'smooth' });
+        else go(i + dir);
+      };
+      prev.addEventListener('click', () => go(i - 1));
+      next.addEventListener('click', () => go(i + 1));
+      dots.forEach((d, k) => d.addEventListener('click', () => go(k)));
+
+      // Keyboard: left and right arrows while the slider has focus
+      sec.addEventListener('keydown', (e) => {
+        if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+        e.preventDefault();
+        step(e.key === 'ArrowRight' ? 1 : -1);
       });
-    };
-    const cardStep = () => {
-      const c = track.querySelector<HTMLElement>('.ts-card');
-      return c ? c.offsetWidth + parseFloat(getComputedStyle(track).columnGap || '0') : track.clientWidth;
-    };
-    const step = (dir: 1 | -1) => {
-      if (narrow.matches) track.scrollBy({ left: dir * cardStep(), behavior: 'smooth' });
-      else go(i + dir);
-    };
-    prev.addEventListener('click', () => go(i - 1));
-    next.addEventListener('click', () => go(i + 1));
-    dots.forEach((d, k) => d.addEventListener('click', () => go(k)));
 
-    // Keyboard: left and right arrows while the slider has focus
-    sec.addEventListener('keydown', (e) => {
-      if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
-      e.preventDefault();
-      step(e.key === 'ArrowRight' ? 1 : -1);
-    });
+      // Drag with mouse, pen or finger
+      let startX = 0, startScroll = 0, dx = 0, down = false, id = -1;
+      track.addEventListener('pointerdown', (e) => {
+        if (e.button !== 0) return;
+        if (narrow.matches && e.pointerType !== 'mouse') return; // touch scrolls natively
+        down = true; id = e.pointerId; startX = e.clientX; startScroll = track.scrollLeft; dx = 0;
+      });
+      track.addEventListener('pointermove', (e) => {
+        if (!down || e.pointerId !== id) return;
+        dx = e.clientX - startX;
+        if (Math.abs(dx) > 4 && !track.classList.contains('ts-dragging')) {
+          track.classList.add('ts-dragging');
+          track.setPointerCapture(id);
+        }
+        if (!track.classList.contains('ts-dragging')) return;
+        if (narrow.matches) { track.scrollLeft = startScroll - dx; return; }
+        const atEdge = (i === 0 && dx > 0) || (i === last && dx < 0);
+        track.style.setProperty('--ts-drag', `${atEdge ? dx * 0.3 : dx}px`);
+      });
+      const end = () => {
+        if (!down) return;
+        down = false;
+        const dragged = track.classList.contains('ts-dragging');
+        track.classList.remove('ts-dragging');
+        track.style.removeProperty('--ts-drag');
+        if (dragged && !narrow.matches && Math.abs(dx) > 60) go(i + (dx < 0 ? 1 : -1));
+      };
+      track.addEventListener('pointerup', end);
+      track.addEventListener('pointercancel', end);
+      track.addEventListener('lostpointercapture', end);
 
-    // Drag with mouse, pen or finger
-    let startX = 0, startScroll = 0, dx = 0, down = false, id = -1;
-    track.addEventListener('pointerdown', (e) => {
-      if (e.button !== 0) return;
-      if (narrow.matches && e.pointerType !== 'mouse') return; // touch scrolls natively
-      down = true; id = e.pointerId; startX = e.clientX; startScroll = track.scrollLeft; dx = 0;
+      // Two-finger sideways swipe on a touchpad (desktop layout)
+      let acc = 0, locked = false;
+      track.addEventListener('wheel', (e) => {
+        if (narrow.matches || Math.abs(e.deltaX) <= Math.abs(e.deltaY)) return;
+        e.preventDefault();
+        if (locked) return;
+        acc += e.deltaX;
+        if (Math.abs(acc) > 50) {
+          go(i + (acc > 0 ? 1 : -1));
+          acc = 0; locked = true;
+          setTimeout(() => (locked = false), 700);
+        }
+      }, { passive: false });
     });
-    track.addEventListener('pointermove', (e) => {
-      if (!down || e.pointerId !== id) return;
-      dx = e.clientX - startX;
-      if (Math.abs(dx) > 4 && !track.classList.contains('ts-dragging')) {
-        track.classList.add('ts-dragging');
-        track.setPointerCapture(id);
-      }
-      if (!track.classList.contains('ts-dragging')) return;
-      if (narrow.matches) { track.scrollLeft = startScroll - dx; return; }
-      const atEdge = (i === 0 && dx > 0) || (i === last && dx < 0);
-      track.style.setProperty('--ts-drag', `${atEdge ? dx * 0.3 : dx}px`);
-    });
-    const end = () => {
-      if (!down) return;
-      down = false;
-      const dragged = track.classList.contains('ts-dragging');
-      track.classList.remove('ts-dragging');
-      track.style.removeProperty('--ts-drag');
-      if (dragged && !narrow.matches && Math.abs(dx) > 60) go(i + (dx < 0 ? 1 : -1));
-    };
-    track.addEventListener('pointerup', end);
-    track.addEventListener('pointercancel', end);
-    track.addEventListener('lostpointercapture', end);
-
-    // Two-finger sideways swipe on a touchpad (desktop layout)
-    let acc = 0, locked = false;
-    track.addEventListener('wheel', (e) => {
-      if (narrow.matches || Math.abs(e.deltaX) <= Math.abs(e.deltaY)) return;
-      e.preventDefault();
-      if (locked) return;
-      acc += e.deltaX;
-      if (Math.abs(acc) > 50) {
-        go(i + (acc > 0 ? 1 : -1));
-        acc = 0; locked = true;
-        setTimeout(() => (locked = false), 700);
-      }
-    }, { passive: false });
   });
 </script>
