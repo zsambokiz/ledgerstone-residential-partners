@@ -1,7 +1,8 @@
 ---
 /**
  * "Who you'll talk to": the two partners, each with photo, quote, facts
- * and a button that opens the booking modal with that partner as host.
+ * and a button that opens the booking modal with that partner as host,
+ * with the "How we started" story in three columns between them.
  */
 interface Partner {
   name: string;
@@ -30,7 +31,7 @@ const partners: Partner[] = [
     quote:
       "I spent twelve years lending to apartment owners before we started Ledgerstone. I've seen what goes wrong when sponsors hide the numbers, so we publish ours, including the deal that fell short. On your first call, I'll mostly listen.",
     facts: [
-      ['18 years', 'in apartment finance'],
+      ['22 years', 'in apartment finance'],
       ['Every deal', 'he leads the purchase'],
       ['Charlotte', 'based'],
     ],
@@ -54,10 +55,10 @@ const partners: Partner[] = [
 ---
 
 <section class="team" id="team">
+  <span class="sec-label">Who you'll talk to</span>
   <div class="wrap">
     <div class="pt-head">
       <div>
-        <span class="eyebrow">Who you'll talk to</span>
         <h2 class="pt-h2">Two partners. <em>No sales team.</em></h2>
       </div>
       <p class="pt-lede">
@@ -69,13 +70,52 @@ const partners: Partner[] = [
     {partners.map((p, i) => {
       const right = i % 2 === 1;
       return (
+        <Fragment>
+          {i === 1 && (
+            <div class="st-wrap">
+              <div class="st-head">
+                <span class="st-eyebrow">How we started</span>
+                <h3 class="st-h3">A lender and an auditor who got tired of <em>glossy pitch decks</em></h3>
+              </div>
+              <div class="st-cols">
+                <p class="st-first">
+                  Ledgerstone began in 2016 at a kitchen table in Charlotte. Daniel Reyes had spent twelve years
+                  underwriting apartment loans for a regional bank. Elena Marsh had spent twelve years auditing the funds
+                  that bought those apartments. Between them they had read hundreds of sponsor pitch decks, and they
+                  kept noticing the same thing: the deals that went wrong rarely had bad buildings. They had investors
+                  who couldn't see the numbers.
+                </p>
+                <p>
+                  So they started with one rule. Every deal is published with its target and its result, side by side,
+                  for as long as the firm exists. The first purchase, in 2017, was a 64-unit community in Greensboro,
+                  funded by 38 investors: mostly doctors, engineers and business owners who wanted real assets without
+                  becoming landlords.
+                </p>
+                <p>
+                  Eleven properties later the rule hasn't changed. One deal in Durham returned less than projected when
+                  renovation costs jumped in 2022. It sits on the track record page with a plain explanation, because
+                  that is where trust comes from.
+                </p>
+                <blockquote class="st-quote">
+                  “The goal was never to be the biggest sponsor in the Carolinas. It was to be the one you'd recommend
+                  to your own family.”
+                  <cite>Daniel Reyes</cite>
+                </blockquote>
+                <p>
+                  The partners put their own money into every deal, 10% of each raise. A small advisory board keeps
+                  them honest: a retired Fannie Mae multifamily lender, a Raleigh real estate attorney, and an
+                  independent CPA firm that audits every fund each year.
+                </p>
+              </div>
+            </div>
+          )}
         <article class:list={['pt-row', right ? 'pt-r' : 'pt-l']} aria-labelledby={`pt-name-${i}`}>
           <div class="pt-panel" aria-hidden="true"></div>
           <svg class="pt-arrow" width="22" height="22" viewBox="0 0 22 22" aria-hidden="true">
             {right ? (
-              <path d="M3 3l15 15M18 7v11H7" fill="none" stroke="#1C2733" stroke-width="1.4"></path>
+              <path d="M3 3l15 15M18 7v11H7" fill="none" style="stroke: var(--text)" stroke-width="1.4"></path>
             ) : (
-              <path d="M19 3L4 18M4 7v11h11" fill="none" stroke="#1C2733" stroke-width="1.4"></path>
+              <path d="M19 3L4 18M4 7v11h11" fill="none" style="stroke: var(--text)" stroke-width="1.4"></path>
             )}
           </svg>
           <div class="pt-photo">
@@ -113,6 +153,7 @@ const partners: Partner[] = [
             </button>
           </div>
         </article>
+        </Fragment>
       );
     })}
   </div>
@@ -120,48 +161,35 @@ const partners: Partner[] = [
 
 <style>
   .team {
-    --ink: #1c2733;
-    --green: #2f4a3e;
-    --paper: #f5f1e8;
-    --line: #e3dccf;
-    --body-2: #4e5560;
-    --panel: #cfe3d6;
-    --serif: 'Newsreader', Georgia, serif;
 
+    position: relative;
     border-top: 1px solid var(--line);
-    padding-top: 120px;
-    padding-bottom: 140px;
-    color: var(--ink);
+    padding-top: var(--space-9);
+    padding-bottom: var(--space-10);
+    color: var(--text);
   }
   .wrap {
     max-width: 1320px;
     margin: 0 auto;
-    padding-left: max(16px, env(safe-area-inset-left, 0px));
-    padding-right: max(16px, env(safe-area-inset-right, 0px));
+    padding-left: max(var(--space-4), env(safe-area-inset-left, 0px));
+    padding-right: max(var(--space-4), env(safe-area-inset-right, 0px));
     box-sizing: border-box;
   }
   .team em {
-    color: var(--green);
-  }
-  .eyebrow {
-    font-size: 13px;
-    font-weight: 500;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-    color: var(--green);
+    color: var(--accent);
   }
 
   .pt-head {
     display: grid;
     grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
-    gap: 48px;
+    gap: var(--space-7);
     align-items: end;
   }
   .pt-h2 {
-    margin: 28px 0 0;
-    font-family: var(--serif);
+    margin: var(--space-6) 0 0;
+    font-family: var(--font-serif);
     font-weight: 300;
-    font-size: clamp(52px, 6.4vw, 92px);
+    font-size: var(--text-display);
     line-height: 0.98;
     letter-spacing: -0.02em;
     text-wrap: balance;
@@ -169,10 +197,10 @@ const partners: Partner[] = [
   }
   .pt-lede {
     margin: 0;
-    font-size: clamp(17px, 1.5vw, 20px);
+    font-size: var(--text-lead);
     font-weight: 300;
     line-height: 1.55;
-    color: var(--body-2);
+    color: var(--text);
     max-width: 40ch;
   }
 
@@ -180,10 +208,10 @@ const partners: Partner[] = [
     position: relative;
     display: grid;
     grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
-    gap: 56px;
+    gap: var(--space-7);
     align-items: start;
-    margin-top: 120px;
-    padding: 72px 0 48px;
+    margin-top: var(--space-9);
+    padding: var(--space-8) 0 var(--space-7);
   }
   .pt-r {
     grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
@@ -220,8 +248,8 @@ const partners: Partner[] = [
     position: relative;
     z-index: 1;
     aspect-ratio: 4 / 5;
-    background: #b9b2a5;
-    margin-bottom: -96px;
+    background: var(--line-strong);
+    margin-bottom: calc(-1 * var(--space-9));
     overflow: hidden;
   }
   .pt-photo img {
@@ -235,91 +263,162 @@ const partners: Partner[] = [
     z-index: 1;
     display: flex;
     flex-direction: column;
-    padding: 24px 48px 24px 0;
+    padding: var(--space-5) var(--space-7) var(--space-5) 0;
   }
   .pt-r .pt-text {
-    padding: 24px 0 24px 48px;
+    padding: var(--space-5) 0 var(--space-5) var(--space-7);
   }
   .pt-quote {
     margin: 0;
-    font-family: var(--serif);
+    font-family: var(--font-serif);
     font-weight: 300;
-    font-size: clamp(22px, 2.1vw, 30px);
+    font-size: var(--text-h4);
     line-height: 1.3;
     letter-spacing: -0.01em;
   }
   .pt-who {
-    margin-top: 28px;
+    margin-top: var(--space-6);
   }
   .pt-who b {
     display: block;
-    font-size: 17px;
+    font-size: var(--text-body);
     font-weight: 500;
   }
   .pt-who span {
     display: block;
-    font-size: 15px;
-    color: var(--body-2);
+    font-size: var(--text-body);
+    color: var(--text);
   }
   .pt-facts {
     list-style: none;
-    margin: 28px 0 0;
+    margin: var(--space-6) 0 0;
     padding: 0;
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    border-top: 2px solid var(--ink);
+    border-top: 2px solid var(--text);
   }
   .pt-facts li {
-    padding: 12px 12px 0 0;
+    padding: var(--space-3) var(--space-3) 0 0;
     display: flex;
     flex-direction: column;
-    font-size: 13px;
-    color: var(--body-2);
+    font-size: var(--text-label);
+    color: var(--text);
   }
   .pt-facts li + li {
-    padding-left: 12px;
-    border-left: 1px solid rgba(28, 39, 51, 0.2);
+    padding-left: var(--space-3);
+    border-left: 1px solid color-mix(in srgb, var(--text) 20%, transparent);
   }
   .pt-facts b {
-    font-family: var(--serif);
+    font-family: var(--font-serif);
     font-weight: 400;
-    font-size: 22px;
-    color: var(--green);
+    font-size: var(--text-h4);
+    color: var(--accent);
     line-height: 1.2;
   }
   .pt-btn {
     align-self: flex-start;
-    margin-top: 28px;
+    margin-top: var(--space-6);
     display: inline-block;
-    background: var(--ink);
-    color: var(--paper);
-    padding: 13px 20px;
+    background: var(--action);
+    color: var(--on-action);
+    padding: var(--space-3) var(--space-5);
     font-weight: 500;
-    font-size: 15px;
+    font-size: var(--text-body);
     line-height: 1.3;
-    border-radius: 2px;
+    border-radius: var(--radius);
     border: 0;
     cursor: pointer;
     font-family: inherit;
   }
   .pt-btn:hover {
-    background: var(--green);
+    background: var(--action-hover);
+  }
+
+  /* "How we started" story, between the two partners */
+  .st-wrap {
+    margin-top: var(--space-10);
+    padding-top: var(--space-6);
+    border-top: 2px solid var(--text);
+  }
+  .st-head {
+    display: grid;
+    grid-template-columns: minmax(0, 3fr) minmax(0, 9fr);
+    gap: var(--space-6);
+    align-items: baseline;
+  }
+  .st-eyebrow {
+    font-size: var(--text-label);
+    font-weight: 500;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--accent);
+  }
+  .st-h3 {
+    margin: 0;
+    font-family: var(--font-serif);
+    font-weight: 300;
+    font-size: var(--text-h3);
+    line-height: 1.1;
+    letter-spacing: -0.01em;
+    max-width: 30ch;
+  }
+  .st-cols {
+    margin-top: var(--space-6);
+    column-count: 3;
+    column-gap: var(--space-7);
+    column-rule: 1px solid var(--line-strong);
+    font-size: var(--text-body);
+    line-height: 1.6;
+    color: var(--text);
+  }
+  .st-cols p {
+    margin: 0 0 var(--space-4);
+  }
+  .st-first::first-letter {
+    float: left;
+    font-family: var(--font-serif);
+    font-weight: 300;
+    font-size: 64px; /* token-check: ignore (glyph / wordmark size) */
+    line-height: 0.82;
+    padding: var(--space-2) var(--space-3) 0 0;
+    color: var(--accent);
+  }
+  .st-quote {
+    break-inside: avoid;
+    margin: var(--space-2) 0 var(--space-4);
+    padding: var(--space-4) 0;
+    border-top: 1px solid var(--text);
+    border-bottom: 1px solid var(--text);
+    font-family: var(--font-serif);
+    font-weight: 300;
+    font-size: var(--text-h4);
+    line-height: 1.3;
+    color: var(--text);
+  }
+  .st-quote cite {
+    display: block;
+    margin-top: var(--space-2);
+    font-family: 'IBM Plex Sans', sans-serif;
+    font-style: normal;
+    font-size: var(--text-label);
+    color: var(--text-muted);
   }
 
   @media (max-width: 900px) {
     .team {
-      padding-top: 80px;
-      padding-bottom: 96px;
+      --lt: 96px; /* horizontal label sits 48px above this, clear of the heading */
+      padding-top: var(--space-8);
+      padding-bottom: var(--space-9);
     }
     .pt-head {
       grid-template-columns: minmax(0, 1fr);
-      gap: 24px;
+      gap: var(--space-5);
     }
     .pt-row,
     .pt-r {
       grid-template-columns: minmax(0, 1fr);
       gap: 0;
-      margin-top: 64px;
+      margin-top: var(--space-8);
       padding: 0;
     }
     .pt-r .pt-photo {
@@ -330,22 +429,38 @@ const partners: Partner[] = [
       display: none;
     }
     .pt-photo {
-      margin: 0 24px 0 0;
+      margin: 0 var(--space-5) 0 0;
     }
     .pt-r .pt-photo {
-      margin: 0 0 0 24px;
+      margin: 0 0 0 var(--space-5);
     }
     .pt-text,
     .pt-r .pt-text {
       background: var(--panel);
-      padding: 28px 20px 32px;
-      margin: -48px 0 0 24px;
+      padding: var(--space-6) var(--space-5) var(--space-6);
+      margin: calc(-1 * var(--space-7)) 0 0 var(--space-5);
     }
     .pt-r .pt-text {
-      margin: -48px 24px 0 0;
+      margin: calc(-1 * var(--space-7)) var(--space-5) 0 0;
     }
     .pt-facts b {
-      font-size: 18px;
+      font-size: var(--text-lead);
+    }
+    .st-wrap {
+      margin-top: var(--space-8);
+    }
+    .st-head {
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-3);
+    }
+    .st-cols {
+      column-count: 2;
+      column-gap: var(--space-6);
+    }
+  }
+  @media (max-width: 600px) {
+    .st-cols {
+      column-count: 1;
     }
   }
 </style>

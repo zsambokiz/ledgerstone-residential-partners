@@ -90,60 +90,54 @@ const year = new Date().getFullYear();
 
 <style>
   .site-footer {
-    --ink: #1c2733;
-    --paper: #f5f1e8;
-    --mint: #bfd8c9;
-    --gold: #a07e4a;
-    --soft: #c9c3b8;
-    --rule: rgba(245, 241, 232, 0.18);
 
-    background: var(--ink);
-    color: var(--paper);
-    padding-top: 96px;
+    background: var(--bg-dark);
+    color: var(--text-on-dark);
+    padding-top: var(--space-9);
     padding-bottom: 0;
-    font-family: 'IBM Plex Sans', 'Helvetica Neue', Arial, sans-serif;
-    font-size: 16px;
+    font-family: var(--font-sans);
+    font-size: var(--text-body);
     line-height: 1.55;
     overflow: hidden;
   }
   .wrap {
     max-width: 1320px;
     margin: 0 auto;
-    padding-left: max(16px, env(safe-area-inset-left, 0px));
-    padding-right: max(16px, env(safe-area-inset-right, 0px));
+    padding-left: max(var(--space-4), env(safe-area-inset-left, 0px));
+    padding-right: max(var(--space-4), env(safe-area-inset-right, 0px));
     box-sizing: border-box;
   }
   .ft-top {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 48px;
-    padding-bottom: 16px;
+    gap: var(--space-7);
+    padding-bottom: var(--space-4);
   }
   .ft-head {
     display: block;
-    font-size: 13px;
+    font-size: var(--text-label);
     font-weight: 500;
     letter-spacing: 0.12em;
     text-transform: uppercase;
-    color: var(--mint);
+    color: var(--accent-on-dark);
   }
   .ft-list {
     list-style: none;
-    margin: 18px 0 0;
+    margin: var(--space-4) 0 0;
     padding: 0;
     display: flex;
     flex-direction: column;
-    gap: 10px;
+    gap: var(--space-3);
   }
   .ft-link {
-    color: var(--paper);
+    color: var(--text-on-dark);
     text-decoration: none;
-    font-size: 15px;
+    font-size: var(--text-body);
   }
   .ft-link:hover {
-    color: var(--mint);
+    color: var(--accent-on-dark);
     text-decoration: underline;
-    text-decoration-color: var(--gold);
+    text-decoration-color: var(--detail);
     text-underline-offset: 4px;
   }
   .ft-link-btn {
@@ -156,37 +150,37 @@ const year = new Date().getFullYear();
     text-align: left;
   }
   .ft-link-muted {
-    color: var(--soft);
-    font-size: 12px;
+    color: var(--text-on-dark-muted);
+    font-size: var(--text-label);
   }
   .ft-address {
-    margin: 18px 0 0;
+    margin: var(--space-4) 0 0;
     font-style: normal;
-    font-size: 15px;
+    font-size: var(--text-body);
     line-height: 1.6;
   }
   .ft-name {
-    font-family: 'Newsreader', Georgia, serif;
+    font-family: var(--font-serif);
     font-weight: 300;
-    font-size: clamp(72px, 18.2vw, 262px);
+    font-size: var(--text-wordmark);
     line-height: 0.9;
     letter-spacing: -0.045em;
     white-space: nowrap;
     /* Negative bottom margin lets the footer's overflow crop the letters' base */
-    margin: 64px 0 -0.32em;
-    color: var(--paper);
+    margin: var(--space-8) 0 -0.32em;
+    color: var(--text-on-dark);
   }
   .ft-bottom {
     display: flex;
     flex-wrap: wrap;
     justify-content: space-between;
     align-items: flex-end;
-    gap: 20px 48px;
-    margin-top: 48px;
-    padding-top: 24px;
-    border-top: 1px solid var(--rule);
-    font-size: 12px;
-    color: var(--soft);
+    gap: var(--space-5) var(--space-7);
+    margin-top: var(--space-7);
+    padding-top: var(--space-5);
+    border-top: 1px solid var(--line-on-dark);
+    font-size: var(--text-label);
+    color: var(--text-on-dark-muted);
     line-height: 1.55;
   }
   .ft-bottom p {
@@ -196,23 +190,23 @@ const year = new Date().getFullYear();
   .ft-legal {
     display: flex;
     flex-wrap: wrap;
-    gap: 8px 24px;
+    gap: var(--space-2) var(--space-5);
   }
 
   @media (max-width: 900px) {
     .site-footer {
-      padding-top: 72px;
+      padding-top: var(--space-8);
     }
     .ft-top {
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 40px 24px;
+      gap: var(--space-7) var(--space-5);
     }
     .ft-top > div:last-child {
       grid-column: 1 / -1;
     }
     .ft-name {
-      font-size: 18.5vw;
-      margin-top: 48px;
+      font-size: 18.5vw; /* token-check: ignore (glyph / wordmark size) */
+      margin-top: var(--space-7);
     }
   }
 </style>

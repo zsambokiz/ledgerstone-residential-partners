@@ -1,0 +1,141 @@
+/*
+ * Shared Ledgerstone pieces used across homepage components:
+ *  - .sec-label  rotated section label in the left gutter
+ *  - .mdl-*      modal shell with stepped cut-out corners
+ */
+
+/* ---------- Rotated section label ---------- */
+/* The section (or modal panel) it sits in must be position: relative.
+   Set --lt on the section to line it up with the heading. */
+.sec-label {
+  position: absolute;
+  top: var(--lt, 120px);
+  /* centred in the gutter between the viewport edge and the 1320px content column */
+  left: calc((max(0px, (100% - 1320px) / 2) + 16px) / 2);
+  transform: translateX(-50%) rotate(180deg);
+  writing-mode: vertical-rl;
+  font-family: var(--font-sans);
+  font-size: var(--text-label);
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  line-height: 1;
+  text-transform: uppercase;
+  color: var(--accent);
+  white-space: nowrap;
+}
+.mdl-label {
+  left: 32px;
+  top: 104px;
+}
+@media (max-width: 1000px) {
+  .sec-label:not(.mdl-label) {
+    top: calc(var(--lt, 120px) - 48px);
+    left: max(16px, env(safe-area-inset-left, 0px));
+    transform: none;
+    writing-mode: horizontal-tb;
+  }
+}
+@media (max-width: 900px) {
+  .mdl-label {
+    left: 16px;
+    top: 88px;
+  }
+}
+@media (max-width: 600px) {
+  .mdl-label {
+    left: 20px;
+    top: 44px;
+    transform: none;
+    writing-mode: horizontal-tb;
+  }
+}
+
+/* ---------- Modal shell with stepped cut-outs ---------- */
+/* <dialog class="modal mdl"> is a transparent, scrollable full-screen layer;
+   the visible card is .mdl-panel inside .mdl-shell. */
+dialog.mdl {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: var(--space-7) var(--space-4) var(--space-8);
+  box-sizing: border-box;
+  border: 0;
+  background: transparent;
+  color: var(--text);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+dialog.mdl::backdrop {
+  background: var(--scrim);
+}
+.mdl-shell {
+  --s: 48px; /* size of each step in the top-right cut-out */
+  --b: 48px; /* size of the bottom-left notch */
+  position: relative;
+  width: 100%;
+  max-width: var(--w, 1240px);
+  margin: 0 auto;
+  filter: drop-shadow(var(--shadow-modal));
+}
+.mdl-panel {
+  position: relative;
+  box-sizing: border-box;
+  background-color: var(--bg);
+  background-image: var(--grain);
+  background-size: 240px 240px;
+  clip-path: polygon(
+    0 0,
+    calc(100% - var(--s) * 3) 0,
+    calc(100% - var(--s) * 3) var(--s),
+    calc(100% - var(--s) * 1.5) var(--s),
+    calc(100% - var(--s) * 1.5) calc(var(--s) * 2),
+    100% calc(var(--s) * 2),
+    100% 100%,
+    var(--b) 100%,
+    var(--b) calc(100% - var(--b)),
+    0 calc(100% - var(--b))
+  );
+}
+/* Sits in the empty top-right step */
+.mdl-close {
+  position: absolute;
+  top: 0;
+  right: 0;
+  z-index: 3;
+  width: 48px;
+  height: 48px;
+  border-radius: var(--radius-round);
+  border: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-size: 22px; /* token-check: ignore (glyph / wordmark size) */
+  line-height: 1;
+  cursor: pointer;
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--text) 15%, transparent);
+}
+.mdl-close:hover {
+  background: var(--panel);
+}
+.mdl-close:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+@media (max-width: 900px) {
+  dialog.mdl {
+    padding: var(--space-4) var(--space-2) var(--space-7);
+  }
+  .mdl-shell {
+    --s: 36px;
+    --b: 32px;
+  }
+}
+@media (max-width: 600px) {
+  .mdl-shell {
+    --b: 24px;
+  }
+}

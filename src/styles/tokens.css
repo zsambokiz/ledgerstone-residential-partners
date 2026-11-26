@@ -1,0 +1,115 @@
+/* ==========================================================================
+   Ledgerstone Residential Partners · design tokens
+   --------------------------------------------------------------------------
+   ONE source of truth. THIS FILE is the master copy.
+   The canvas "Ledgerstone Design" has a copy (project/tokens.css) that is
+   synced FROM this file. Change values here first, then sync the canvas.
+   Rule: components use the JOBS (section 2), never the PAINT (1).
+   ========================================================================== */
+
+:root {
+  /* ---------- 1. Paint (primitives): 10 colours + 1 error colour, do not use directly ---------- */
+  --paint-paper:       #F5F1E8; /* page */
+  --paint-paper-light: #FBF8F2; /* raised card on paper */
+  --paint-stone:       #E3DCCF; /* hairlines, quiet panels */
+  --paint-stone-dark:  #CFC7B8; /* stronger rules, input borders */
+  --paint-slate:       #6F685D; /* muted text: 4.9:1 on paper */
+  --paint-ink:         #1C2733; /* text, buttons, dark sections: 13.4:1 */
+  --paint-forest:      #2F4A3E; /* accent: 8.6:1 on paper */
+  --paint-mint:        #BFD8C9; /* hover, focus, highlight panels */
+  --paint-brass:       #A07E4A; /* underlines and details ONLY: 3.3:1, never small text */
+  --paint-fog:         #C9C3B8; /* muted text on ink: 8.6:1 */
+  --paint-rust:        #A3402F; /* form errors only: 5.6:1 on paper */
+
+  /* ---------- 2. Jobs (semantic roles): use these everywhere ---------- */
+  --bg:                 var(--paint-paper);
+  --bg-raised:          var(--paint-paper-light);
+  --bg-dark:            var(--paint-ink);
+  --panel:              var(--paint-mint);
+  --panel-quiet:        var(--paint-stone);
+  --text:               var(--paint-ink);
+  --text-muted:         var(--paint-slate);
+  --text-on-dark:       var(--paint-paper);
+  --text-on-dark-muted: var(--paint-fog);
+  --accent:             var(--paint-forest);
+  --accent-on-dark:     var(--paint-mint);
+  --action:             var(--paint-ink);
+  --action-hover:       var(--paint-forest);
+  --on-action:          var(--paint-paper);
+  --line:               var(--paint-stone);
+  --line-strong:        var(--paint-stone-dark);
+  --line-on-dark:       rgba(245, 241, 232, 0.18);
+  --focus:              var(--paint-mint);
+  --detail:             var(--paint-brass);
+  --error:              var(--paint-rust);
+  --scrim:              rgba(28, 39, 51, 0.62);
+  --shadow-modal:       0 30px 36px rgba(15, 22, 30, 0.45);
+  --grain:              url('/images/paper-grain.svg');
+
+  /* ---------- 3. Type: 3 fonts, 8 sizes (fluid 390px -> 1440px) ---------- */
+  --font-serif: 'Newsreader', Georgia, serif;
+  --font-sans:  'IBM Plex Sans', 'Helvetica Neue', Arial, sans-serif;
+  --font-mono:  'IBM Plex Mono', Menlo, monospace;
+
+  --text-display: clamp(52px, 6.4vw, 92px);  /* hero H1, statement section titles   lh 0.95  Newsreader 300 */
+  --text-h2:      clamp(40px, 4.4vw, 64px);  /* section titles, modal and CTA titles lh 1     Newsreader 300 */
+  --text-h3:      clamp(34px, 3.6vw, 52px);  /* sub-section titles, key figures      lh 1     Newsreader 300 */
+  --text-h4:      clamp(22px, 2.1vw, 30px);  /* quotes, card titles, small figures   lh 1.2   Newsreader 400 */
+  --text-lead:    clamp(18px, 1.4vw, 20px);  /* intro paragraph                      lh 1.55  Plex Sans 400 */
+  --text-body:    16px;                      /* paragraphs, buttons                  lh 1.6   Plex Sans 400/500 */
+  --text-small:   14px;                      /* tables, captions, nav, footer        lh 1.5   Plex Sans 400/500 */
+  --text-label:   13px;                      /* side labels, table headers, fine print lh 1  Plex Sans 500 caps */
+  --text-wordmark: clamp(72px, 18.2vw, 262px); /* footer wordmark only (brand graphic) */
+
+  --leading-display: 0.95;
+  --leading-tight:   1;
+  --leading-heading: 1.2;
+  --leading-body:    1.6;
+  --leading-small:   1.5;
+
+  --tracking-display: -0.03em;
+  --tracking-heading: -0.02em;
+  --tracking-label:   0.14em;
+
+  /* ---------- 4. Spacing: 10 values, nothing else ---------- */
+  --space-1:  4px;
+  --space-2:  8px;
+  --space-3:  12px;
+  --space-4:  16px;
+  --space-5:  24px;
+  --space-6:  32px;
+  --space-7:  48px;
+  --space-8:  72px;
+  --space-9:  96px;
+  --space-10: 144px;
+
+  /* Layout tokens built from the scale */
+  --gutter:      clamp(16px, 4vw, 48px);   /* page side margin: space-4 -> space-7 */
+  --section-y:   clamp(72px, 10vw, 144px); /* section top/bottom: space-8 -> space-10 */
+  --content-max: 1320px;
+
+  /* ---------- 5. Corners and the brand cut ---------- */
+  --radius:       2px;    /* buttons, inputs, cards */
+  --radius-round: 999px;  /* close button, dots */
+  --cut-step:  48px;      /* staircase top-right, each step (36px under 900px) */
+  --cut-notch: 48px;      /* small step bottom-left (32px under 900px, 24px under 600px) */
+
+  /* ---------- 6. Grid ---------- */
+  --grid-cols: 12;        /* 8 on tablet, 4 on phone */
+  --grid-gap:  var(--space-5);
+}
+
+@media (max-width: 1024px) { :root { --grid-cols: 8; } }
+@media (max-width: 900px)  { :root { --cut-step: 36px; --cut-notch: 32px; } }
+@media (max-width: 600px)  { :root { --grid-cols: 4; --cut-notch: 24px; } }
+
+/* ---------- Type styles as classes (font + size + line height, never colour) ---------- */
+.t-display { font-family: var(--font-serif); font-weight: 300; font-size: var(--text-display); line-height: var(--leading-display); letter-spacing: var(--tracking-display); }
+.t-h2      { font-family: var(--font-serif); font-weight: 300; font-size: var(--text-h2);      line-height: var(--leading-tight);   letter-spacing: var(--tracking-heading); }
+.t-h3      { font-family: var(--font-serif); font-weight: 300; font-size: var(--text-h3);      line-height: var(--leading-tight);   letter-spacing: var(--tracking-heading); }
+.t-h4      { font-family: var(--font-serif); font-weight: 400; font-size: var(--text-h4);      line-height: var(--leading-heading); letter-spacing: -0.01em; }
+.t-figure  { font-family: var(--font-serif); font-weight: 300; font-size: var(--text-h3);      line-height: var(--leading-tight);   letter-spacing: var(--tracking-heading); font-variant-numeric: tabular-nums lining-nums; }
+.t-lead    { font-family: var(--font-sans);  font-weight: 400; font-size: var(--text-lead);    line-height: 1.55; }
+.t-body    { font-family: var(--font-sans);  font-weight: 400; font-size: var(--text-body);    line-height: var(--leading-body); }
+.t-small   { font-family: var(--font-sans);  font-weight: 400; font-size: var(--text-small);   line-height: var(--leading-small); }
+.t-label   { font-family: var(--font-sans);  font-weight: 500; font-size: var(--text-label);   line-height: var(--leading-tight);   letter-spacing: var(--tracking-label); text-transform: uppercase; }
