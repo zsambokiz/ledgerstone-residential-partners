@@ -29,6 +29,7 @@ Components use jobs only, never paint and never hex.
 | `--action` / `--action-hover` / `--on-action` | ink / forest / paper | primary button |
 | `--line` / `--line-strong` / `--line-on-dark` | stone / stone dark / paper 18% | rules and borders |
 | `--detail` | brass #A07E4A | link underlines and small details. **Never text** (3.3:1) |
+| `--error` | rust #A3402F | form error text and borders only (5.6:1) |
 | `--focus` | mint | focus ring, 2px, offset 2px |
 | `--scrim` | ink 62% | modal backdrop |
 
@@ -36,20 +37,26 @@ Every text colour pair must pass 4.5:1 (WCAG AA). Check new pairs with the WebAI
 
 ## 2. Type
 
-Three fonts: Newsreader (headlines), IBM Plex Sans (text and interface), IBM Plex Mono (numbers).
-Eight styles. Each sets font, size, line height and tracking. **Colour is never part of a style.**
+Three fonts: Newsreader (headlines and key figures), IBM Plex Sans (text and interface), IBM Plex Mono
+(reserved for code-like labels; not used on the home page yet). Eight sizes, plus one brand-only size for the
+footer wordmark. Each style sets font, size, line height and tracking. **Colour is never part of a style.**
 Use the class (`.t-h2`) or the variables (`var(--text-h2)`).
 
 | Style | Font | Size phone → desktop | Line height | Use |
 |---|---|---|---|---|
-| `.t-display` | Newsreader 300 | 48 → 92px | 0.95 | hero H1 only |
-| `.t-h2` | Newsreader 300 | 34 → 52px | 1 | section titles |
-| `.t-h3` | Newsreader 400 | 22 → 30px | 1.2 | card, deal and modal titles |
-| `.t-figure` | Plex Mono 400, tabular | 36 → 56px | 1 | key numbers (track record, deal terms) |
+| `.t-display` | Newsreader 300 | 52 → 92px | 0.95 | hero H1, statement section titles (track record, Cedar Row, Two partners) |
+| `.t-h2` | Newsreader 300 | 40 → 64px | 1 | modal titles, CTA title, track record figures |
+| `.t-h3` | Newsreader 300 | 34 → 52px | 1 | sub-section titles, deal-term figures |
+| `.t-h4` | Newsreader 400 | 22 → 30px | 1.2 | quotes, card titles, small figures |
+| `.t-figure` | Newsreader 300, tabular | h3 size | 1 | key numbers ($31.4M, 14–16%) |
 | `.t-lead` | Plex Sans 400 | 18 → 20px | 1.55 | intro paragraph under a heading |
 | `.t-body` | Plex Sans 400 | 16px | 1.6 | all paragraphs, buttons (500) |
-| `.t-small` | Plex Sans 400/500 | 14px | 1.5 | tables, captions, nav, footer, form hints |
-| `.t-label` | Plex Sans 500, caps, 0.14em | 13px | 1 | side labels, table headers |
+| `.t-small` | Plex Sans 400/500 | 14px | 1.5 | tables, captions, form fields' labels |
+| `.t-label` | Plex Sans 500 | 13px | 1 | side labels (caps, 0.14em), nav, fine print |
+| `--text-wordmark` | Newsreader 300 | 72 → 262px | tight | footer "Ledgerstone" wordmark only |
+
+Icon glyph sizes (the × close button, arrows, drop cap, initials) are marked
+`/* token-check: ignore */` in the code; they are drawings, not text.
 
 Headline pattern: one italic word in `--accent` (e.g. "Apartment investing with the *books open*").
 Tablet is the main reading size: keep figures modest.
@@ -116,5 +123,8 @@ Build once, reuse. If you change the same thing in two places, make it a compone
 
 Add a line whenever a design call is made during the build.
 
-- 2026-11-26: Design system v1 set up. Body text 15px → 16px for iPad reading. Retired #8C8478
-  (failed contrast), #4E5560, #CFE3D6 and one-off greys; see tokens.css for the mapping.
+- 2026-11-26: Design system v1 set up. All components moved onto tokens (token check: 315 → 0).
+  Body text 15px → 16px for iPad reading. Type scale fitted to the built site: biggest heading
+  116px → 92px, track record figures 76px → 64px. Spacing rounded to the 10-step scale.
+  Retired #8C8478 (failed contrast), #4E5560 (now --text), #CFE3D6 (now mint) and one-off greys.
+  Added --error (rust) for form errors.
