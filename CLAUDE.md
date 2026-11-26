@@ -9,6 +9,7 @@ Astro 7 + Tailwind 4, static. Designer: Zoltan. The design is made in the Claude
 1. `design/design-spec.md`: the design system in words (colours, type, spacing, shapes, components, rules).
 2. `src/styles/tokens.css`: the values. This is the master copy.
 3. `design/sections/*.png` when building or reviewing a section: the approved design.
+4. `content/page-text.md`: every word on the site. This is the master copy of the text.
 
 ## Rules
 
@@ -25,6 +26,20 @@ Astro 7 + Tailwind 4, static. Designer: Zoltan. The design is made in the Claude
 - Tablet (iPad, 1024px) is the main reading size. Check 1440, 1024 and 390 widths.
 - Accessibility: text contrast 4.5:1, real buttons and links, visible focus ring (`--focus`), alt text.
 - After a change, run `npm run check:tokens`. The count of values outside the system must not go up.
+
+## Copy (text) rules
+
+- `content/page-text.md` is the single source of truth for every word: headings, body, buttons, form labels,
+  placeholders, error and confirmation messages, alt text, page titles and meta descriptions.
+- Never write or change copy only in a page or component. Change `content/page-text.md` in the same commit
+  (and the other way round: a change in that file means updating the pages that use it).
+- New copy is added to `content/page-text.md` first, then built. If you add a word while building, ask Zoltan
+  whether to add it to the file; the answer is normally yes.
+- If the copy file and the canvas or the code disagree, list each difference and ask Zoltan. Don't pick one.
+- Numbers that repeat (minimum, hold, fees, Cedar Row figures, past-deal results) are listed in the file's
+  "Figures that repeat" table. Change one, change every place listed.
+- Never rewrite words just to fix a line break. Make room for the words, or use `text-wrap: balance`.
+- When copy changes on the canvas, update `content/page-text.md` too.
 
 ## Pages and components (match the canvas "Components" column)
 
