@@ -41,6 +41,14 @@
   --line-on-dark:       rgba(245, 241, 232, 0.18);
   --focus:              var(--paint-mint);
   --detail:             var(--paint-brass);
+  /* Links: every text link underlines in brass and gets a mint wash on hover.
+     Dark sections (forest, ink) swap to the -on-dark pair: no wash, text turns mint. */
+  --link:               var(--paint-ink);
+  --link-line:          var(--paint-brass);
+  --link-hover:         var(--paint-ink);
+  --link-hover-bg:      var(--paint-mint);
+  --link-on-dark:       var(--paint-paper);
+  --link-hover-on-dark: var(--paint-mint);
   --error:              var(--paint-rust);  /* form error text and borders */
   --alert:              var(--paint-rust);  /* alert badge background, e.g. 'Below its 11% target' */
   --on-alert:           var(--paint-paper); /* text on an alert badge: 5.6:1 */

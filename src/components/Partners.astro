@@ -64,7 +64,7 @@ const partners = [
               {full && <a class="pt-mail" href={`mailto:${p.email}`}>{p.email}</a>}
             </div>
             <ul class="pt-facts">{p.facts.map(([b, s]) => <li><b>{b}</b><span>{s}</span></li>)}</ul>
-            <a href="/book" class="pt-book" data-open={bookOpens}>Book a call with {p.first}</a>
+            <a href={`/book?with=${p.first.toLowerCase()}`} class="pt-book" data-open={bookOpens}>Book a call with {p.first}</a>
           </div>
         </article>
       </>

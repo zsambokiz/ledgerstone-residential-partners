@@ -85,7 +85,7 @@ const chips = (from: number, to: number) => slots.slice(from, to).map((t, k) => 
             <div class="bp-fields">
               <label class="bp-field"><span>Full name</span><input type="text" name="name" autocomplete="name" placeholder="Priya Shah" /></label>
               <label class="bp-field"><span>Email</span><input type="email" name="email" autocomplete="email" placeholder="you@example.com" /></label>
-              <label class="bp-field full"><span>Phone <i>(for a phone call, or if video fails)</i></span><input type="tel" name="phone" autocomplete="tel" /></label>
+              <label class="bp-field full"><span>Phone <i>(for a phone call, or if video fails)</i></span><input type="tel" name="phone" autocomplete="tel" placeholder="+1 704 555 0142" /></label>
             </div>
           </div>
           <div class="bp-row">
@@ -149,7 +149,10 @@ const chips = (from: number, to: number) => slots.slice(from, to).map((t, k) => 
     const people: Person[] = JSON.parse(root.dataset.people!);
     const days: [number, string][] = JSON.parse(root.dataset.days!);
     const slots: string[] = JSON.parse(root.dataset.slots!);
-    const s = { step: 'time', day: 0, slot: 5, who: 0 };
+    // ?with=daniel | elena | any preselects the partner (from "Book a call with ..." on Home and Team)
+    const withParam = new URLSearchParams(location.search).get('with');
+    const who = Math.max(0, ['daniel', 'elena', 'any'].indexOf(withParam ?? ''));
+    const s = { step: 'time', day: 0, slot: 5, who };
     const order = ['time', 'details', 'done'];
 
     const pick = (sel: string, attr: string, i: number) =>

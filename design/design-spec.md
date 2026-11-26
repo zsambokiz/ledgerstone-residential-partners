@@ -138,3 +138,4 @@ Add a line whenever a design call is made during the build.
 - 2026-11-26: Built /offering, /how-it-works, /team and /book from the canvas boards with the same components.
   Every "Book an intro call" button now goes to the /book page; the booking pop-up (BookingModal.astro)
   is no longer used on any page (kept in the repo for now).
+- 26 Nov 2026: Link tokens added (--link, --link-line, --link-hover, --link-hover-bg, and the -on-dark pair). Every text link: brass underline, mint wash on hover; on forest/ink sections the text and underline turn mint instead (fixes the invisible hover on the green How it works section). Booking page: padded fields, brand checkbox (forest when ticked), smaller First available arrow, summary bar as a raised box with no top rule, ?with=daniel|elena preselects the partner from the Book a call buttons. Last How it works step opens upward so it never covers the divider.
