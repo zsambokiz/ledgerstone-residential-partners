@@ -146,9 +146,11 @@ office, booking steps. Still to extract: Button, StatFigure, DataTable, SectionH
 ### 5.2 Side label
 `.sec-label`: uppercase `.t-label`, rotated 90° reading bottom to top, in the left page margin, top aligned
 with the H2. No numbers. Only on two-column sections (Current offering, Investors, Past deals, Who you'll
-talk to / The partners, Our office, Two ways to invest, How it works) and detail pop-ups. Horizontal above
-the heading under 1000px. Motion: fades in and settles 48px into place as it scrolls up (CSS scroll-driven
-animation); still where unsupported or with reduced motion.
+talk to / The partners, Our office, Two ways to invest, How it works, Business plan, Projected returns,
+Amount raised, Questions) and detail pop-ups. Rotated only from 1400px, where the left margin leaves at least
+20px on both sides of it. Under 1400px it turns back and sits above the heading like a preheading, lined up
+with the content edge, and does not move. Motion (rotated only): fades in and settles 48px into place as it
+scrolls up (CSS scroll-driven animation); still where unsupported or with reduced motion.
 
 ### 5.3 Forms
 - Fields on paper: `--bg-raised` box, no border, `--radius`, padding space-3 × space-4, body text.
@@ -245,3 +247,4 @@ state; this log holds the history.
 - 26 Nov 2026 (Zoltan): edge images (section 4, tokens `--page-max` 90rem and `--bleed`): hero, Cedar Row, office to the right edge, Team hero to the left, past deals alternate. Cedar Row and office photos now the same size as the hero photo. Loader shows wordmark G.
 - 26 Nov 2026 (Zoltan approved the canvas): Offering page gets Business plan, Projected returns and Amount raised as ledger tables (`.lt`); How investing works gets one FAQ instead of separate Who can invest, Fees, Hold, Taxes and Risks sections. Section 5.4 updated.
 - 26 Nov 2026 (Zoltan): Offering heading: the place line (Newsreader italic, h4, muted) moves under the H1 as a subheading, `--space-4` above it. House rule stands: no small lines above headings.
+- 26 Nov 2026 (Zoltan): side labels stay rotated only while there is 20px either side of them (1400px and up); below that they sit above the heading, lined up with the content, with no scroll animation. Section 5.2.
