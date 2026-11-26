@@ -1,0 +1,99 @@
+---
+/**
+ * Current offering: canvas board "Offering".
+ * SiteNav (offering) · the numbers behind the deal · Income vs Growth table ·
+ * CtaBox (documents) · SiteFooter (full).
+ * Until the /book page exists, "Book an intro call" opens the booking modal here too.
+ */
+import Layout from '../layouts/Layout.astro';
+import SiteNav from '../components/SiteNav.astro';
+import CtaBox from '../components/CtaBox.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+import BookingModal from '../components/BookingModal.astro';
+
+const BOOK = 'booking-modal';
+
+const figures = [
+  { label: 'Purchase price', value: '$31.4M', note: '($169k per unit)' },
+  { label: 'Projected return', value: '14–16%', note: '(IRR, projected, not guaranteed)' },
+  { label: 'Units', value: '186', note: '(Built 1998, 140 to renovate)' },
+  { label: 'Minimum', value: '$50k', note: '(Income or Growth class)' },
+  { label: 'Hold', value: '5–7 yrs', note: '(Quarterly distributions)' },
+  { label: 'Closes', value: '15 Jan', note: '(2027, or when fully raised)' },
+];
+
+const rows = [
+  ['Best for', 'Investors who want regular cash now', 'Investors who want the most long-term growth'],
+  ['Distributions', 'Quarterly, from the first quarter', 'None until sale or refinance'],
+  ['Preferred return', '8% a year, paid first', '8% a year, added up and paid at sale'],
+  ['Share of profit on sale', '20%', '70%'],
+  ['Projected return (IRR)', '10–11%', '16–19%'],
+  ['Projected equity multiple', '1.6×', '2.0–2.3×'],
+  ['Who is paid first', 'Income class', 'After the Income class'],
+  ['Tax', 'K-1 each year, share of depreciation', 'K-1 each year, share of depreciation'],
+  ['Minimum', '$50,000', '$50,000'],
+  ['Still available', '$2.1M of $4.0M', '$2.5M of $8.5M'],
+];
+---
+
+<Layout
+  title="Current offering: Cedar Row Apartments · Ledgerstone Residential"
+  description="Cedar Row Apartments, Raleigh: every figure from the offering documents on one page, and the Income and Growth classes compared."
+>
+  <div class="v3-light page">
+    <SiteNav current="offering" bookOpens={BOOK} />
+
+    <!-- THE NUMBERS BEHIND THE DEAL (was the investment details pop-up) -->
+    <section class="oc-sec oc-first">
+      <span class="sec-label">Current offering</span>
+      <div class="v3-wrap">
+        <div class="dt-head">
+          <div class="oc-headcopy">
+            <p class="oc-place">Cedar Row Apartments · Raleigh, North Carolina</p>
+            <h1 class="oc-h1">The numbers behind <em>the deal</em></h1>
+            <p class="oc-lead">Every figure from the offering documents, on one page. Projected figures are not guaranteed.</p>
+          </div>
+          <div class="dt-photo" role="img" aria-label="Cedar Row Apartments, stepped apartment blocks in warm daylight"></div>
+        </div>
+        <div class="oc-figs">
+          <div class="of-big of-big3">
+            {figures.map((f) => (
+              <div class="oc-fig"><b>{f.label}</b><span class="oc-fig-v">{f.value}</span><span class="oc-fig-n">{f.note}</span></div>
+            ))}
+          </div>
+        </div>
+        <p class="oc-fine">Figures as at 26 November 2026. Projected figures are not guaranteed. Past performance does not guarantee future results.</p>
+      </div>
+    </section>
+
+    <!-- INCOME VS GROWTH (was the compare pop-up) -->
+    <section class="oc-sec">
+      <span class="sec-label">Two ways to invest</span>
+      <div class="v3-wrap">
+        <h2 class="oc-h2">Income or Growth: same building, different timing</h2>
+        <p class="oc-intro">Both classes own the same share of Cedar Row. Income pays you every quarter. Growth pays nothing until the sale, then takes a larger share of the profit.</p>
+        <div class="oc-table-wrap">
+          <table class="oc-table">
+            <thead>
+              <tr>
+                <th></th>
+                <th scope="col"><span class="oc-cls">Class A</span><span class="oc-cls-name">Income <span class="oc-tag">Most chosen</span></span></th>
+                <th scope="col"><span class="oc-cls">Class B</span><span class="oc-cls-name">Growth</span></th>
+              </tr>
+            </thead>
+            <tbody>
+              {rows.map(([h, a, b]) => (
+                <tr><th scope="row">{h}</th><td>{a}</td><td>{b}</td></tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <p class="oc-note">"Most chosen" means most Cedar Row investors picked it so far. It is not a recommendation: ask your CPA how each class fits your tax position. Your choice is final at signing.</p>
+      </div>
+    </section>
+
+    <CtaBox variant="documents" bookOpens={BOOK} />
+    <SiteFooter variant="full" bookOpens={BOOK} />
+  </div>
+  <BookingModal id={BOOK} />
+</Layout>

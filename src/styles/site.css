@@ -536,3 +536,31 @@ html.modal-open{overflow:hidden}
 .pd-lead{margin:0;max-width:40ch;font-size:var(--text-lead);line-height:1.6;color:var(--text-on-dark-muted)}
 .pd-fine{font-size:var(--text-label);color:var(--text-on-dark-muted)}
 .cta-flush{padding-top:0}
+/* Page intros (How it works, Book) */
+.pg-intro{padding-top:var(--space-8);padding-bottom:var(--space-8)}
+.pg-lead{margin:0;font-size:var(--text-lead);font-weight:300;line-height:1.55;max-width:42ch}
+/* Offering page */
+.oc-first{border-top:0;padding-top:var(--space-8)}
+.oc-headcopy{position:relative}
+.oc-place{margin:0 0 var(--space-4);font-family:var(--font-serif);font-size:var(--text-h4);font-style:italic;color:var(--text-muted)}
+.oc-h1,.oc-h2{margin:0;font-family:var(--font-serif);font-weight:300;font-size:var(--text-h2);line-height:1;letter-spacing:-0.02em;max-width:16ch}
+.oc-h2{max-width:18ch}
+.oc-h1 em{color:var(--accent)}
+.oc-lead{margin:var(--space-5) 0 0;font-size:var(--text-lead);line-height:1.5;color:var(--text);max-width:36ch}
+.oc-figs{margin-top:var(--space-8)}
+.oc-fig{display:flex;flex-direction:column;gap:var(--space-2)}
+.oc-fig b{font-size:var(--text-body);font-weight:500}
+.oc-fig-v{font-family:var(--font-serif);font-weight:300;line-height:0.95;letter-spacing:-0.03em;color:var(--accent);font-variant-numeric:lining-nums;font-size:var(--text-h3)}
+.oc-fig-n{font-size:var(--text-small);color:var(--text-muted)}
+.oc-fine{margin:var(--space-6) 0 0;font-size:var(--text-label);color:var(--text-muted)}
+.oc-intro{margin:var(--space-5) 0 0;font-size:var(--text-lead);max-width:56ch;color:var(--text)}
+.oc-table-wrap{overflow-x:auto;margin-top:var(--space-7)}
+.oc-table{width:100%;min-width:600px;border-collapse:collapse;font-size:var(--text-body);line-height:1.45}
+.oc-table thead th{text-align:left;padding:0 var(--space-5) var(--space-4) 0;border-bottom:2px solid var(--text);vertical-align:bottom}
+.oc-table thead th:last-child{padding-right:0}
+.oc-cls{display:block;font-size:var(--text-small);font-weight:500}
+.oc-cls-name{display:block;font-family:var(--font-serif);font-weight:300;font-size:var(--text-h3);line-height:1;color:var(--accent);letter-spacing:-0.02em;margin-top:var(--space-2)}
+.oc-table tbody th,.oc-table td{padding:var(--space-4) var(--space-5) var(--space-4) 0;border-bottom:1px solid var(--line-strong);vertical-align:top;text-align:left}
+.oc-table tbody th{font-weight:500;width:30%}
+.oc-table td:last-child{padding-right:0}
+.oc-note{margin:var(--space-5) 0 0;font-size:var(--text-label);color:var(--text-muted);max-width:60ch}
