@@ -12,7 +12,7 @@ interface Props {
   current?: 'home' | 'offering' | 'how' | 'team' | 'book';
   bookOpens?: string;
 }
-const { current = 'home', bookOpens } = Astro.props;
+const { current, bookOpens } = Astro.props;
 
 const invest = [
   { title: 'Current offering', text: 'The deal open to investors now', href: '/offering' },

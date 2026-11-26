@@ -1,0 +1,22 @@
+---
+/**
+ * Track record: placeholder page. For now it holds only the shared SiteNav and SiteFooter
+ * (and a page title), as agreed with Zoltan on 26 Nov. Content comes later.
+ */
+import Layout from '../layouts/Layout.astro';
+import SiteNav from '../components/SiteNav.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+---
+
+<Layout title="Track record · Ledgerstone Residential" description="Every deal since 2017, with its target and its actual result. Coming soon.">
+  <div class="v3-light page">
+    <SiteNav />
+    <main class="pg-intro">
+      <div class="v3-wrap pt-head">
+        <h1 class="h-display">Track <em>record</em></h1>
+        <p class="pg-lead">Every deal since 2017, with its target and its actual result. Coming soon.</p>
+      </div>
+    </main>
+    <SiteFooter variant="full" />
+  </div>
+</Layout>
