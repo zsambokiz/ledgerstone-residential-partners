@@ -1,0 +1,218 @@
+---
+/**
+ * Site footer: Invest / Firm / Office columns, the legal/disclaimer bar,
+ * and an oversized "Ledgerstone" wordmark cropped by the footer's bottom edge.
+ */
+interface FooterLink {
+  label: string;
+  href?: string;
+  /** id of a <dialog> to open instead of following href */
+  opens?: string;
+}
+
+interface Props {
+  bookingOpens?: string;
+}
+
+const { bookingOpens } = Astro.props;
+
+const columns: { title: string; links: FooterLink[] }[] = [
+  {
+    title: 'Invest',
+    links: [
+      { label: 'Current offering', href: '/#offering' },
+      { label: 'How investing works', href: '#' },
+      { label: 'Investor guide', href: '#' },
+    ],
+  },
+  {
+    title: 'Firm',
+    links: [
+      { label: 'Track record', href: '/#track-record' },
+      { label: 'Team', href: '/#team' },
+      bookingOpens
+        ? { label: 'Book an intro call', opens: bookingOpens }
+        : { label: 'Book an intro call', href: '#' },
+    ],
+  },
+];
+
+const year = new Date().getFullYear();
+---
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="ft-top">
+      {columns.map((col) => (
+        <div>
+          <b class="ft-head">{col.title}</b>
+          <ul class="ft-list">
+            {col.links.map((l) => (
+              <li>
+                {l.opens ? (
+                  <button type="button" class="ft-link ft-link-btn" data-open={l.opens}>{l.label}</button>
+                ) : (
+                  <a href={l.href} class="ft-link">{l.label}</a>
+                )}
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))}
+
+      <div>
+        <b class="ft-head">Office</b>
+        <address class="ft-address">
+          Ledgerstone Residential Partners<br />
+          200 South Tryon Street<br />
+          Suite 1400<br />
+          Charlotte, NC 28202
+        </address>
+      </div>
+    </div>
+
+    <div class="ft-bottom">
+      <p>
+        Concept site for a fictional company, made for a design challenge. Figures are invented and nothing here is an
+        offer to sell or a solicitation to buy securities. Offerings are made only to accredited investors through the
+        offering documents.
+      </p>
+      <span class="ft-legal">
+        <span>© {year} Ledgerstone Residential Partners LLC</span>
+        <a href="#" class="ft-link ft-link-muted">Disclosures</a>
+        <a href="#" class="ft-link ft-link-muted">Privacy</a>
+      </span>
+    </div>
+
+    <div class="ft-name" aria-hidden="true">Ledgerstone</div>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    --ink: #1c2733;
+    --paper: #f5f1e8;
+    --mint: #bfd8c9;
+    --gold: #a07e4a;
+    --soft: #c9c3b8;
+    --rule: rgba(245, 241, 232, 0.18);
+
+    background: var(--ink);
+    color: var(--paper);
+    padding-top: 96px;
+    padding-bottom: 0;
+    font-family: 'IBM Plex Sans', 'Helvetica Neue', Arial, sans-serif;
+    font-size: 16px;
+    line-height: 1.55;
+    overflow: hidden;
+  }
+  .wrap {
+    max-width: 1320px;
+    margin: 0 auto;
+    padding-left: max(16px, env(safe-area-inset-left, 0px));
+    padding-right: max(16px, env(safe-area-inset-right, 0px));
+    box-sizing: border-box;
+  }
+  .ft-top {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 48px;
+    padding-bottom: 16px;
+  }
+  .ft-head {
+    display: block;
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--mint);
+  }
+  .ft-list {
+    list-style: none;
+    margin: 18px 0 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .ft-link {
+    color: var(--paper);
+    text-decoration: none;
+    font-size: 15px;
+  }
+  .ft-link:hover {
+    color: var(--mint);
+    text-decoration: underline;
+    text-decoration-color: var(--gold);
+    text-underline-offset: 4px;
+  }
+  .ft-link-btn {
+    background: none;
+    border: 0;
+    padding: 0;
+    font-family: inherit;
+    line-height: inherit;
+    cursor: pointer;
+    text-align: left;
+  }
+  .ft-link-muted {
+    color: var(--soft);
+    font-size: 12px;
+  }
+  .ft-address {
+    margin: 18px 0 0;
+    font-style: normal;
+    font-size: 15px;
+    line-height: 1.6;
+  }
+  .ft-name {
+    font-family: 'Newsreader', Georgia, serif;
+    font-weight: 300;
+    font-size: clamp(72px, 18.2vw, 262px);
+    line-height: 0.9;
+    letter-spacing: -0.045em;
+    white-space: nowrap;
+    /* Negative bottom margin lets the footer's overflow crop the letters' base */
+    margin: 64px 0 -0.32em;
+    color: var(--paper);
+  }
+  .ft-bottom {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 20px 48px;
+    margin-top: 48px;
+    padding-top: 24px;
+    border-top: 1px solid var(--rule);
+    font-size: 12px;
+    color: var(--soft);
+    line-height: 1.55;
+  }
+  .ft-bottom p {
+    margin: 0;
+    max-width: 78ch;
+  }
+  .ft-legal {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 24px;
+  }
+
+  @media (max-width: 900px) {
+    .site-footer {
+      padding-top: 72px;
+    }
+    .ft-top {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 40px 24px;
+    }
+    .ft-top > div:last-child {
+      grid-column: 1 / -1;
+    }
+    .ft-name {
+      font-size: 18.5vw;
+      margin-top: 48px;
+    }
+  }
+</style>

@@ -17,6 +17,8 @@ interface Props {
   investLinks?: DropdownLink[];
   links?: NavLink[];
   cta?: NavLink;
+  /** id of a <dialog> the CTA opens instead of following cta.href */
+  ctaOpens?: string;
 }
 
 const {
@@ -27,9 +29,10 @@ const {
   ],
   links = [
     { label: 'Track record', href: '/#track-record' },
-    { label: 'Team', href: '#' },
+    { label: 'Team', href: '/#team' },
   ],
   cta = { label: 'Book an intro call', href: '#' },
+  ctaOpens,
 } = Astro.props;
 ---
 
@@ -61,7 +64,11 @@ const {
         ))}
       </ul>
     </nav>
-    <a href={cta.href} class="cta">{cta.label}</a>
+    {ctaOpens ? (
+      <button type="button" class="cta" data-open={ctaOpens}>{cta.label}</button>
+    ) : (
+      <a href={cta.href} class="cta">{cta.label}</a>
+    )}
     <button class="menubtn" type="button" aria-expanded="false" aria-controls="main-nav" data-menu-btn>Menu</button>
   </div>
 </header>
@@ -217,6 +224,10 @@ const {
     color: var(--muted);
   }
   .cta {
+    border: 0;
+    cursor: pointer;
+    font-family: inherit;
+    line-height: inherit;
     font-size: 13px;
     font-weight: 500;
     color: var(--paper);

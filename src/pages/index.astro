@@ -1,6 +1,9 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import SiteHeader from '../components/SiteHeader.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+import BookingModal from '../components/BookingModal.astro';
+import TeamSection from '../components/TeamSection.astro';
 
 const trackFigures = [
   { value: '11', label: 'Properties since 2017' },
@@ -62,14 +65,14 @@ const compareRows = [
   <div class="ls">
     <!-- HEADER + HERO -->
     <section class="hero-sec">
-      <SiteHeader />
+      <SiteHeader ctaOpens="booking-modal" />
 
       <div class="wrap">
         <div class="hero">
           <div class="hero-copy">
             <h1 class="hero-h1">Apartment investing with the <em>books open</em></h1>
             <div class="hero-actions">
-              <a href="#" class="btn">Book an intro call</a>
+              <button type="button" class="btn" data-open="booking-modal">Book an intro call</button>
             </div>
             <p class="hero-caption">
               <b>Minimum $50,000 per deal</b>
@@ -127,7 +130,7 @@ const compareRows = [
             Value-add renovation<br />Closes 15 January 2027
           </div>
 
-          <div class="of-photo" role="img" aria-label="Brick apartment building, Cedar Row, in daylight"></div>
+          <div class="of-photo" role="img" aria-label="Stepped apartment terraces in late-afternoon sun"></div>
 
           <p class="of-asat">Figures as at 26 November 2026</p>
         </div>
@@ -174,8 +177,10 @@ const compareRows = [
       </div>
     </section>
 
+    <TeamSection bookingOpens="booking-modal" />
+
     <!-- MODAL: INVESTMENT DETAILS -->
-    <dialog class="modal" id="detail-modal" aria-labelledby="detail-title">
+    <dialog data-lenis-prevent class="modal" id="detail-modal" aria-labelledby="detail-title">
       <div class="panel">
         <button type="button" class="close" aria-label="Close" data-close>×</button>
         <span class="eyebrow">Cedar Row Apartments · Raleigh, NC</span>
@@ -254,7 +259,7 @@ const compareRows = [
     </dialog>
 
     <!-- MODAL: INCOME VS GROWTH -->
-    <dialog class="modal modal-narrow" id="compare-modal" aria-labelledby="compare-title">
+    <dialog data-lenis-prevent class="modal modal-narrow" id="compare-modal" aria-labelledby="compare-title">
       <div class="panel">
         <button type="button" class="close" aria-label="Close" data-close>×</button>
         <span class="eyebrow">Two ways to invest</span>
@@ -291,31 +296,45 @@ const compareRows = [
         </div>
       </div>
     </dialog>
+
+    <BookingModal />
+
+    <SiteFooter bookingOpens="booking-modal" />
   </div>
 </Layout>
 
 <script>
+  type LenisLike = { stop(): void; start(): void };
+  const getLenis = () => (window as Window & { lenis?: LenisLike }).lenis;
+
   // Modals
   const dialogs = document.querySelectorAll<HTMLDialogElement>('dialog.modal');
   document.querySelectorAll<HTMLElement>('[data-open]').forEach((btn) =>
-    btn.addEventListener('click', () => {
+    btn.addEventListener('click', (e) => {
+      e.preventDefault();
       const target = document.getElementById(btn.dataset.open!) as HTMLDialogElement | null;
+      if (!target) return;
       dialogs.forEach((d) => d !== target && d.open && d.close());
-      if (target && !target.open) {
+      if (!target.open) {
         target.showModal();
         target.scrollTop = 0;
+        document.documentElement.classList.add('modal-open');
+        getLenis()?.stop();
       }
     }),
   );
   dialogs.forEach((d) => {
-    d.querySelector('[data-close]')?.addEventListener('click', () => d.close());
+    d.querySelectorAll('[data-close]').forEach((b) => b.addEventListener('click', () => d.close()));
     // Close when clicking the dimmed backdrop (outside the panel)
     d.addEventListener('click', (e) => {
       if (e.target === d) d.close();
     });
-    d.addEventListener('close', () => document.documentElement.classList.remove('modal-open'));
-    d.addEventListener('toggle', () => {
-      if (d.open) document.documentElement.classList.add('modal-open');
+    d.addEventListener('close', () => {
+      // Another modal may have opened in its place
+      if (![...dialogs].some((x) => x.open)) {
+        document.documentElement.classList.remove('modal-open');
+        getLenis()?.start();
+      }
     });
   });
 </script>
@@ -617,7 +636,7 @@ const compareRows = [
     right: 0;
     top: 0;
     height: 960px;
-    background: url('/images/cedar-row.jpg') 60% center / cover;
+    background: url('/images/offering-terraces.jpg') 40% center / cover;
     clip-path: polygon(60% 0, 100% 0, 100% 100%, 20% 100%, 20% 93%, 30% 93%, 30% 87%, 18% 87%, 18% 72%, 15% 72%, 15% 62%, 18% 62%, 18% 56%, 6% 56%, 6% 43%, 18% 43%, 18% 37%, 60% 37%);
   }
   .of-asat {

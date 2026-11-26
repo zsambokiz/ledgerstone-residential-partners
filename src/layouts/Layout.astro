@@ -35,3 +35,19 @@ const {
     <slot />
   </body>
 </html>
+
+<script>
+  import 'lenis/dist/lenis.css';
+  import Lenis from 'lenis';
+
+  // Smooth scrolling. Skipped for people who ask their OS for reduced motion.
+  if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const lenis = new Lenis({
+      autoRaf: true,
+      lerp: 0.1,
+      // Smooth-scroll in-page links like /#offering, leaving room above the target
+      anchors: { offset: -24 },
+    });
+    (window as Window & { lenis?: Lenis }).lenis = lenis;
+  }
+</script>
