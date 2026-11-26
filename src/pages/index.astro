@@ -4,6 +4,7 @@ import SiteHeader from '../components/SiteHeader.astro';
 import SiteFooter from '../components/SiteFooter.astro';
 import BookingModal from '../components/BookingModal.astro';
 import TeamSection from '../components/TeamSection.astro';
+import PageLoader from '../components/PageLoader.astro';
 
 const trackFigures = [
   { value: '11', label: 'Properties since 2017' },
@@ -62,6 +63,7 @@ const compareRows = [
   description="Apartment investing with the books open. Every Ledgerstone deal is published with its result."
   bodyClass="ls-body"
 >
+  <PageLoader />
   <div class="ls">
     <!-- HEADER + HERO -->
     <section class="hero-sec">
@@ -70,8 +72,8 @@ const compareRows = [
       <div class="wrap">
         <div class="hero">
           <div class="hero-copy">
-            <h1 class="hero-h1">Apartment investing with the <em>books open</em></h1>
-            <div class="hero-actions">
+            <h1 class="hero-h1 ld-rise">Apartment investing with the <em>books open</em></h1>
+            <div class="hero-actions ld-rise">
               <button type="button" class="btn" data-open="booking-modal">Book an intro call</button>
             </div>
             <p class="hero-caption">
@@ -80,7 +82,7 @@ const compareRows = [
             </p>
           </div>
           <div class="hero-photos" role="img" aria-label="Brick apartment facade in daylight">
-            <div class="hero-photo"></div>
+            <div class="hero-photo ld-zoom"></div>
           </div>
         </div>
       </div>

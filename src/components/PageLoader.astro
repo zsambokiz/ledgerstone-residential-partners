@@ -1,0 +1,146 @@
+---
+/**
+ * Page-load animation (from the "Loader" artboard in the design).
+ *
+ * Timeline, plays once:
+ *   0.00–0.54s  wordmark + tagline fade up, line draws (0.27–0.99s)
+ *   1.08–1.71s  navy veil lifts away in three steps
+ *   1.35–1.98s  hero heading and button rise in (see .ld-rise in index.astro)
+ *   1.17–2.34s  hero photo settles from a slight zoom (.ld-zoom)
+ *
+ * It plays on the first homepage load of a browser session only, and never
+ * for visitors who ask for reduced motion.
+ */
+---
+
+<script is:inline>
+  // Runs before the veil paints: skip the loader if it already played this session.
+  try {
+    if (sessionStorage.getItem('ls-loader-played') === '1') document.documentElement.classList.add('ld-skip');
+  } catch (e) {}
+</script>
+
+<div class="ld-veil" role="status" aria-label="Loading" data-loader>
+  <div class="ld-mark">Ledgerstone <em>Residential</em></div>
+  <div class="ld-line"></div>
+  <div class="ld-tag">Real assets. Open books.</div>
+</div>
+
+<script>
+  const veil = document.querySelector<HTMLElement>('[data-loader]');
+  const done = () => {
+    try {
+      sessionStorage.setItem('ls-loader-played', '1');
+    } catch (e) {}
+    veil?.remove();
+  };
+  if (!veil || getComputedStyle(veil).display === 'none') {
+    done();
+  } else {
+    // The veil's own lift animation is the last thing it does
+    veil.addEventListener('animationend', (e) => {
+      if (e.target === veil) done();
+    });
+    // Fallback in case animation events don't fire (e.g. background tab)
+    setTimeout(done, 3000);
+  }
+</script>
+
+<style is:global>
+  .ld-veil {
+    --ld-loop: 4.5s;
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    background-color: #1c2733;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 0 16px;
+    text-align: center;
+    animation: ld-lift var(--ld-loop) cubic-bezier(0.76, 0, 0.24, 1) 1 both;
+  }
+  .ld-mark {
+    font-family: 'Newsreader', Georgia, serif;
+    font-weight: 300;
+    font-size: clamp(40px, 6vw, 64px);
+    letter-spacing: -0.03em;
+    color: #f5f1e8;
+    line-height: 1;
+    animation: ld-mark var(--ld-loop) ease 1 both;
+  }
+  .ld-mark em {
+    color: #bfd8c9;
+  }
+  .ld-line {
+    width: min(280px, 70vw);
+    height: 1px;
+    background: rgba(245, 241, 232, 0.18);
+    margin-top: 22px;
+    position: relative;
+    overflow: hidden;
+  }
+  .ld-line::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: #bfd8c9;
+    transform-origin: left;
+    animation: ld-draw var(--ld-loop) cubic-bezier(0.6, 0, 0.2, 1) 1 both;
+  }
+  .ld-tag {
+    margin-top: 14px;
+    font-family: 'IBM Plex Mono', ui-monospace, monospace;
+    font-size: 11px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: #8c96a1;
+    animation: ld-mark var(--ld-loop) ease 1 both;
+  }
+
+  @keyframes ld-mark {
+    0% { opacity: 0; transform: translateY(10px); }
+    12%, 24% { opacity: 1; transform: none; }
+    32%, 100% { opacity: 0; transform: translateY(-14px); }
+  }
+  @keyframes ld-draw {
+    0%, 6% { transform: scaleX(0); }
+    22%, 100% { transform: scaleX(1); }
+  }
+  @keyframes ld-lift {
+    0%, 24% { clip-path: polygon(0 0, 100% 0, 100% 100%, 70% 100%, 70% 100%, 40% 100%, 40% 100%, 0 100%); }
+    30% { clip-path: polygon(0 0, 100% 0, 100% 62%, 70% 62%, 70% 84%, 40% 84%, 40% 100%, 0 100%); }
+    34% { clip-path: polygon(0 0, 100% 0, 100% 22%, 70% 22%, 70% 48%, 40% 48%, 40% 72%, 0 72%); }
+    38%, 100% { clip-path: polygon(0 0, 100% 0, 100% 0, 70% 0, 70% 0, 40% 0, 40% 0, 0 0); visibility: hidden; }
+  }
+  @keyframes ld-rise {
+    0%, 30% { opacity: 0; transform: translateY(24px); }
+    44%, 100% { opacity: 1; transform: none; }
+  }
+  @keyframes ld-zoom {
+    0%, 26% { transform: scale(1.06); }
+    52%, 100% { transform: scale(1); }
+  }
+
+  /* Hero pieces that animate in as the veil lifts */
+  html:not(.ld-skip) .ld-rise {
+    animation: ld-rise 4.5s cubic-bezier(0.2, 0.7, 0.2, 1) 1 both;
+  }
+  html:not(.ld-skip) .ld-zoom {
+    animation: ld-zoom 4.5s cubic-bezier(0.2, 0.7, 0.2, 1) 1 both;
+  }
+
+  html.ld-skip .ld-veil {
+    display: none;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .ld-veil {
+      display: none;
+    }
+    html .ld-rise,
+    html .ld-zoom {
+      animation: none !important;
+    }
+  }
+</style>
