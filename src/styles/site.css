@@ -435,7 +435,7 @@ a{color:var(--link)}a:hover{color:var(--link-hover)}
 .ts-quote{position:relative;margin:calc(-1 * var(--space-7)) var(--space-7) 0 var(--space-8);padding:var(--space-6) var(--space-6) var(--space-5);background:var(--panel);display:flex;flex-direction:column;gap:var(--space-4)}
 .ts-c2 .ts-quote,.ts-c4 .ts-quote{margin:calc(-1 * var(--space-7)) var(--space-8) 0 var(--space-7);background:var(--panel-quiet)}
 .ts-kicker{font-family:var(--font-mono);font-size:var(--text-label);letter-spacing:.12em;text-transform:uppercase;color:var(--accent)}
-.ts-c2 .ts-kicker,.ts-c4 .ts-kicker{color:var(--detail)}
+.ts-c2 .ts-kicker,.ts-c4 .ts-kicker{color:var(--text)}
 .ts-quote p{margin:0;font-family:var(--font-serif);font-weight:400;font-size:var(--text-lead);line-height:1.38;letter-spacing:-.005em;color:var(--text)}
 .ts-deal{font-family:var(--font-mono);font-size:var(--text-label);color:var(--text);border-top:1px solid color-mix(in srgb, var(--text) 18%, transparent);padding-top:var(--space-3)}
 .ts-deal b{font-weight:500;color:var(--text)}

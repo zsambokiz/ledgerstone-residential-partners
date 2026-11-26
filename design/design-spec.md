@@ -250,3 +250,4 @@ state; this log holds the history.
 - 26 Nov 2026 (Zoltan): Offering heading: the place line (Newsreader italic, h4, muted) moves under the H1 as a subheading, `--space-4` above it. House rule stands: no small lines above headings.
 - 26 Nov 2026 (Zoltan): side labels stay rotated only while there is 20px either side of them (1400px and up); below that they sit above the heading, lined up with the content, with no scroll animation. Section 5.2.
 - 26 Nov 2026 (Zoltan, after a WAVE contrast error): How it works steps on forest. Dimmed steps were paper at 20% (1.7:1, failed); now solid sage `--text-on-accent-dim` #9CA69C (3.9:1, large text). The highlighted step is paper, white italic (8.6:1), instead of mint. Section 1 updated.
+- 26 Nov 2026 (Zoltan, contrast): the 'Why I invest' label on the stone investor quote cards (Marcus T., David K.) was brass, which is never text (3.3:1). It is now ink (`--text`), like the mint cards' label is forest.
