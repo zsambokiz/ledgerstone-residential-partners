@@ -986,6 +986,60 @@ html.ld-skip .ld-veil {
   }
 }
 
+/* Offering page: business plan, projected returns, amount raised. .lt = ledger table (caption with a 2px rule, right-aligned figures) */
+.oc-h2 em{color:var(--accent)}
+.lt-wide{min-width:600px}
+.op-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--space-8);margin-top:var(--space-7);align-items:start}
+.lt{width:100%;border-collapse:collapse;font-size:var(--text-body);line-height:1.45;font-variant-numeric:tabular-nums lining-nums}
+.lt caption{caption-side:top;text-align:left;font-weight:500;padding:0 0 var(--space-3);border-bottom:2px solid var(--text)}
+.lt thead th{text-align:left;font-size:var(--text-small);font-weight:500;color:var(--text-muted);padding:0 var(--space-4) var(--space-3) 0;border-bottom:2px solid var(--text);vertical-align:bottom}
+.lt tbody th,.lt tbody td,.lt tfoot th,.lt tfoot td{padding:var(--space-3) var(--space-4) var(--space-3) 0;border-bottom:1px solid var(--line-strong);text-align:left;vertical-align:top;font-weight:400}
+.lt tbody th{font-weight:500}
+.lt th:last-child,.lt td:last-child{padding-right:0}
+.lt .num{text-align:right;white-space:nowrap}
+.lt .sub{display:block;font-size:var(--text-small);color:var(--text-muted);font-weight:400;margin-top:var(--space-1)}
+.lt .when{white-space:nowrap;color:var(--accent);font-weight:500}
+.lt tfoot th,.lt tfoot td{border-top:2px solid var(--text);border-bottom:0;font-weight:500}
+.lt .base{background:var(--panel)}
+.lt thead .base{color:var(--text)}
+.lt .mid{margin-top:var(--space-6)}
+.op-rent{display:flex;gap:var(--space-7);margin-top:var(--space-7);flex-wrap:wrap}
+.op-rent div{display:flex;flex-direction:column;gap:var(--space-2)}
+.op-rent b{font-size:var(--text-body);font-weight:500}
+.op-rent span:not(.oc-fig-v){font-size:var(--text-small);color:var(--text-muted)}
+.op-col{display:flex;flex-direction:column;gap:var(--space-7)}
+.op-raise{margin-top:var(--space-7)}
+.op-raise-top{display:flex;justify-content:space-between;align-items:baseline;gap:var(--space-5);flex-wrap:wrap}
+.op-raise-top b{font-size:var(--text-body);font-weight:500}
+.op-raise-top span{font-size:var(--text-small);color:var(--text-muted)}
+.op-bar{display:flex;height:var(--space-4);margin-top:var(--space-3);background:var(--panel-quiet);gap:2px}
+.op-bar i{display:block;height:100%}
+.op-bar .inc{background:var(--accent)}
+.op-bar .gro{background:var(--panel)}
+.op-key{display:flex;gap:var(--space-5);margin-top:var(--space-3);font-size:var(--text-small);color:var(--text-muted);flex-wrap:wrap}
+.op-key span::before{content:"";display:inline-block;width:var(--space-3);height:var(--space-3);margin-right:var(--space-2);vertical-align:-1px}
+.op-key .k-inc::before{background:var(--accent)}
+.op-key .k-gro::before{background:var(--panel)}
+.op-key .k-left::before{background:var(--panel-quiet)}
+@media (max-width:1024px){.op-grid{grid-template-columns:minmax(0,1fr);gap:var(--space-7)}}
+
+/* FAQ (How investing works): heading on the left, question list on the right, one answer open at a time */
+.fq-grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:var(--space-8);align-items:start}
+.fq-head{position:sticky;top:var(--space-8);display:flex;flex-direction:column;gap:var(--space-5)}
+.fq-head p{margin:0;font-size:var(--text-lead);color:var(--text);max-width:32ch}
+.fq-more{font-size:var(--text-body)!important}.fq-more .tx-link{font-size:inherit}
+.fq-list{display:flex;flex-direction:column;gap:var(--space-7)}
+.fq-cap{margin:0;padding:0 0 var(--space-3);border-bottom:2px solid var(--text);font-size:var(--text-body);font-weight:500}
+.fq-item{border-bottom:1px solid var(--line-strong)}
+.fq-h{margin:0;font:inherit}
+.fq-q{all:unset;box-sizing:border-box;width:100%;display:flex;justify-content:space-between;align-items:baseline;gap:var(--space-5);padding:var(--space-4) 0;cursor:pointer;font-size:var(--text-body);font-weight:500;color:var(--text)}
+.fq-q:hover{color:var(--accent)}
+.fq-q:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+.fq-q::after{content:"+";font-family:var(--font-mono);font-weight:400;color:var(--accent)}
+.fq-open .fq-q::after{content:"–"}
+.fq-a{margin:0;padding:0 0 var(--space-5);max-width:60ch;font-size:var(--text-body);color:var(--text-muted)}
+@media (max-width:1024px){.fq-grid{grid-template-columns:minmax(0,1fr);gap:var(--space-7)}.fq-head{position:static}}
+
 /* Wordmark (option G, "name and rule", chosen 26 Nov): the one source for every wordmark.
    --wm scales it (1 = navigation size). Add .wm-on-dark on ink. */
 .wm{--wm:1;--wm-ink:var(--text);--wm-acc:var(--accent);display:inline-flex;align-items:center;gap:calc(var(--space-3) * var(--wm));color:var(--wm-ink);font-family:var(--font-serif);line-height:1;white-space:nowrap;text-decoration:none}

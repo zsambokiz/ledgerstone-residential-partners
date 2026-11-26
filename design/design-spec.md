@@ -169,7 +169,16 @@ animation); still where unsupported or with reduced motion.
   muted. Track record figures use the h2 size, offering figures the h3 size.
 - Data table (Income vs Growth, legal details): body text, header row with a 2px ink rule, rows with
   `--line` rules, row headers left.
-- Progress bar (raised so far): `--panel-quiet` track, `--panel` fill.
+- Progress bar (raised so far): `--panel-quiet` track, `--panel` fill. On the Offering page the bar is split by class
+  (Income `--accent`, Growth `--panel`, what is left `--panel-quiet`) with a key below.
+- Ledger table (`.lt`, Offering page): caption above with a 2px ink rule, rows with `--line-strong` rules, figures
+  right-aligned and tabular, a muted second line (`.sub`) under a row label, totals in a footer row with a 2px rule on top,
+  dates in forest. Wide tables (`.lt-wide`, 600px minimum) scroll sideways inside `.oc-table-wrap` on phones.
+  The base case column is tinted `--panel`. Two tables side by side in `.op-grid`, one column at 1024px and under.
+- Rent figures (`.op-rent`): the key-figure style in a row of three.
+- FAQ (How investing works): heading, intro and a "Book an intro call" link on the left (sticky on desktop), questions on
+  the right in topics. Each topic has a caption with a 2px ink rule; each question is a full-width button with a forest
+  + / – at the end; the answer is muted body text, 60ch max. One answer open at a time; the first starts open.
 - "Below target" flag: `--alert` badge with `--on-alert` text, `.t-label` size.
 
 ### 5.5 Booking page
@@ -234,3 +243,4 @@ state; this log holds the history.
 - 26 Nov 2026: CSS down to two files (Zoltan): tokens.css (values) and site.css (everything else). ledgerstone.css, the loader's own styles and Lenis's CSS moved into site.css; global.css and Tailwind removed (the base reset Tailwind brought is kept in site.css). Screenshots of every page at 1440, 1024 and 390 match before and after.
 - 26 Nov 2026: Wordmark G, name and rule (Zoltan): new section 5.7, tokens `--text-mark-name` and `--text-mark-cap`, used in the nav. On phones the nav's Book an intro call button moves into the menu so the full name fits. The A to H variations board was cut down to this one wordmark.
 - 26 Nov 2026 (Zoltan): edge images (section 4, tokens `--page-max` 90rem and `--bleed`): hero, Cedar Row, office to the right edge, Team hero to the left, past deals alternate. Cedar Row and office photos now the same size as the hero photo. Loader shows wordmark G.
+- 26 Nov 2026 (Zoltan approved the canvas): Offering page gets Business plan, Projected returns and Amount raised as ledger tables (`.lt`); How investing works gets one FAQ instead of separate Who can invest, Fees, Hold, Taxes and Risks sections. Section 5.4 updated.

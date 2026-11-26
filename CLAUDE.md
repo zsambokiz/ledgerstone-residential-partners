@@ -51,7 +51,7 @@ Astro 7, static, plain CSS (no Tailwind). Designer: Zoltan. The design is made i
 
 ## Pages and components (match the canvas "Components" column)
 
-- Pages: `/` (Home v3 on tokens), `/offering`, `/how-it-works`, `/team`, `/book`. Each canvas board has a page.
+- Pages: `/` (canvas boards "Home 1/2" and "Home 2/2"), `/offering`, `/how-it-works`, `/team`, `/book`. Each canvas board has a page.
 - Components and variants: `SiteNav` (current: home | offering | how | team | book), `SiteFooter` (full | slim),
   `CtaBox` (deal-summary | contact | documents; `flush` on Home), `Partners` (short | full), `HowSteps` (simple | detailed),
   `Select` (light | dark: the brand dropdown; never use a native `<select>`).

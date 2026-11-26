@@ -1,13 +1,95 @@
 ---
 /**
  * How investing works: canvas board "HowItWorks".
- * SiteNav (how) · page heading · HowSteps (detailed) · CtaBox (deal-summary) · SiteFooter (full).
+ * SiteNav (how) · page heading · HowSteps (detailed) · FAQ · CtaBox (deal-summary) · SiteFooter (full).
+ * FAQ: heading left, questions right in 5 topics; one answer open at a time, the first starts open.
  */
 import Layout from '../layouts/Layout.astro';
 import SiteNav from '../components/SiteNav.astro';
 import HowSteps from '../components/HowSteps.astro';
 import CtaBox from '../components/CtaBox.astro';
 import SiteFooter from '../components/SiteFooter.astro';
+
+// Words live in content/page-text.md (How investing works, FAQ)
+const faq = [
+  {
+    "topic": "Who can invest",
+    "items": [
+      {
+        "q": "Who can invest with Ledgerstone?",
+        "a": "Accredited investors only, because we raise under Rule 506(c). In short: you earned over $200,000 in each of the last two years ($300,000 with a spouse), or you have a net worth over $1 million, not counting your home."
+      },
+      {
+        "q": "How do you check that I am accredited?",
+        "a": "A short letter from your CPA, attorney or financial adviser is enough. If you prefer, a verification service checks it for you. It takes a few days, and we never ask for tax returns by email."
+      },
+      {
+        "q": "Can I invest through my IRA, trust or LLC?",
+        "a": "Yes. Many investors use a self-directed IRA, a family trust or an LLC. The minimum is the same $50,000, and we send the paperwork to whoever signs for it."
+      }
+    ]
+  },
+  {
+    "topic": "Fees",
+    "items": [
+      {
+        "q": "What fees do you charge?",
+        "a": "Two, both in the offering documents. An acquisition fee of 1.5% of the purchase price, paid once at closing ($0.47M on Cedar Row). And an asset management fee of 1% a year on the money invested. Every projection on this site is shown after these fees."
+      },
+      {
+        "q": "How do the partners make money?",
+        "a": "From the two fees above, and from a share of the profit, but only after investors have received their 8% preferred return. We also invest our own money in every deal: $1.25M in Cedar Row, on the same terms as you."
+      }
+    ]
+  },
+  {
+    "topic": "Hold and distributions",
+    "items": [
+      {
+        "q": "How long is my money tied up?",
+        "a": "Plan on 5 to 7 years. There is no early redemption. Only invest money you will not need before then."
+      },
+      {
+        "q": "When are distributions paid?",
+        "a": "Income class: every quarter, by direct deposit, from the first quarter of 2027. Growth class: nothing until the sale or a refinance, then a larger share of the profit. Every investor gets a quarterly report either way."
+      },
+      {
+        "q": "What if I need my money back early?",
+        "a": "You can transfer your share to a family member or a trust with our approval. We can also try to find another accredited investor to buy it, but we cannot promise one."
+      }
+    ]
+  },
+  {
+    "topic": "Taxes and the K-1",
+    "items": [
+      {
+        "q": "What is a K-1, and when do I get it?",
+        "a": "A Schedule K-1 is the tax form for your share of the deal's income, costs and depreciation. You give it to your CPA with your return. We send it by 15 March every year."
+      },
+      {
+        "q": "Will I owe tax on my distributions?",
+        "a": "Often less than you would expect in the early years, because depreciation can offset the income. At the sale, part of the gain is usually taxed as a capital gain. Your CPA can tell you how it works for you."
+      },
+      {
+        "q": "Do I need to file a tax return in North Carolina?",
+        "a": "Possibly, because the property is in North Carolina. We send a North Carolina statement with your K-1, so your CPA has what they need."
+      }
+    ]
+  },
+  {
+    "topic": "Risks",
+    "items": [
+      {
+        "q": "Can I lose money?",
+        "a": "Yes. Projected returns are not guaranteed, and you could lose part or all of what you invest. Mill Creek returned 6.2% a year against an 11% target, and we publish that result next to the others."
+      },
+      {
+        "q": "What happens if the plan goes wrong?",
+        "a": "We keep $0.81M in reserves, and the loan has a fixed rate for 7 years. In a weak market we would rather hold longer than sell cheaply. If something changes, you hear it from a partner first, before it appears in a report."
+      }
+    ]
+  }
+];
 
 ---
 
@@ -24,7 +106,55 @@ import SiteFooter from '../components/SiteFooter.astro';
       </div>
     </section>
     <HowSteps variant="detailed" />
+    <section class="oc-sec" aria-labelledby="faq-title">
+      <span class="sec-label">Questions</span>
+      <div class="v3-wrap fq-grid">
+        <div class="fq-head">
+          <h2 class="oc-h2" id="faq-title">Questions investors <em>ask us first</em></h2>
+          <p>Who can invest, what it costs, how long your money is tied up, taxes and the risks. Short answers here; the full detail is in the offering documents.</p>
+          <p class="fq-more">Still unsure? <a href="/book" class="tx-link">Book an intro call</a> and ask a partner directly.</p>
+        </div>
+        <div class="fq-list" data-faq>
+          {faq.map((g, gi) => (
+            <div>
+              <h3 class="fq-cap">{g.topic}</h3>
+              {g.items.map((it, ii) => {
+                const id = `faq-${gi}-${ii}`;
+                const open = gi === 0 && ii === 0;
+                return (
+                  <div class:list={['fq-item', { 'fq-open': open }]}>
+                    <h4 class="fq-h"><button type="button" class="fq-q" aria-expanded={open ? 'true' : 'false'} aria-controls={id}>{it.q}</button></h4>
+                    <p class="fq-a" id={id} hidden={!open}>{it.a}</p>
+                  </div>
+                );
+              })}
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
     <CtaBox variant="deal-summary" />
     <SiteFooter variant="full" />
   </div>
 </Layout>
+
+<script>
+  // FAQ: one answer open at a time. Runs on every page view (page transitions).
+  document.addEventListener('astro:page-load', () => {
+    const list = document.querySelector<HTMLElement>('[data-faq]');
+    if (!list) return;
+    const items = [...list.querySelectorAll<HTMLElement>('.fq-item')];
+    items.forEach((item) => {
+      const btn = item.querySelector<HTMLButtonElement>('.fq-q')!;
+      btn.addEventListener('click', () => {
+        const opening = btn.getAttribute('aria-expanded') !== 'true';
+        items.forEach((other) => {
+          const on = other === item && opening;
+          other.classList.toggle('fq-open', on);
+          other.querySelector('.fq-q')!.setAttribute('aria-expanded', String(on));
+          (other.querySelector('.fq-a') as HTMLElement).hidden = !on;
+        });
+      });
+    });
+  });
+</script>

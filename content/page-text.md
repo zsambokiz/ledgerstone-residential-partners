@@ -203,6 +203,86 @@ See "CTA box", Deal summary.
 - Figures: Purchase price · $31.4M · ($169k per unit) | Projected return · 14–16% · (IRR, projected, not guaranteed) | Units · 186 · (Built 1998, 140 to renovate) | Minimum · $50k · (Income or Growth class) | Hold · 5–7 yrs · (Quarterly distributions) | Closes · 15 Jan · (2027, or when fully raised)
 - Fine print: Figures as at 26 November 2026. Projected figures are not guaranteed. Past performance does not guarantee future results.
 
+### Business plan
+- Side label: Business plan
+- H2: Buy, renovate, *raise rents*, sell
+- Intro: Cedar Row is 94% let, but its kitchens and bathrooms are from 1998. Renovated homes on the same street rent for about $240 more a month. The plan closes that gap, one unit at a time, while residents stay.
+- Rent figures: Average rent today · $1,450 · per month, 186 units | After renovation · $1,690 · per month, 140 renovated units | Occupancy · 94% · today; plan assumes 93% during works
+
+Table: **The timeline**
+|  |  |
+|---|---|
+| Jan 2027 | Close (Buy for $31.4M with a 7-year fixed-rate loan.) |
+| Months 1–30 | Renovate (140 kitchens and bathrooms, about five a month, as leases end.) |
+| Months 6–36 | Re-let (Renovated homes let at the street rent of about $1,690.) |
+| Year 3 | Refinance, if values allow (Return part of investors' capital early. Not counted in the projections.) |
+| Years 5–7 | Sell (Or refinance and keep paying distributions. Investors are told a year ahead.) |
+
+Table: **How it is paid for**
+|  |  |
+|---|---|
+| Bank loan (Fannie Mae, 7 years fixed at 5.6%, 67% of the total) | $25.00M |
+| Investors' equity (includes $1.25M from the two partners (10%)) | $12.50M |
+| Total | $37.50M |
+
+Table: **Where the money goes**
+|  |  |
+|---|---|
+| Purchase price | $31.40M |
+| Renovation (140 units at about $30,000 each) | $4.20M |
+| Closing costs (legal, lender, title, inspections) | $0.62M |
+| Acquisition fee (1.5% of the price, our only fee at purchase) | $0.47M |
+| Reserves (held for repairs and surprises) | $0.81M |
+| Total | $37.50M |
+
+### Projected returns
+- Side label: Projected returns
+- H2: What we project, *and what could go wrong*
+- Intro: Three cases from the deal model, for the whole deal before the class split. The base case is what we underwrite to. The downside is a real risk, not a formality: it is roughly what happened at Mill Creek.
+
+|  | Downside | Base case | Upside |
+|---|---|---|---|
+| Rent growth a year | 1% | 3% | 4% |
+| Renovated rent | $1,600 | $1,690 | $1,750 |
+| Sale year | Year 7 | Year 6 | Year 5 |
+| Sale price | $36.0M | $43.5M | $48.0M |
+| Return a year (IRR) | 6% | 14–16% | 19% |
+| Equity multiple | 1.3× | 1.9× | 2.2× |
+| $100,000 becomes | $130,000 | $190,000 | $220,000 |
+
+Table: **Income class: cash while you wait**
+|  |  |
+|---|---|
+| Preferred return | 8% a year |
+| Paid | Quarterly, from Q1 2027 |
+| Per $100,000 | $2,000 a quarter |
+| Projected IRR | 10–11% |
+
+Table: **Growth class: paid at the end**
+|  |  |
+|---|---|
+| Preferred return | 8% a year, added up |
+| Paid | At sale or refinance |
+| Share of profit | 70% |
+| Projected IRR | 16–19% |
+
+- Note: Projections from the Cedar Row deal model (Excel, in the offering documents). Projected figures are not guaranteed. Past performance does not guarantee future results.
+
+### Amount raised
+- Side label: Amount raised
+- H2: $7.9M of $12.5M *committed*
+- Intro: 95 investors so far, including the two partners. The raise closes on 15 January 2027, or earlier if it fills. Updated every Friday.
+- Bar labels: Raised so far: 63% · $4.6M still available
+- Bar key: Income $1.9M · Growth $6.0M · Still available $4.6M
+
+| Class | Target | Committed | Still available | Investors |
+|---|---|---|---|---|
+| Class A · Income | $4.0M | $1.9M | $2.1M | 31 |
+| Class B · Growth | $8.5M | $6.0M | $2.5M | 64 |
+| Total | $12.5M | $7.9M | $4.6M | 95 |
+
+- Note: Committed means signed subscription documents. Money stays in escrow until closing. Figures as at 26 November 2026.
+
 ### Two ways to invest
 - Side label: Two ways to invest
 - H2: Income or Growth: same building, different timing
@@ -239,6 +319,49 @@ See "CTA box", Documents.
 
 ### Steps
 See "How it works (HowSteps)", detailed version.
+
+### FAQ
+- Side label: Questions
+- H2: Questions investors *ask us first*
+- Intro: Who can invest, what it costs, how long your money is tied up, taxes and the risks. Short answers here; the full detail is in the offering documents.
+- Link line: Still unsure? [Book an intro call] and ask a partner directly.
+- Behaviour: one answer open at a time; the first one starts open.
+
+**Who can invest**
+- Q: Who can invest with Ledgerstone?
+  A: Accredited investors only, because we raise under Rule 506(c). In short: you earned over $200,000 in each of the last two years ($300,000 with a spouse), or you have a net worth over $1 million, not counting your home.
+- Q: How do you check that I am accredited?
+  A: A short letter from your CPA, attorney or financial adviser is enough. If you prefer, a verification service checks it for you. It takes a few days, and we never ask for tax returns by email.
+- Q: Can I invest through my IRA, trust or LLC?
+  A: Yes. Many investors use a self-directed IRA, a family trust or an LLC. The minimum is the same $50,000, and we send the paperwork to whoever signs for it.
+
+**Fees**
+- Q: What fees do you charge?
+  A: Two, both in the offering documents. An acquisition fee of 1.5% of the purchase price, paid once at closing ($0.47M on Cedar Row). And an asset management fee of 1% a year on the money invested. Every projection on this site is shown after these fees.
+- Q: How do the partners make money?
+  A: From the two fees above, and from a share of the profit, but only after investors have received their 8% preferred return. We also invest our own money in every deal: $1.25M in Cedar Row, on the same terms as you.
+
+**Hold and distributions**
+- Q: How long is my money tied up?
+  A: Plan on 5 to 7 years. There is no early redemption. Only invest money you will not need before then.
+- Q: When are distributions paid?
+  A: Income class: every quarter, by direct deposit, from the first quarter of 2027. Growth class: nothing until the sale or a refinance, then a larger share of the profit. Every investor gets a quarterly report either way.
+- Q: What if I need my money back early?
+  A: You can transfer your share to a family member or a trust with our approval. We can also try to find another accredited investor to buy it, but we cannot promise one.
+
+**Taxes and the K-1**
+- Q: What is a K-1, and when do I get it?
+  A: A Schedule K-1 is the tax form for your share of the deal's income, costs and depreciation. You give it to your CPA with your return. We send it by 15 March every year.
+- Q: Will I owe tax on my distributions?
+  A: Often less than you would expect in the early years, because depreciation can offset the income. At the sale, part of the gain is usually taxed as a capital gain. Your CPA can tell you how it works for you.
+- Q: Do I need to file a tax return in North Carolina?
+  A: Possibly, because the property is in North Carolina. We send a North Carolina statement with your K-1, so your CPA has what they need.
+
+**Risks**
+- Q: Can I lose money?
+  A: Yes. Projected returns are not guaranteed, and you could lose part or all of what you invest. Mill Creek returned 6.2% a year against an 11% target, and we publish that result next to the others.
+- Q: What happens if the plan goes wrong?
+  A: We keep $0.81M in reserves, and the loan has a fixed rate for 7 years. In a weak market we would rather hold longer than sell cheaply. If something changes, you hear it from a partner first, before it appears in a report.
 
 ### CTA
 See "CTA box", Deal summary.
@@ -355,18 +478,20 @@ See "CTA box", Contact.
 | Figure | Value | Where it appears |
 |---|---|---|
 | Minimum investment | $50,000 / $50k | Home hero, Home offering, HowSteps 04, Offering figures and table, Book step 2 amounts |
-| Hold period | 5 to 7 years | Home hero, Home offering, Offering, How investing works lead |
-| Fees | 1.5% at purchase, 1% a year | HowSteps foot |
+| Hold period | 5 to 7 years | Home hero, Home offering, Offering, How investing works lead and FAQ |
+| Fees | 1.5% at purchase ($0.47M on Cedar Row), 1% a year | HowSteps foot, Offering "Where the money goes", How investing works FAQ |
 | Properties | 11 since 2017 | Home track record, Past deals H2, Team story |
 | Deal that fell short | Mill Creek Apartments, Greensboro: 6.2% vs 11% target, insurance and repair costs | Past deals, Team story, testimonials (Helen R.) |
 | First deal | Hawthorne Flats, Charlotte, 2017: 212 units, 84 investors | Past deals, Team story |
 | Cedar Row | 186 units, built 1998, $31.4M, 14–16% IRR projected, closes 15 Jan 2027 | Home offering, Offering |
-| Cedar Row raise | $7.9M of $12.5M (63%); Income $2.1M of $4.0M left, Growth $2.5M of $8.5M left | Home offering, Offering table |
+| Cedar Row raise | $7.9M of $12.5M (63%), 95 investors; Income $1.9M of $4.0M committed ($2.1M left, 31 investors), Growth $6.0M of $8.5M ($2.5M left, 64 investors) | Home offering, Offering Amount raised and Income vs Growth table |
+| Cedar Row budget | $37.50M total: $31.40M price, $4.20M renovation, $0.62M closing, $0.47M fee, $0.81M reserves; $25.00M Fannie Mae loan (7 yrs fixed, 5.6%) + $12.50M equity | Offering Business plan, FAQ (reserves) |
+| Cedar Row rents | $1,450 today, $1,690 after renovation, 94% occupancy | Offering Business plan, Projected returns |
 | Figures dated | 26 November 2026 | Home offering, Offering |
 | Past-deal results | Hawthorne 17.8%, Brookline 14.1%, Mill Creek 6.2% (target 11%) | Past deals, testimonials |
 | Reply time | One business day | Team hero, CTA contact and documents, Team office, Elena's quote |
-| K-1 | By March 15 | HowSteps 05 |
-| Partners' own money | 10% of each raise | Team story |
+| K-1 | By 15 March each year | HowSteps 05, How investing works FAQ |
+| Partners' own money | 10% of each raise ($1.25M in Cedar Row) | Team story, Offering "How it is paid for", FAQ |
 
 ## Copy decisions log
 
@@ -374,3 +499,4 @@ See "CTA box", Contact.
 - 26 Nov 2026: every dropdown starts on the placeholder "Choose one" with nothing preselected.
 - 26 Nov 2026: nav wordmark is option G, "Ledgerstone | Residential Partners" (Zoltan). Footer big name unchanged for now.
 - 26 Nov 2026: the loader uses the nav wordmark too (Zoltan).
+- 26 Nov 2026: Offering page gets Business plan, Projected returns and Amount raised; How investing works gets one FAQ (who can invest, fees, hold and distributions, taxes and the K-1, risks) instead of separate sections (Zoltan).
