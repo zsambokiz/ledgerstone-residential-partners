@@ -383,8 +383,6 @@ a{color:var(--link)}a:hover{color:var(--link-hover)}
 .bp-field i{font-style:normal;font-weight:400;color:var(--text-muted)}
 .bp-field input,.bp-field select,.bp-field textarea{font:inherit;font-weight:400;font-size:var(--text-body);color:var(--text);background:var(--bg-raised);border:0;border-radius:var(--radius);padding:var(--space-3) var(--space-4)}
 .bp-field input:focus,.bp-field select:focus,.bp-field textarea:focus{outline:2px solid var(--focus);outline-offset:2px}
-/* Dropdown: own chevron, inset from the right by the same space-4 as the text on the left */
-.bp-field select{appearance:none;cursor:pointer;padding-right:var(--space-7);background-image:linear-gradient(45deg,transparent 50%,var(--text) 50%),linear-gradient(135deg,var(--text) 50%,transparent 50%);background-position:calc(100% - var(--space-4) - var(--space-2)) 55%,calc(100% - var(--space-4)) 55%;background-size:var(--space-2) var(--space-2);background-repeat:no-repeat}
 
 .bp-q{display:flex;flex-direction:column;gap:var(--space-3);border:0;margin:0;padding:0;min-width:0}
 .bp-q+.bp-q{margin-top:var(--space-6)}
@@ -611,3 +609,8 @@ html.modal-open{overflow:hidden}
 .bp-cal a:hover{background:var(--action);color:var(--on-action)}
 .nav-mark{transition:color .2s}.nav-mark:hover{color:var(--accent)}
 .v3-navlist a:hover{box-shadow:inset 0 -1px 0 var(--detail)}
+
+/* Dropdown arrow: one thin chevron for every select (booking form and CTA forms),
+   inset from the right by --chev-inset. Colour follows the field's text. */
+.bp-field select,.doc-form select{--chev:var(--text);--chev-inset:var(--space-4);--chev-s:calc(var(--space-1) * 1.5);appearance:none;cursor:pointer;padding-right:var(--space-7);background-image:linear-gradient(45deg,transparent calc(50% - 1px),var(--chev) calc(50% - 1px),var(--chev) calc(50% + 0.5px),transparent calc(50% + 0.5px)),linear-gradient(135deg,transparent calc(50% - 1px),var(--chev) calc(50% - 1px),var(--chev) calc(50% + 0.5px),transparent calc(50% + 0.5px));background-size:var(--chev-s) var(--chev-s);background-position:calc(100% - var(--chev-inset) - var(--chev-s)) 50%,calc(100% - var(--chev-inset)) 50%;background-repeat:no-repeat}
+.doc-form select{--chev:var(--text-on-dark);--chev-inset:var(--space-1)}
