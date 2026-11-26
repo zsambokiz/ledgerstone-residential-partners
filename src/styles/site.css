@@ -614,3 +614,20 @@ html.modal-open{overflow:hidden}
    inset from the right by --chev-inset. Colour follows the field's text. */
 .bp-field select,.doc-form select{--chev:var(--text);--chev-inset:var(--space-4);--chev-s:calc(var(--space-1) * 1.5);appearance:none;cursor:pointer;padding-right:var(--space-7);background-image:linear-gradient(45deg,transparent calc(50% - 1px),var(--chev) calc(50% - 1px),var(--chev) calc(50% + 0.5px),transparent calc(50% + 0.5px)),linear-gradient(135deg,transparent calc(50% - 1px),var(--chev) calc(50% - 1px),var(--chev) calc(50% + 0.5px),transparent calc(50% + 0.5px));background-size:var(--chev-s) var(--chev-s);background-position:calc(100% - var(--chev-inset) - var(--chev-s)) 50%,calc(100% - var(--chev-inset)) 50%;background-repeat:no-repeat}
 .doc-form select{--chev:var(--text-on-dark);--chev-inset:var(--space-1)}
+
+/* Side labels: fade in as they enter, then drift down a little while the page scrolls.
+   Pure CSS scroll-driven animation; browsers without it (and reduced motion) show the label still. */
+@keyframes sec-label-drift{0%{opacity:0;translate:0 calc(var(--space-7) * -1)}20%{opacity:1}100%{opacity:1;translate:0 0}}
+@media (prefers-reduced-motion:no-preference){@supports (animation-timeline:view()){
+  .sec-label:not(.mdl-label){animation:sec-label-drift linear both}
+  /* separate rule on purpose: the CSS minifier would fold the timeline into the shorthand, which browsers reject */
+  section>.sec-label:not(.mdl-label){animation-timeline:view();animation-range:entry 0% exit 0%}
+}}
+
+/* Team photos (Pexels 4963434 and 23467205) */
+.tm-photo{background:url('/images/team-partners.jpg') 30% 25% / cover}
+.of-office{background:url('/images/office-charlotte.jpg') center / cover}
+
+/* Offering heading: top-aligned with the photo; the side label lines up with the place line (Zoltan's canvas edit) */
+.oc-first{--lt:calc(var(--space-8) + var(--space-3))}
+.oc-first .dt-head{align-items:start}
