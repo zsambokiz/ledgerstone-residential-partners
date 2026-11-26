@@ -1,0 +1,23 @@
+---
+/**
+ * Button: the one button on the site.
+ *   primary  ink button on light backgrounds (hero, team, booking steps)
+ *   light    paper button on dark backgrounds (CTA box, How it works, past deals)
+ *   line     outline in the current text colour ("Show the next deal")
+ * With href it renders a link, otherwise a <button>. Extra attributes
+ * (data-*, aria-*, target) pass straight through.
+ */
+interface Props {
+  variant?: 'primary' | 'light' | 'line';
+  href?: string;
+  type?: 'button' | 'submit';
+  class?: string;
+  [key: string]: unknown;
+}
+const { variant = 'primary', href, type = 'button', class: extra, ...rest } = Astro.props;
+const base = { primary: 'btn', light: 'cta-btn', line: 'btn-line' }[variant];
+const cls = [base, extra].filter(Boolean).join(' ');
+---
+{href
+  ? <a href={href} class={cls} {...rest}><slot /></a>
+  : <button type={type} class={cls} {...rest}><slot /></button>}

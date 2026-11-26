@@ -1,0 +1,28 @@
+---
+/**
+ * StatFigure: one big number with its label.
+ *   ledger  label, then the number, then a small note (page heroes, Offering rents)
+ *   track   number, then label (track record figures)
+ *   deal    number, then label, on ink (past deals on Home)
+ *   offer   small label, number, note in a ruled grid (Cedar Row on Home)
+ */
+interface Props {
+  variant?: 'ledger' | 'track' | 'deal' | 'offer';
+  value: string;
+  label: string;
+  note?: string;
+}
+const { variant = 'ledger', value, label, note } = Astro.props;
+---
+{variant === 'ledger' && (
+  <div class="oc-fig"><b>{label}</b><span class="oc-fig-v">{value}</span>{note && <span class="oc-fig-n">{note}</span>}</div>
+)}
+{variant === 'track' && (
+  <div class="tr-fig"><span class="tr-num">{value}</span><span class="tr-label">{label}</span></div>
+)}
+{variant === 'deal' && (
+  <div><span>{value}</span><b>{label}</b></div>
+)}
+{variant === 'offer' && (
+  <div><b class="of-sm-l">{label}</b><span class="of-sm-v">{value}</span>{note && <span class="of-sm-n">{note}</span>}</div>
+)}

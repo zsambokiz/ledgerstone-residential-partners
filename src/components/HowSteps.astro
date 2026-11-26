@@ -40,6 +40,7 @@ const steps = [
   },
 ];
 const simple = variant === 'simple';
+import Button from './Button.astro';
 ---
 
 <section class="hw-sec" id="how-it-works">
@@ -61,9 +62,9 @@ const simple = variant === 'simple';
       ))}
     </ol>
     {simple ? (
-      <div class="hw-foot"><a href="/book" class="cta-btn" data-open={bookOpens}>Book an intro call</a><a href="/how-it-works" class="hw-more">Fees, taxes and risks, step by step</a><span>Fees: 1.5% at purchase, 1% a year. Nothing else.</span></div>
+      <div class="hw-foot"><Button variant="light" href="/book" data-open={bookOpens}>Book an intro call</Button><a href="/how-it-works" class="hw-more">Fees, taxes and risks, step by step</a><span>Fees: 1.5% at purchase, 1% a year. Nothing else.</span></div>
     ) : (
-      <div class="hw-foot"><a href="/book" class="cta-btn" data-open={bookOpens}>Book an intro call</a><span>Fees in plain numbers: 1.5% at purchase, 1% a year. Nothing else.</span></div>
+      <div class="hw-foot"><Button variant="light" href="/book" data-open={bookOpens}>Book an intro call</Button><span>Fees in plain numbers: 1.5% at purchase, 1% a year. Nothing else.</span></div>
     )}
   </div>
 </section>

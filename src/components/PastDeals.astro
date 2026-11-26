@@ -20,6 +20,8 @@ const deals = [
     story: 'The deal that fell short. <strong>Insurance costs doubled</strong> after two storm seasons, and the roofs needed <strong>$1.1M of repairs</strong> our inspection missed. We paused distributions for three quarters, <strong>told investors first</strong>, and held on rather than sell cheaply. It returned <strong>6.2% a year against an 11% target</strong>. We now pay for a second roof survey on every deal.' },
 ];
 const isHome = variant === 'home';
+import Button from './Button.astro';
+import StatFigure from './StatFigure.astro';
 ---
 
 <section class="pd-sec" id="past-deals" data-past-deals={isHome ? undefined : ''}>
@@ -50,14 +52,14 @@ const isHome = variant === 'home';
             {isHome ? (
               <>
                 <p class="pd-desc">{d.desc}</p>
-                <div class="pd-figs"><div><span>{d.irr}</span><b>Actual return (IRR)</b></div><div><span>{d.held}</span><b>Held</b></div><div><span>{d.investors}</span><b>Investors</b></div></div>
+                <div class="pd-figs"><StatFigure variant="deal" value={d.irr} label="Actual return (IRR)" /><StatFigure variant="deal" value={d.held} label="Held" /><StatFigure variant="deal" value={d.investors} label="Investors" /></div>
                 {d.flag && <span class="pd-flag">{d.flag}</span>}
               </>
             ) : (
               <>
                 <p class="pd-story" set:html={d.story} />
                 {d.flag && <span class="pd-flag">{d.flag}</span>}
-                <a href={d.href} class="cta-btn pd-go">Read the final report</a>
+                <Button variant="light" href={d.href} class="pd-go">Read the final report</Button>
               </>
             )}
           </div>
@@ -66,12 +68,12 @@ const isHome = variant === 'home';
     </div>
     {isHome ? (
       <div class="pd-foot">
-        <a href="/track-record" class="cta-btn">See all previous results</a>
+        <Button variant="light" href="/track-record">See all previous results</Button>
         <span class="pd-fine">Past performance does not guarantee future results.</span>
       </div>
     ) : (
       <div class="pd-more">
-        <button type="button" class="btn-line" data-pd-next>Show the next deal</button>
+        <Button variant="line" data-pd-next>Show the next deal</Button>
         <span class="pd-count" data-pd-count aria-live="polite">Showing 1 of {deals.length} case studies</span>
         <span class="pd-fine-right">Past performance does not guarantee future results.</span>
       </div>

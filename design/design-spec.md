@@ -134,18 +134,24 @@ an Astro component in `src/components/` and a board in the canvas "Components" c
 | `QuoteCard` | guide, case-study | Guide (Helen R.), case study (Priya S.) | horizontal mint quote card next to a portrait photo, mono kicker, quote, name and role |
 | `Select` | light, dark | Book (light), CtaBox documents (dark) | the brand dropdown, see 5.3. Never use a native `<select>` |
 | `PageLoader` | | Home, first visit per session | wordmark G on ink (`--wm` 2, 1.3 on phones), drawn line and tagline; ink veil lifts in three columns |
-| `BookingModal` | | not used | kept in the repo; booking lives on the /book page |
+| `Button` | primary, light, line | every page | primary = ink (`.btn`), light = paper on dark sections (`.cta-btn`), line = outline in the text colour (`.btn-line`). A link with `href`, otherwise a `<button>`. See 5.1 |
+| `StatFigure` | ledger, track, deal, offer | page heroes and Offering rents (ledger), TrackFigures (track), Home past deals (deal), Home Cedar Row card (offer) | one big figure with its label and note. See 5.4 |
+| `DataTable` | ledger, wide | Offering, Guide, Track record, case study | the ledger table (`.lt`). Rows are data: a label with an optional grey line, figures right-aligned, a total in the foot, timeline rows (`when`), a rust flag in a cell. Wide adds column heads and sideways scroll on phones. See 5.4 |
+| `SectionHeading` | standard, column | Offering, Guide, Track record, case study, How investing works | the H2 with its italic accent and the lead. Column = left column of a two-column section (FAQ, How we calculate) with room for a note. The side label stays on the section |
+| `BookingModal` | | landing page (to come) | kept for the landing page: its Book an intro call buttons will open this pop-up. Everywhere else booking is the /book page |
 
 Page-only sections (built in the page, not components yet): Home hero, Cedar Row offering,
 testimonials slider, Income vs Growth table, Team hero and office, booking steps, Guide chapters and the
 three preview pages (`.gd-pages`, `.gd-sheet`), the Track record deal tables and "How we calculate", and
-the case study tables and before/after photos (`.cs-pair`). Still to extract: Button, StatFigure, DataTable, SectionHeading.
+the case study tables and before/after photos (`.cs-pair`). Not components on purpose: the Home hero, Cedar Row card, Team hero and office, booking steps and the big display headings, which each appear once.
 
 ### 5.1 Buttons and links
 - Primary button: `--action` background, `--on-action` text, padding space-4 × space-5, body 500,
   `--radius`. Hover: `--action-hover`.
 - On dark sections the button turns light: `--bg` background, `--text` text (`.cta-btn`); hover = mint.
 - Partner button ("Book a call with ..."): ink, padding space-3 × space-5; hover = forest.
+- Line button (`.btn-line`, "Show the next deal"): transparent with a 1px border in the text colour; hover = mint.
+- All three are the `Button` component (primary, light, line). The booking steps' button (`.bp-btn`) is now the primary button.
 - Text link: `--link` text with a 1px `--link-line` underline; hover = `--link-hover-bg` wash. On dark
   sections use the -on-dark pair (text turns mint, no wash). Nav links: brass line under on hover.
 
@@ -183,7 +189,8 @@ scrolls up (CSS scroll-driven animation); still where unsupported or with reduce
   right-aligned and tabular, a muted second line (`.sub`) under a row label, totals in a footer row with a 2px rule on top,
   dates in forest. Wide tables (`.lt-wide`, 600px minimum) scroll sideways inside `.oc-table-wrap` on phones.
   The base case column is tinted `--panel`. Two tables side by side in `.op-grid`, one column at 1024px and under.
-- Rent figures (`.op-rent`): the key-figure style in a row of three.
+- Rent figures (`.op-rent`): three ledger StatFigures in a row.
+- Every figure is the `StatFigure` component and every ledger table is `DataTable`.
 - FAQ (How investing works): heading, intro and a "Book an intro call" link on the left (sticky on desktop), questions on
   the right in topics. Each topic has a caption with a 2px ink rule; each question is a full-width button with a forest
   + / – at the end; the answer is muted body text, 60ch max. One answer open at a time; the first starts open.
@@ -207,7 +214,9 @@ Option G, "name and rule", chosen 26 Nov. One source: `.wm` in site.css, used by
 `--space-3` either side, then "Residential" over "Partners" in Plex Sans 500 caps (`--text-mark-cap`, 0.2em, forest).
 Scale with one number, `--wm` (1 in the nav, 0.88 at 600px and under). On ink add `.wm-on-dark` (paper name, mint caps).
 Hover in the nav turns the name forest. Screen readers hear "Ledgerstone Residential Partners, home".
-The canvas board "Wordmark" shows it large, on ink, in the nav and on a phone. The loader uses it too (on ink, twice the size). The big cropped footer name is not changed.
+The canvas board "Wordmark" shows it large, on ink, in the nav and on a phone. The loader uses it too (on ink, twice the size). The big cropped footer name (`.ft-name`) uses the G name style, the word
+"Ledgerstone" only (no rule, no caps): Newsreader 400, -0.01em, paper on ink, `--text-wordmark` clamp(64px, 16.2vw, 234px)
+so it keeps the old width, cut at the bottom.
 
 ## 6. House rules
 
@@ -257,3 +266,4 @@ state; this log holds the history.
 - 26 Nov 2026 (Zoltan, after a WAVE contrast error): How it works steps on forest. Dimmed steps were paper at 20% (1.7:1, failed); now solid sage `--text-on-accent-dim` #9CA69C (3.9:1, large text). The highlighted step is paper, white italic (8.6:1), instead of mint. Section 1 updated.
 - 26 Nov 2026 (Zoltan, contrast): the 'Why I invest' label on the stone investor quote cards (Marcus T., David K.) was brass, which is never text (3.3:1). It is now ink (`--text`), like the mint cards' label is forest.
 - 26 Nov 2026 (Zoltan approved the canvas): Guide, Track record and the Hawthorne Flats case study (/track-record/hawthorne-flats) built in the site from the canvas. Repeated sections are now components with variants: PageHero (offering, guide, case-study), TrackFigures and PastDeals (home, track-record), QuoteCard (guide, case-study), CtaBox gets a guide variant. Track record deal cards: no arrow on the mint box, one "Read the final report" button each, one deal at a time with "Show the next deal". Nav and footer Track record links go to /track-record. Section 5 updated.
+- 26 Nov 2026 (Zoltan): Button, StatFigure, DataTable and SectionHeading are components now, in the code and as boards in the canvas Components column. Every page at 1440, 1024 and 390 is pixel-identical before and after. The booking steps' .bp-btn merged into .btn. Footer name now in the wordmark G name style, Ledgerstone only (Newsreader 400, -0.01em; --text-wordmark 72–262px → 64–234px to keep the width). BookingModal kept for a landing page; the canvas has a Landing board with only the nav and footer for now.

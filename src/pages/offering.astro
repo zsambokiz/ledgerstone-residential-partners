@@ -9,8 +9,55 @@ import SiteNav from '../components/SiteNav.astro';
 import PageHero from '../components/PageHero.astro';
 import CtaBox from '../components/CtaBox.astro';
 import SiteFooter from '../components/SiteFooter.astro';
+import StatFigure from '../components/StatFigure.astro';
+import SectionHeading from '../components/SectionHeading.astro';
+import DataTable from '../components/DataTable.astro';
 
-
+// Tables (DataTable). A string cell is a right-aligned figure.
+const timeline = [
+  { h: 'Jan 2027', when: true, cells: [{ v: 'Close', sub: 'Buy for $31.4M with a 7-year fixed-rate loan.' }] },
+  { h: 'Months 1–30', when: true, cells: [{ v: 'Renovate', sub: '140 kitchens and bathrooms, about five a month, as leases end.' }] },
+  { h: 'Months 6–36', when: true, cells: [{ v: 'Re-let', sub: 'Renovated homes let at the street rent of about $1,690.' }] },
+  { h: 'Year 3', when: true, cells: [{ v: 'Refinance, if values allow', sub: "Return part of investors' capital early. Not counted in the projections." }] },
+  { h: 'Years 5–7', when: true, cells: [{ v: 'Sell', sub: 'Or refinance and keep paying distributions. Investors are told a year ahead.' }] },
+];
+const paidFor = [
+  { h: 'Bank loan', sub: 'Fannie Mae, 7 years fixed at 5.6%, 67% of the total', cells: ['$25.00M'] },
+  { h: "Investors' equity", sub: 'includes $1.25M from the two partners (10%)', cells: ['$12.50M'] },
+];
+const moneyGoes = [
+  { h: 'Purchase price', cells: ['$31.40M'] },
+  { h: 'Renovation', sub: '140 units at about $30,000 each', cells: ['$4.20M'] },
+  { h: 'Closing costs', sub: 'legal, lender, title, inspections', cells: ['$0.62M'] },
+  { h: 'Acquisition fee', sub: '1.5% of the price, our only fee at purchase', cells: ['$0.47M'] },
+  { h: 'Reserves', sub: 'held for repairs and surprises', cells: ['$0.81M'] },
+];
+const b = (v: string) => ({ v, cls: 'num base' });
+const cases = [
+  { h: 'Rent growth a year', cells: ['1%', b('3%'), '4%'] },
+  { h: 'Renovated rent', cells: ['$1,600', b('$1,690'), '$1,750'] },
+  { h: 'Sale year', cells: ['Year 7', b('Year 6'), 'Year 5'] },
+  { h: 'Sale price', cells: ['$36.0M', b('$43.5M'), '$48.0M'] },
+  { h: 'Return a year (IRR)', cells: ['6%', b('14–16%'), '19%'] },
+  { h: 'Equity multiple', cells: ['1.3×', b('1.9×'), '2.2×'] },
+  { h: '$100,000 becomes', cells: ['$130,000', b('$190,000'), '$220,000'] },
+];
+const incomeClass = [
+  { h: 'Preferred return', cells: ['8% a year'] },
+  { h: 'Paid', cells: ['Quarterly, from Q1 2027'] },
+  { h: 'Per $100,000', cells: ['$2,000 a quarter'] },
+  { h: 'Projected IRR', cells: ['10–11%'] },
+];
+const growthClass = [
+  { h: 'Preferred return', cells: ['8% a year, added up'] },
+  { h: 'Paid', cells: ['At sale or refinance'] },
+  { h: 'Share of profit', cells: ['70%'] },
+  { h: 'Projected IRR', cells: ['16–19%'] },
+];
+const raised = [
+  { h: 'Class A · Income', cells: ['$4.0M', '$1.9M', '$2.1M', '31'] },
+  { h: 'Class B · Growth', cells: ['$8.5M', '$6.0M', '$2.5M', '64'] },
+];
 
 const rows = [
   ['Best for', 'Investors who want regular cash now', 'Investors who want the most long-term growth'],
@@ -40,45 +87,18 @@ const rows = [
     <section class="oc-sec">
       <span class="sec-label">Business plan</span>
       <div class="v3-wrap">
-        <h2 class="oc-h2">Buy, renovate, <em>raise rents</em>, sell</h2>
-        <p class="oc-intro">Cedar Row is 94% let, but its kitchens and bathrooms are from 1998. Renovated homes on the same street rent for about $240 more a month. The plan closes that gap, one unit at a time, while residents stay.</p>
+        <SectionHeading title="Buy, renovate, <em>raise rents</em>, sell" intro="Cedar Row is 94% let, but its kitchens and bathrooms are from 1998. Renovated homes on the same street rent for about $240 more a month. The plan closes that gap, one unit at a time, while residents stay." />
         <div class="op-rent">
-          <div><b>Average rent today</b><span class="oc-fig-v">$1,450</span><span>per month, 186 units</span></div>
-          <div><b>After renovation</b><span class="oc-fig-v">$1,690</span><span>per month, 140 renovated units</span></div>
-          <div><b>Occupancy</b><span class="oc-fig-v">94%</span><span>today; plan assumes 93% during works</span></div>
+          <StatFigure value="$1,450" label="Average rent today" note="per month, 186 units" />
+          <StatFigure value="$1,690" label="After renovation" note="per month, 140 renovated units" />
+          <StatFigure value="94%" label="Occupancy" note="today; plan assumes 93% during works" />
         </div>
         <div class="op-grid">
           <div class="op-col">
-          <table class="lt">
-            <caption>The timeline</caption>
-            <tbody>
-              <tr><th scope="row" class="when">Jan 2027</th><td>Close<span class="sub">Buy for $31.4M with a 7-year fixed-rate loan.</span></td></tr>
-              <tr><th scope="row" class="when">Months 1–30</th><td>Renovate<span class="sub">140 kitchens and bathrooms, about five a month, as leases end.</span></td></tr>
-              <tr><th scope="row" class="when">Months 6–36</th><td>Re-let<span class="sub">Renovated homes let at the street rent of about $1,690.</span></td></tr>
-              <tr><th scope="row" class="when">Year 3</th><td>Refinance, if values allow<span class="sub">Return part of investors' capital early. Not counted in the projections.</span></td></tr>
-              <tr><th scope="row" class="when">Years 5–7</th><td>Sell<span class="sub">Or refinance and keep paying distributions. Investors are told a year ahead.</span></td></tr>
-            </tbody>
-          </table>
-          <table class="lt">
-            <caption>How it is paid for</caption>
-            <tbody>
-              <tr><th scope="row">Bank loan<span class="sub">Fannie Mae, 7 years fixed at 5.6%, 67% of the total</span></th><td class="num">$25.00M</td></tr>
-              <tr><th scope="row">Investors' equity<span class="sub">includes $1.25M from the two partners (10%)</span></th><td class="num">$12.50M</td></tr>
-            </tbody>
-            <tfoot><tr><th scope="row">Total</th><td class="num">$37.50M</td></tr></tfoot>
-          </table>
+          <DataTable caption="The timeline" rows={timeline} />
+          <DataTable caption="How it is paid for" rows={paidFor} foot={{ h: 'Total', cells: ['$37.50M'] }} />
           </div>
-          <table class="lt">
-            <caption>Where the money goes</caption>
-            <tbody>
-              <tr><th scope="row">Purchase price</th><td class="num">$31.40M</td></tr>
-              <tr><th scope="row">Renovation<span class="sub">140 units at about $30,000 each</span></th><td class="num">$4.20M</td></tr>
-              <tr><th scope="row">Closing costs<span class="sub">legal, lender, title, inspections</span></th><td class="num">$0.62M</td></tr>
-              <tr><th scope="row">Acquisition fee<span class="sub">1.5% of the price, our only fee at purchase</span></th><td class="num">$0.47M</td></tr>
-              <tr><th scope="row">Reserves<span class="sub">held for repairs and surprises</span></th><td class="num">$0.81M</td></tr>
-            </tbody>
-            <tfoot><tr><th scope="row">Total</th><td class="num">$37.50M</td></tr></tfoot>
-          </table>
+          <DataTable caption="Where the money goes" rows={moneyGoes} foot={{ h: 'Total', cells: ['$37.50M'] }} />
         </div>
       </div>
     </section>
@@ -87,41 +107,11 @@ const rows = [
     <section class="oc-sec">
       <span class="sec-label">Projected returns</span>
       <div class="v3-wrap">
-        <h2 class="oc-h2">What we project, <em>and what could go wrong</em></h2>
-        <p class="oc-intro">Three cases from the deal model, for the whole deal before the class split. The base case is what we underwrite to. The downside is a real risk, not a formality: it is roughly what happened at Mill Creek.</p>
-        <div class="oc-table-wrap">
-          <table class="lt lt-wide">
-            <thead><tr><th></th><th class="num">Downside</th><th class="num base">Base case</th><th class="num">Upside</th></tr></thead>
-            <tbody>
-              <tr><th scope="row">Rent growth a year</th><td class="num">1%</td><td class="num base">3%</td><td class="num">4%</td></tr>
-              <tr><th scope="row">Renovated rent</th><td class="num">$1,600</td><td class="num base">$1,690</td><td class="num">$1,750</td></tr>
-              <tr><th scope="row">Sale year</th><td class="num">Year 7</td><td class="num base">Year 6</td><td class="num">Year 5</td></tr>
-              <tr><th scope="row">Sale price</th><td class="num">$36.0M</td><td class="num base">$43.5M</td><td class="num">$48.0M</td></tr>
-              <tr><th scope="row">Return a year (IRR)</th><td class="num">6%</td><td class="num base">14–16%</td><td class="num">19%</td></tr>
-              <tr><th scope="row">Equity multiple</th><td class="num">1.3×</td><td class="num base">1.9×</td><td class="num">2.2×</td></tr>
-              <tr><th scope="row">$100,000 becomes</th><td class="num">$130,000</td><td class="num base">$190,000</td><td class="num">$220,000</td></tr>
-            </tbody>
-          </table>
-        </div>
+        <SectionHeading title="What we project, <em>and what could go wrong</em>" intro="Three cases from the deal model, for the whole deal before the class split. The base case is what we underwrite to. The downside is a real risk, not a formality: it is roughly what happened at Mill Creek." />
+        <DataTable variant="wide" size="lt-wide" head={['', 'Downside', { v: 'Base case', cls: 'num base' }, 'Upside']} rows={cases} />
         <div class="op-grid">
-          <table class="lt">
-            <caption>Income class: cash while you wait</caption>
-            <tbody>
-              <tr><th scope="row">Preferred return</th><td class="num">8% a year</td></tr>
-              <tr><th scope="row">Paid</th><td class="num">Quarterly, from Q1 2027</td></tr>
-              <tr><th scope="row">Per $100,000</th><td class="num">$2,000 a quarter</td></tr>
-              <tr><th scope="row">Projected IRR</th><td class="num">10–11%</td></tr>
-            </tbody>
-          </table>
-          <table class="lt">
-            <caption>Growth class: paid at the end</caption>
-            <tbody>
-              <tr><th scope="row">Preferred return</th><td class="num">8% a year, added up</td></tr>
-              <tr><th scope="row">Paid</th><td class="num">At sale or refinance</td></tr>
-              <tr><th scope="row">Share of profit</th><td class="num">70%</td></tr>
-              <tr><th scope="row">Projected IRR</th><td class="num">16–19%</td></tr>
-            </tbody>
-          </table>
+          <DataTable caption="Income class: cash while you wait" rows={incomeClass} />
+          <DataTable caption="Growth class: paid at the end" rows={growthClass} />
         </div>
         <p class="oc-note">Projections from the Cedar Row deal model (Excel, in the offering documents). Projected figures are not guaranteed. Past performance does not guarantee future results.</p>
       </div>
@@ -131,23 +121,13 @@ const rows = [
     <section class="oc-sec">
       <span class="sec-label">Amount raised</span>
       <div class="v3-wrap">
-        <h2 class="oc-h2">$7.9M of $12.5M <em>committed</em></h2>
-        <p class="oc-intro">95 investors so far, including the two partners. The raise closes on 15 January 2027, or earlier if it fills. Updated every Friday.</p>
+        <SectionHeading title="$7.9M of $12.5M <em>committed</em>" intro="95 investors so far, including the two partners. The raise closes on 15 January 2027, or earlier if it fills. Updated every Friday." />
         <div class="op-raise">
           <div class="op-raise-top"><b>Raised so far: 63%</b><span>$4.6M still available</span></div>
           <div class="op-bar" role="img" aria-label="Income class $1.9M and Growth class $6.0M committed, $4.6M of $12.5M still available"><i class="inc" style="width:15.2%"></i><i class="gro" style="width:48%"></i></div>
           <div class="op-key"><span class="k-inc">Income $1.9M</span><span class="k-gro">Growth $6.0M</span><span class="k-left">Still available $4.6M</span></div>
         </div>
-        <div class="oc-table-wrap">
-          <table class="lt lt-wide">
-            <thead><tr><th>Class</th><th class="num">Target</th><th class="num">Committed</th><th class="num">Still available</th><th class="num">Investors</th></tr></thead>
-            <tbody>
-              <tr><th scope="row">Class A · Income</th><td class="num">$4.0M</td><td class="num">$1.9M</td><td class="num">$2.1M</td><td class="num">31</td></tr>
-              <tr><th scope="row">Class B · Growth</th><td class="num">$8.5M</td><td class="num">$6.0M</td><td class="num">$2.5M</td><td class="num">64</td></tr>
-            </tbody>
-            <tfoot><tr><th scope="row">Total</th><td class="num">$12.5M</td><td class="num">$7.9M</td><td class="num">$4.6M</td><td class="num">95</td></tr></tfoot>
-          </table>
-        </div>
+        <DataTable variant="wide" size="lt-wide" head={['Class', 'Target', 'Committed', 'Still available', 'Investors']} rows={raised} foot={{ h: 'Total', cells: ['$12.5M', '$7.9M', '$4.6M', '95'] }} />
         <p class="oc-note">Committed means signed subscription documents. Money stays in escrow until closing. Figures as at 26 November 2026.</p>
       </div>
     </section>
@@ -156,8 +136,7 @@ const rows = [
     <section class="oc-sec">
       <span class="sec-label">Two ways to invest</span>
       <div class="v3-wrap">
-        <h2 class="oc-h2">Income or Growth: same building, different timing</h2>
-        <p class="oc-intro">Both classes own the same share of Cedar Row. Income pays you every quarter. Growth pays nothing until the sale, then takes a larger share of the profit.</p>
+        <SectionHeading title="Income or Growth: same building, different timing" intro="Both classes own the same share of Cedar Row. Income pays you every quarter. Growth pays nothing until the sale, then takes a larger share of the profit." />
         <div class="oc-table-wrap">
           <table class="oc-table">
             <thead>

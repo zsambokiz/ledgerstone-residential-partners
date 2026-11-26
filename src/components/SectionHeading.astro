@@ -1,0 +1,29 @@
+---
+/**
+ * SectionHeading: the H2 and lead of a content section.
+ *   standard  H2 with the lead under it (Offering, Guide, Track record, case study)
+ *   column    H2 and lead in the left column of a two-column section (FAQ,
+ *             How we calculate); anything extra goes in the slot under the lead
+ * title is HTML so the italic accent can sit anywhere: "Buy, renovate, <em>raise rents</em>, sell".
+ * The rotated side label stays outside (it belongs to the section, see spec 5.2).
+ */
+interface Props {
+  variant?: 'standard' | 'column';
+  title: string;
+  intro?: string;
+  id?: string;
+}
+const { variant = 'standard', title, intro, id } = Astro.props;
+---
+{variant === 'standard' ? (
+  <>
+    <h2 class="oc-h2" id={id} set:html={title} />
+    {intro && <p class="oc-intro">{intro}</p>}
+  </>
+) : (
+  <div class="fq-head">
+    <h2 class="oc-h2" id={id} set:html={title} />
+    {intro && <p>{intro}</p>}
+    <slot />
+  </div>
+)}

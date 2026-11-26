@@ -72,7 +72,7 @@
   --text-body:    16px;                      /* paragraphs, buttons                  lh 1.6   Plex Sans 400/500 */
   --text-small:   14px;                      /* tables, captions, nav, footer        lh 1.5   Plex Sans 400/500 */
   --text-label:   13px;                      /* side labels, table headers, fine print lh 1  Plex Sans 500 caps */
-  --text-wordmark: clamp(72px, 18.2vw, 262px); /* footer wordmark only (brand graphic) */
+  --text-wordmark: clamp(64px, 16.2vw, 234px); /* footer name only: wordmark G name style, cut at the bottom (brand graphic) */
   --text-mark-name: 26.4px;                  /* wordmark name at navigation size (scaled by --wm) */
   --text-mark-cap:  8px;                     /* wordmark caps "Residential / Partners", never smaller */
 

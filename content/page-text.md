@@ -37,7 +37,7 @@ Last synced with the code: 26 Nov 2026 (Guide, Track record and Hawthorne Flats 
 - **Office:** Ledgerstone Residential Partners / 200 South Tryon Street / Suite 1400 / Charlotte, NC 28202
 - Legal: Concept site for a fictional company, made for a design challenge. Figures are invented and nothing here is an offer to sell or a solicitation to buy securities. Offerings are made only to accredited investors through the offering documents.
 - © 2026 Ledgerstone Residential Partners LLC · Disclosures · Privacy
-- Big cropped wordmark: Ledgerstone
+- Big cropped name: Ledgerstone (the name only, in the wordmark G style)
 
 ### Footer (slim, Book page)
 - Concept site for a fictional company, made for a design challenge. Figures are invented and nothing here is an offer to sell or a solicitation to buy securities.
@@ -665,6 +665,14 @@ See "CTA box", Deal summary.
 
 ---
 
+## Landing page (canvas only, base frame)
+
+- Not in the nav; visitors arrive from a campaign link.
+- For now only the site navigation and the full footer, same words as every page. Sections and copy come after the wireframe.
+- Its "Book an intro call" buttons will open the booking pop-up (see "Book an intro call" for the steps and words).
+
+---
+
 ## Figures that repeat (change them everywhere at once)
 
 | Figure | Value | Where it appears |
@@ -694,3 +702,4 @@ See "CTA box", Deal summary.
 - 26 Nov 2026: Offering page gets Business plan, Projected returns and Amount raised; How investing works gets one FAQ (who can invest, fees, hold and distributions, taxes and the K-1, risks) instead of separate sections (Zoltan).
 - 26 Nov 2026: on the Offering page "Cedar Row Apartments · Raleigh, North Carolina" is a subheading under the H1, not a line above it (Zoltan).
 - 26 Nov 2026 (Zoltan approved the canvas): Investor guide, Track record and the Hawthorne Flats case study get their full copy (replacing the "coming soon" shells). Track record is linked from the nav, footer and Home; the Guide is not linked from any menu yet. CTA box gets a fourth version, Guide.
+- 26 Nov 2026 (Zoltan): the footer's big name stays the one word "Ledgerstone", now in the wordmark G style. A landing page is planned (canvas base frame only, no copy yet).

@@ -15,6 +15,8 @@ import HowSteps from '../components/HowSteps.astro';
 import Partners from '../components/Partners.astro';
 import CtaBox from '../components/CtaBox.astro';
 import SiteFooter from '../components/SiteFooter.astro';
+import Button from '../components/Button.astro';
+import StatFigure from '../components/StatFigure.astro';
 
 
 
@@ -50,7 +52,7 @@ const testimonials = [
         <div class="v3-hero">
           <div class="v3-copy hero-copy">
             <h1 class="hero-h1 ld-rise">Apartment investing with the <em>books open</em></h1>
-            <div class="hero-actions ld-rise"><a href="/book" class="btn">Book an intro call</a></div>
+            <div class="hero-actions ld-rise"><Button href="/book">Book an intro call</Button></div>
             <div class="ls-caption hero-caption"><b>Minimum $50,000 per deal</b>Accredited investors only. <br />Quarterly distributions, typical hold 5 to 7 years.</div>
           </div>
           <div class="v3-photos" role="img" aria-label="Brick apartment facade in daylight">
@@ -81,13 +83,13 @@ const testimonials = [
           <div class="of-plan">
             <h3 class="of-plan-h">The plan, in three sentences</h3>
             <p class="of-plan-p">We are buying a 186-unit community in North Raleigh, 12 minutes from Research Triangle Park. We will renovate 140 kitchens and bathrooms over 30 months and raise rents to match the street. Then we hold for five to seven years and sell, or refinance and keep paying distributions.</p>
-            <div class="of-actions"><a href="/offering" class="btn">See the full investment details</a></div>
+            <div class="of-actions"><Button href="/offering">See the full investment details</Button></div>
             <p class="of-fine">Accredited investors only (Rule 506(c)). Returns shown are projected, not guaranteed. Past performance does not guarantee future results.</p>
           </div>
           <div class="of-figures">
             <div class="of-sm">
               {offerFacts.map((f) => (
-                <div><b class="of-sm-l">{f.label}</b><span class="of-sm-v">{f.value}</span><span class="of-sm-n">{f.note}</span></div>
+                <StatFigure variant="offer" value={f.value} label={f.label} note={f.note} />
               ))}
             </div>
             <div>

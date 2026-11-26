@@ -17,6 +17,7 @@ interface Props {
   flush?: boolean;
 }
 import Select from './Select.astro';
+import Button from './Button.astro';
 
 const { variant = 'deal-summary', bookOpens, id, flush = false } = Astro.props;
 ---
@@ -31,7 +32,7 @@ const { variant = 'deal-summary', bookOpens, id, flush = false } = Astro.props;
           <div data-cta-form>
             <form class="dl-form">
               <label class="dl-field"><span class="dl-sr">Email address</span><input type="email" name="email" required autocomplete="email" placeholder="Your email address" /></label>
-              <button type="submit" class="cta-btn dl-btn">Download the deal summary</button>
+              <Button variant="light" type="submit" class="dl-btn">Download the deal summary</Button>
             </form>
             <p class="dl-note">One email with the PDF. No newsletter unless you ask for it.</p>
           </div>
@@ -43,8 +44,8 @@ const { variant = 'deal-summary', bookOpens, id, flush = false } = Astro.props;
           <h2 class="cta-h">Ask a partner <em>directly.</em></h2>
           <p class="cta-lead">Write to Daniel or Elena. One of them replies within one business day, signed with their own name.</p>
           <div class="cta-mails">
-            <a href="mailto:daniel@ledgerstone.example" class="cta-btn">Email Daniel</a>
-            <a href="mailto:elena@ledgerstone.example" class="cta-btn">Email Elena</a>
+            <Button variant="light" href="mailto:daniel@ledgerstone.example">Email Daniel</Button>
+            <Button variant="light" href="mailto:elena@ledgerstone.example">Email Elena</Button>
           </div>
         </>
       )}
@@ -58,7 +59,7 @@ const { variant = 'deal-summary', bookOpens, id, flush = false } = Astro.props;
               <label><span>Email</span><input type="email" name="email" required autocomplete="email" placeholder="you@example.com" /></label>
               <Select tone="dark" label="Accredited investor?" name="acc" placeholder="Choose one" options={['Yes', 'Not sure', 'No']} />
               <Select tone="dark" label="Class you're leaning towards" name="cls" placeholder="Choose one" options={['Income', 'Growth', 'Not sure yet']} />
-              <button type="submit" class="cta-btn dl-btn">Request the offering documents</button>
+              <Button variant="light" type="submit" class="dl-btn">Request the offering documents</Button>
             </form>
             <p class="dl-note">Offerings are open to accredited investors only (Rule 506(c)). We verify before you can invest, not before you can read.</p>
           </div>
@@ -72,7 +73,7 @@ const { variant = 'deal-summary', bookOpens, id, flush = false } = Astro.props;
           <div data-cta-form>
             <form class="dl-form">
               <label class="dl-field"><span class="dl-sr">Email address</span><input type="email" name="email" required autocomplete="email" placeholder="Your email address" /></label>
-              <button type="submit" class="cta-btn dl-btn">Send me the guide</button>
+              <Button variant="light" type="submit" class="dl-btn">Send me the guide</Button>
             </form>
             <p class="dl-note">One email with the PDF. No newsletter unless you ask for it.</p>
           </div>

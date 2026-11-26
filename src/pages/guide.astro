@@ -10,6 +10,8 @@ import PageHero from '../components/PageHero.astro';
 import QuoteCard from '../components/QuoteCard.astro';
 import CtaBox from '../components/CtaBox.astro';
 import SiteFooter from '../components/SiteFooter.astro';
+import SectionHeading from '../components/SectionHeading.astro';
+import DataTable from '../components/DataTable.astro';
 
 const chapters = [
   ['Chapter 1', 'Is private real estate right for you?', 'Who it suits, who it does not, and how much of your savings it should be.', 'p. 3'],
@@ -31,23 +33,14 @@ const chapters = [
       <section class="oc-sec">
         <span class="sec-label">What is inside</span>
         <div class="v3-wrap">
-          <h2 class="oc-h2">Six chapters, <em>in the order you need them</em></h2>
-          <p class="oc-intro">Start with whether private real estate suits you at all. End with the questions to ask any sponsor, including us.</p>
+          <SectionHeading title="Six chapters, <em>in the order you need them</em>" intro="Start with whether private real estate suits you at all. End with the questions to ask any sponsor, including us." />
           <div class="op-grid">
-            <table class="lt">
-              <caption>Contents</caption>
-              <tbody>
-                {chapters.map(([n, t, d, p]) => (<tr><th scope="row" class="when">{n}</th><td>{t}<span class="sub">{d}</span></td><td class="num">{p}</td></tr>))}
-              </tbody>
-            </table>
-            <table class="lt">
-              <caption>Good to read with</caption>
-              <tbody>
-                <tr><th scope="row">Your CPA</th><td>Chapter 5 is written so you can hand it over as it is.</td></tr>
-                <tr><th scope="row">The deal summary</th><td>One page on Cedar Row, the deal open now.</td></tr>
-                <tr><th scope="row">Our questions page</th><td><a href="/how-it-works" class="tx-link">How investing works</a> has the short answers.</td></tr>
-              </tbody>
-            </table>
+            <DataTable caption="Contents" rows={chapters.map(([n, t, d, p]) => ({ h: n, when: true, cells: [{ v: t, sub: d }, p] }))} />
+            <DataTable caption="Good to read with" rows={[
+              { h: 'Your CPA', cells: [{ v: 'Chapter 5 is written so you can hand it over as it is.' }] },
+              { h: 'The deal summary', cells: [{ v: 'One page on Cedar Row, the deal open now.' }] },
+              { h: 'Our questions page', cells: [{ v: '<a href="/how-it-works" class="tx-link">How investing works</a> has the short answers.', html: true }] },
+            ]} />
           </div>
         </div>
       </section>
@@ -56,15 +49,14 @@ const chapters = [
       <section class="oc-sec">
         <span class="sec-label">Preview</span>
         <div class="v3-wrap">
-          <h2 class="oc-h2">Three pages <em>from inside</em></h2>
-          <p class="oc-intro">Plain words, real numbers, one idea per page.</p>
+          <SectionHeading title="Three pages <em>from inside</em>" intro="Plain words, real numbers, one idea per page." />
           <div class="gd-pages">
             <figure class="gd-page">
               <div class="gd-sheet">
                 <div class="gd-run"><span>Chapter 2</span><span>p. 7</span></div>
                 <h3>How a syndication works</h3>
                 <p>A sponsor finds the building, borrows most of the price from a bank, and raises the rest from investors like you.</p>
-                <table class="lt"><tbody><tr><th scope="row">Bank loan</th><td class="num">67%</td></tr><tr><th scope="row">Investors</th><td class="num">30%</td></tr><tr><th scope="row">The partners</th><td class="num">3%</td></tr></tbody></table>
+                <DataTable rows={[{ h: 'Bank loan', cells: ['67%'] }, { h: 'Investors', cells: ['30%'] }, { h: 'The partners', cells: ['3%'] }]} />
                 <p>You own a share of the building through an LLC. The sponsor runs it; you get the reports.</p>
               </div>
               <figcaption><b>Who does what</b> · the people in every deal</figcaption>
@@ -74,7 +66,7 @@ const chapters = [
                 <div class="gd-run"><span>Chapter 4</span><span>p. 18</span></div>
                 <h3>Fees, in dollars</h3>
                 <p>On a $100,000 investment in Cedar Row, over six years:</p>
-                <table class="lt"><tbody><tr><th scope="row">Acquisition fee</th><td class="num">$3,760</td></tr><tr><th scope="row">Asset management</th><td class="num">$6,000</td></tr></tbody><tfoot><tr><th scope="row">Total fees</th><td class="num">$9,760</td></tr></tfoot></table>
+                <DataTable rows={[{ h: 'Acquisition fee', cells: ['$3,760'] }, { h: 'Asset management', cells: ['$6,000'] }]} foot={{ h: 'Total fees', cells: ['$9,760'] }} />
                 <p>Every projection in our documents is shown after these fees.</p>
               </div>
               <figcaption><b>Fees</b> · worked through on one investment</figcaption>

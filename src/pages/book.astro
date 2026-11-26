@@ -9,6 +9,7 @@ import Layout from '../layouts/Layout.astro';
 import SiteNav from '../components/SiteNav.astro';
 import SiteFooter from '../components/SiteFooter.astro';
 import Select from '../components/Select.astro';
+import Button from '../components/Button.astro';
 
 const days = [[1, 'Tue'], [2, 'Wed'], [3, 'Thu'], [4, 'Fri'], [7, 'Mon'], [8, 'Tue'], [9, 'Wed'], [10, 'Thu'], [11, 'Fri'], [14, 'Mon']] as const;
 const dayNames: Record<string, string> = { Mon: 'Monday', Tue: 'Tuesday', Wed: 'Wednesday', Thu: 'Thursday', Fri: 'Friday' };
@@ -74,7 +75,7 @@ const chips = (from: number, to: number) => slots.slice(from, to).map((t, k) => 
         </div>
         <div class="bp-bar">
           <span class="sum">Your call: <b data-when>Tue 1 December, 6:30 pm ET</b> with <span data-who-name>Daniel Reyes</span></span>
-          <button type="button" class="bp-btn" data-go="details">Continue to your details</button>
+          <Button data-go="details">Continue to your details</Button>
         </div>
       </div>
 
@@ -109,7 +110,7 @@ const chips = (from: number, to: number) => slots.slice(from, to).map((t, k) => 
         </form>
         <div class="bp-bar">
           <span class="sum"><button type="button" class="bp-link" data-go="time">Change the time</button> · <b data-when>Tue 1 December, 6:30 pm ET</b> with <span data-who-name>Daniel Reyes</span></span>
-          <button type="button" class="bp-btn" data-go="done">Confirm the call</button>
+          <Button data-go="done">Confirm the call</Button>
         </div>
         <p class="bp-privacy">We use your details only to prepare for this call. No newsletter unless you ask for it.</p>
       </div>
@@ -124,7 +125,7 @@ const chips = (from: number, to: number) => slots.slice(from, to).map((t, k) => 
               <b>Before the call, if you have 10 minutes</b>
               <ul class="bp-next"><li><a href="/#past-deals" class="tx-link tm-plain">Look through our past deals, including the one that fell short</a></li><li><a href="/how-it-works" class="tx-link tm-plain">Read how investing works: fees, taxes and risks</a></li></ul>
             </div>
-            <div class="bp-done-actions"><a href="/" class="bp-btn">Back to the home page</a><button type="button" class="bp-link" data-go="time">Reschedule</button></div>
+            <div class="bp-done-actions"><Button href="/">Back to the home page</Button><button type="button" class="bp-link" data-go="time">Reschedule</button></div>
           </div>
           <div class="bp-ticket">
             <div class="bp-who"><span class="bp-av bp-av-dr" aria-hidden="true" data-who-av></span><span><b data-who-name>Daniel Reyes</b><span class="bp-who-role"><span data-who-role>Managing Partner</span> · will call you</span></span></div>

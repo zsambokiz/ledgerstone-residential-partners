@@ -9,6 +9,7 @@ import SiteNav from '../components/SiteNav.astro';
 import HowSteps from '../components/HowSteps.astro';
 import CtaBox from '../components/CtaBox.astro';
 import SiteFooter from '../components/SiteFooter.astro';
+import SectionHeading from '../components/SectionHeading.astro';
 
 // Words live in content/page-text.md (How investing works, FAQ)
 const faq = [
@@ -109,11 +110,9 @@ const faq = [
     <section class="oc-sec" aria-labelledby="faq-title">
       <span class="sec-label">Questions</span>
       <div class="v3-wrap fq-grid">
-        <div class="fq-head">
-          <h2 class="oc-h2" id="faq-title">Questions investors <em>ask us first</em></h2>
-          <p>Who can invest, what it costs, how long your money is tied up, taxes and the risks. Short answers here; the full detail is in the offering documents.</p>
+        <SectionHeading variant="column" id="faq-title" title="Questions investors <em>ask us first</em>" intro="Who can invest, what it costs, how long your money is tied up, taxes and the risks. Short answers here; the full detail is in the offering documents.">
           <p class="fq-more">Still unsure? <a href="/book" class="tx-link">Book an intro call</a> and ask a partner directly.</p>
-        </div>
+        </SectionHeading>
         <div class="fq-list" data-faq>
           {faq.map((g, gi) => (
             <div>

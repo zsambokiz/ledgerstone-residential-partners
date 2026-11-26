@@ -9,6 +9,7 @@ import SiteNav from '../components/SiteNav.astro';
 import Partners from '../components/Partners.astro';
 import CtaBox from '../components/CtaBox.astro';
 import SiteFooter from '../components/SiteFooter.astro';
+import Button from '../components/Button.astro';
 
 const officeFacts = [
   { label: 'Founded', value: '2016', note: 'Charlotte, NC' },
@@ -36,7 +37,7 @@ const legal = [
         <div class="tm-hero">
           <div class="tm-copy">
             <h1 class="hero-h1 tm-h1">Who you'll <em>talk to</em></h1>
-            <div><a href="#contact" class="btn">Contact a partner</a></div>
+            <div><Button href="#contact">Contact a partner</Button></div>
             <div class="ls-caption tm-caption"><b>Charlotte and Raleigh</b>Two partners, a small team and an independent advisory board. We reply within one business day.</div>
           </div>
           <div class="tm-ph tm-photo" role="img" aria-label="Two partners in suits talking over a folder"></div>
@@ -64,7 +65,7 @@ const legal = [
           <div class="of-plan">
             <h3 class="of-plan-h">Come and read the files</h3>
             <p class="of-plan-p">Our office is two blocks from the Charlotte Transportation Center. Investors are welcome to visit, read the full deal files and meet the people who run the properties. Elena works from Raleigh and meets investors there.</p>
-            <div class="of-actions"><a href="/book" class="btn">Book a visit</a><a href="#" class="tx-link tm-plain">Get directions</a></div>
+            <div class="of-actions"><Button href="/book">Book a visit</Button><a href="#" class="tx-link tm-plain">Get directions</a></div>
           </div>
           <div class="of-figures">
             <div class="of-sm">

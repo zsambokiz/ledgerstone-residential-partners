@@ -10,6 +10,8 @@ import TrackFigures from '../components/TrackFigures.astro';
 import PastDeals from '../components/PastDeals.astro';
 import CtaBox from '../components/CtaBox.astro';
 import SiteFooter from '../components/SiteFooter.astro';
+import SectionHeading from '../components/SectionHeading.astro';
+import DataTable from '../components/DataTable.astro';
 
 // The 11 deals. Totals must stay 1,420 units and $210.0M (see "Figures that repeat" in content/page-text.md).
 const sold = [
@@ -47,31 +49,14 @@ const terms = [
       <section class="oc-sec">
         <span class="sec-label">All deals</span>
         <div class="v3-wrap">
-          <h2 class="oc-h2">All 11 deals, <em>target next to result</em></h2>
-          <p class="oc-intro">Sold deals show the final return a year (IRR). Deals we still own show the cash paid to investors a year so far, not a guess at the final return.</p>
-          <div class="oc-table-wrap">
-            <table class="lt lt-deals">
-              <caption>Sold: 4 deals</caption>
-              <thead><tr><th>Property</th><th class="num">Bought</th><th class="num">Sold</th><th class="num">Units</th><th class="num">Price</th><th class="num">Target IRR</th><th class="num">Actual IRR</th></tr></thead>
-              <tbody>
-                {sold.map((d) => (
-                  <tr><th scope="row">{d.name}<span class="sub">{d.city}</span></th><td class="num">{d.bought}</td><td class="num">{d.sold}</td><td class="num">{d.units}</td><td class="num">{d.price}</td><td class="num">{d.target}</td><td class="num">{d.actual}{d.below && <span class="pd-flag">Below target</span>}</td></tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-          <div class="oc-table-wrap">
-            <table class="lt lt-deals">
-              <caption>Still owned: 7 deals</caption>
-              <thead><tr><th>Property</th><th class="num">Bought</th><th class="num">Units</th><th class="num">Price</th><th class="num">Target IRR</th><th class="num">Cash paid a year</th></tr></thead>
-              <tbody>
-                {owned.map((d) => (
-                  <tr><th scope="row">{d.name}<span class="sub">{d.city}</span></th><td class="num">{d.bought}</td><td class="num">{d.units}</td><td class="num">{d.price}</td><td class="num">{d.target}</td><td class="num">{d.cash}</td></tr>
-                ))}
-              </tbody>
-              <tfoot><tr><th scope="row">All 11 deals</th><td></td><td class="num">1,420</td><td class="num">$210.0M</td><td></td><td></td></tr></tfoot>
-            </table>
-          </div>
+          <SectionHeading title="All 11 deals, <em>target next to result</em>" intro="Sold deals show the final return a year (IRR). Deals we still own show the cash paid to investors a year so far, not a guess at the final return." />
+          <DataTable variant="wide" size="lt-deals" caption="Sold: 4 deals"
+            head={['Property', 'Bought', 'Sold', 'Units', 'Price', 'Target IRR', 'Actual IRR']}
+            rows={sold.map((d) => ({ h: d.name, sub: d.city, cells: [d.bought, d.sold, d.units, d.price, d.target, { v: d.actual, cls: 'num', flag: d.below ? 'Below target' : undefined }] }))} />
+          <DataTable variant="wide" size="lt-deals" caption="Still owned: 7 deals"
+            head={['Property', 'Bought', 'Units', 'Price', 'Target IRR', 'Cash paid a year']}
+            rows={owned.map((d) => ({ h: d.name, sub: d.city, cells: [d.bought, d.units, d.price, d.target, d.cash] }))}
+            foot={{ h: 'All 11 deals', cells: [{ v: '' }, '1,420', '$210.0M', { v: '' }, { v: '' }] }} />
           <p class="oc-note">Harbor Oaks was bought in 2024 and is still being renovated, so its cash paid is low by plan. Every deal sends a quarterly report to its investors.</p>
         </div>
       </section>
@@ -80,17 +65,10 @@ const terms = [
       <section class="oc-sec" id="how-we-calculate">
         <span class="sec-label">How we calculate</span>
         <div class="v3-wrap fq-grid">
-          <div class="fq-head">
-            <h2 class="oc-h2">How we calculate <em>these figures</em></h2>
-            <p>Every figure is after all fees, from the day investors put money in to the day they got it back. An independent CPA firm checks them every year.</p>
+          <SectionHeading variant="column" title="How we calculate <em>these figures</em>" intro="Every figure is after all fees, from the day investors put money in to the day they got it back. An independent CPA firm checks them every year.">
             <p class="oc-note">Read the <a href="#" class="tx-link">full disclosure</a> or ask us in an <a href="/book" class="tx-link">intro call</a>.</p>
-          </div>
-          <table class="lt">
-            <caption>The words we use</caption>
-            <tbody>
-              {terms.map(([t, s, d]) => (<tr><th scope="row">{t}{s && <span class="sub">{s}</span>}</th><td>{d}</td></tr>))}
-            </tbody>
-          </table>
+          </SectionHeading>
+          <DataTable caption="The words we use" rows={terms.map(([t, s, d]) => ({ h: t, sub: s || undefined, cells: [{ v: d }] }))} />
         </div>
       </section>
 

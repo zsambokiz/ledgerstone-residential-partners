@@ -38,6 +38,8 @@ const fine = {
   guide: 'Edition of November 2026. General information only, not tax, legal or investment advice.',
   'case-study': 'All figures after fees, from the final report (audited). Past performance does not guarantee future results.',
 }[variant];
+import Button from './Button.astro';
+import StatFigure from './StatFigure.astro';
 ---
 
 <section class="oc-sec oc-first">
@@ -59,7 +61,7 @@ const fine = {
           <div class="oc-headcopy">
             <h1 class="oc-h1">How we invest: <em>an honest guide</em></h1>
             <p class="oc-lead">32 pages, written by Daniel and Elena for busy professionals who are new to private real estate. Fees, taxes and risks in plain words, with real numbers.</p>
-            <p class="oc-actions"><a href="#guide-form" class="btn">Get the free guide</a></p>
+            <p class="oc-actions"><Button href="#guide-form">Get the free guide</Button></p>
           </div>
           <div class="gd-cover-wrap">
             <div class="gd-cover" role="img" aria-label="Cover of the guide: How we invest, an honest guide">
@@ -84,7 +86,7 @@ const fine = {
     </div>
     <div class="oc-figs">
       <div class="of-big of-big3">
-        {figs.map((f) => (<div class="oc-fig"><b>{f.label}</b><span class="oc-fig-v">{f.value}</span><span class="oc-fig-n">{f.note}</span></div>))}
+        {figs.map((f) => (<StatFigure variant="ledger" value={f.value} label={f.label} note={f.note} />))}
       </div>
     </div>
     <p class="oc-fine">{fine}</p>
