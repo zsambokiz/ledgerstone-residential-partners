@@ -40,6 +40,7 @@ Components use jobs only, never paint and never hex.
 | `--text-on-dark-muted` | fog #C9C3B8 | muted text on ink (8.6:1) |
 | `--accent` | forest #2F4A3E | the one italic word in a headline, figures, side labels |
 | `--accent-on-dark` | mint | accent on ink |
+| `--text-on-accent-dim` | sage #9CA69C | the dimmed steps in How it works on forest (3.9:1). Large text only, 24px and up |
 | `--action` / `--action-hover` / `--on-action` | ink / forest / paper | primary button |
 | `--line` / `--line-strong` / `--line-on-dark` | stone / stone dark / paper 18% | rules and borders |
 | `--detail` | brass #A07E4A | link underlines and small details. **Never text** (3.3:1) |
@@ -51,7 +52,7 @@ Components use jobs only, never paint and never hex.
 | `--focus` | mint | focus ring, 2px, offset 2px |
 | `--scrim` | ink 62% | modal backdrop |
 
-Every link and button has a visible hover. Every text colour pair must pass 4.5:1 (WCAG AA). Check new pairs with the WebAIM contrast checker.
+Every link and button has a visible hover. Every text colour pair must pass 4.5:1 (WCAG AA); large text (24px and up) needs at least 3:1. Check new pairs with the WebAIM contrast checker.
 
 ## 2. Type
 
@@ -124,7 +125,7 @@ an Astro component in `src/components/` and a board in the canvas "Components" c
 |---|---|---|---|
 | `SiteNav` | current: home, offering, how, team, book | every page | wordmark (5.7), Invest dropdown (3 links with a one-line description), Track record, Team, "Book an intro call" button; Menu toggle under 900px; at 600px and under the button moves into the menu as its last item (full width, ink) so the wordmark fits |
 | `SiteFooter` | full, slim | full everywhere, slim on Book | full: Invest / Firm / Office columns, legal text, cropped wordmark on ink |
-| `HowSteps` | simple, detailed | Home (simple), How investing works (detailed) | forest section, five numbered steps, one open at a time on hover or tap; the last step opens upward |
+| `HowSteps` | simple, detailed | Home (simple), How investing works (detailed) | forest section, five numbered steps, one open at a time on hover or tap; the last step opens upward. Dimmed steps sage (`--text-on-accent-dim`), the open step paper italic |
 | `Partners` | short, full | Home (short), Team (full) | "Two partners. No sales team." Full adds the "How we started" story and direct emails; "Book a call with Daniel/Elena" preselects the partner on /book |
 | `CtaBox` | deal-summary, contact, documents | Home, How it works / Team / Offering | dark box with the cut; always ends with "Rather talk it through first? Book an intro call"; forms are demos |
 | `Select` | light, dark | Book (light), CtaBox documents (dark) | the brand dropdown, see 5.3. Never use a native `<select>` |
@@ -248,3 +249,4 @@ state; this log holds the history.
 - 26 Nov 2026 (Zoltan approved the canvas): Offering page gets Business plan, Projected returns and Amount raised as ledger tables (`.lt`); How investing works gets one FAQ instead of separate Who can invest, Fees, Hold, Taxes and Risks sections. Section 5.4 updated.
 - 26 Nov 2026 (Zoltan): Offering heading: the place line (Newsreader italic, h4, muted) moves under the H1 as a subheading, `--space-4` above it. House rule stands: no small lines above headings.
 - 26 Nov 2026 (Zoltan): side labels stay rotated only while there is 20px either side of them (1400px and up); below that they sit above the heading, lined up with the content, with no scroll animation. Section 5.2.
+- 26 Nov 2026 (Zoltan, after a WAVE contrast error): How it works steps on forest. Dimmed steps were paper at 20% (1.7:1, failed); now solid sage `--text-on-accent-dim` #9CA69C (3.9:1, large text). The highlighted step is paper, white italic (8.6:1), instead of mint. Section 1 updated.

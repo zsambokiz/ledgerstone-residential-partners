@@ -20,6 +20,7 @@
   --paint-mint:        #BFD8C9; /* hover, focus, highlight panels */
   --paint-brass:       #A07E4A; /* underlines and details ONLY: 3.3:1, never small text */
   --paint-fog:         #C9C3B8; /* muted text on ink: 8.6:1 */
+  --paint-sage:        #9CA69C; /* dimmed large text on forest: 3.9:1, 24px and up only */
   --paint-rust:        #A3402F; /* errors and alerts: 5.6:1 with paper */
 
   /* ---------- 2. Jobs (semantic roles): use these everywhere ---------- */
@@ -34,6 +35,7 @@
   --text-on-dark-muted: var(--paint-fog);
   --accent:             var(--paint-forest);
   --accent-on-dark:     var(--paint-mint);
+  --text-on-accent-dim: var(--paint-sage);
   --action:             var(--paint-ink);
   --action-hover:       var(--paint-forest);
   --on-action:          var(--paint-paper);

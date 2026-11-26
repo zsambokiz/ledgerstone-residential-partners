@@ -464,7 +464,7 @@ a{color:var(--link)}a:hover{color:var(--link-hover)}
 .hw-sec .sec-label{color:var(--accent-on-dark)}
 .hw-list{list-style:none;margin:0;padding:0}
 .hw-list>li{position:relative;padding:2px var(--space-10) 2px 0;cursor:pointer}
-.hw-t{all:unset;display:flex;align-items:baseline;gap:var(--space-6);cursor:pointer;color:color-mix(in srgb, var(--text-on-dark) 20%, transparent);transition:color .35s}
+.hw-t{all:unset;display:flex;align-items:baseline;gap:var(--space-6);cursor:pointer;color:var(--text-on-accent-dim);transition:color .35s}
 .hw-t:focus-visible{outline:2px solid var(--focus);outline-offset:6px}
 .hw-n{font-family:var(--font-serif);font-style:italic;font-weight:300;font-size:var(--text-h3);line-height:1;width:1.7em;flex:none;font-variant-numeric:lining-nums}
 .hw-title{font-family:var(--font-serif);font-weight:300;font-size:var(--text-display);line-height:1.08;letter-spacing:-.02em;white-space:nowrap}
@@ -473,7 +473,7 @@ a{color:var(--link)}a:hover{color:var(--link-hover)}
 .hw-p ul{list-style:none;margin:0;padding:var(--space-4) 0 0;border-top:1px solid color-mix(in srgb, var(--panel) 30%, transparent);display:flex;flex-direction:column;gap:var(--space-2);font-family:var(--font-mono);font-size:var(--text-label);letter-spacing:.02em;color:var(--accent-on-dark)}
 .hw-p li::before{content:"\2192";margin-right:var(--space-3)}
 .hw-on .hw-t{color:var(--text-on-dark)}
-.hw-on .hw-title{font-style:italic;color:var(--accent-on-dark)}
+.hw-on .hw-title{font-style:italic;color:var(--text-on-dark)}
 .hw-on .hw-p{opacity:1;transform:none;pointer-events:auto}
 /* Last step: its panel grows upward from the row, so the bullets never run into the divider below */
 .hw-list>li:last-child .hw-p{top:auto;bottom:0}
