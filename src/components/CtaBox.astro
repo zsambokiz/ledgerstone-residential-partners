@@ -15,6 +15,8 @@ interface Props {
   id?: string;
   flush?: boolean;
 }
+import Select from './Select.astro';
+
 const { variant = 'deal-summary', bookOpens, id, flush = false } = Astro.props;
 ---
 
@@ -53,8 +55,8 @@ const { variant = 'deal-summary', bookOpens, id, flush = false } = Astro.props;
             <form class="doc-form">
               <label><span>Full name</span><input type="text" name="name" required autocomplete="name" placeholder="Priya Shah" /></label>
               <label><span>Email</span><input type="email" name="email" required autocomplete="email" placeholder="you@example.com" /></label>
-              <label><span>Accredited investor?</span><select name="acc"><option>Yes</option><option>Not sure</option><option>No</option></select></label>
-              <label><span>Class you're leaning towards</span><select name="cls"><option>Income</option><option>Growth</option><option>Not sure yet</option></select></label>
+              <Select tone="dark" label="Accredited investor?" name="acc" placeholder="Choose one" options={['Yes', 'Not sure', 'No']} />
+              <Select tone="dark" label="Class you're leaning towards" name="cls" placeholder="Choose one" options={['Income', 'Growth', 'Not sure yet']} />
               <button type="submit" class="cta-btn dl-btn">Request the offering documents</button>
             </form>
             <p class="dl-note">Offerings are open to accredited investors only (Rule 506(c)). We verify before you can invest, not before you can read.</p>

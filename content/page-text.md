@@ -68,7 +68,7 @@ Last synced with the code: 26 Nov 2026 (commit after 8b9830b).
 - Alt (photo): Daniel Reyes, Managing Partner
 
 **Elena Marsh** · Partner, Investor Relations · elena@ledgerstone.example (email shown on Team only)
-- Quote: “I write every quarterly report myself and answer investor emails within one working day. If a property falls behind plan, you'll hear it from me first, with the numbers and what we're doing about it.”
+- Quote: “I write every quarterly report myself and answer investor emails within one business day. If a property falls behind plan, you'll hear it from me first, with the numbers and what we're doing about it.”
 - Facts: Former CPA · 12 years in audit | Every report · she writes it | Raleigh · based
 - Button: Book a call with Elena
 - Alt (photo): Elena Marsh, Partner, Investor Relations
@@ -78,8 +78,8 @@ Home only: link "Read our full story"
 Team only, between the two partners: **How we started**
 - H3: A lender and an auditor who got tired of *glossy pitch decks*
 - P1: Ledgerstone began in 2016 at a kitchen table in Charlotte. Daniel Reyes had spent twelve years underwriting apartment loans for a regional bank. Elena Marsh had spent twelve years auditing the funds that bought those apartments. Between them they had read hundreds of sponsor pitch decks, and they kept noticing the same thing: the deals that went wrong rarely had bad buildings. They had investors who couldn't see the numbers.
-- P2: So they started with one rule. Every deal is published with its target and its result, side by side, for as long as the firm exists. The first purchase, in 2017, was a 64-unit community in Greensboro, funded by 38 investors: mostly doctors, engineers and business owners who wanted real assets without becoming landlords.
-- P3: Eleven properties later the rule hasn't changed. One deal in Durham returned less than projected when renovation costs jumped in 2022. It sits on the track record page with a plain explanation, because that is where trust comes from.
+- P2: So they started with one rule. Every deal is published with its target and its result, side by side, for as long as the firm exists. The first purchase, in 2017, was Hawthorne Flats, a 212-unit community in Charlotte, funded by 84 investors: mostly doctors, engineers and business owners who wanted real assets without becoming landlords.
+- P3: Eleven properties later the rule hasn't changed. One deal, Mill Creek in Greensboro, came in below its target when insurance and repair costs ran well over plan. It sits on the track record page with a plain explanation, because that is where trust comes from.
 - Quote: “The goal was never to be the biggest sponsor in the Carolinas. It was to be the one you'd recommend to your own family.” Daniel Reyes
 - P4: The partners put their own money into every deal, 10% of each raise. A small advisory board keeps them honest: a retired Fannie Mae multifamily lender, a Raleigh real estate attorney, and an independent CPA firm that audits every fund each year.
 
@@ -102,7 +102,7 @@ Team only, between the two partners: **How we started**
 **Documents** (Offering)
 - H2: Read the *offering documents.*
 - Lead: The private placement memorandum, the operating agreement and the full deal model for Cedar Row. Elena sends them within one business day.
-- Fields: Full name (placeholder "Priya Shah") · Email (placeholder "you@example.com") · Accredited investor? (Yes / Not sure / No) · Class you're leaning towards (Income / Growth / Not sure yet)
+- Fields: Full name (placeholder "Priya Shah") · Email (placeholder "you@example.com") · Accredited investor? (dropdown, placeholder "Choose one": Yes / Not sure / No) · Class you're leaning towards (dropdown, placeholder "Choose one": Income / Growth / Not sure yet; nothing preselected, so no class is pushed)
 - Button: Request the offering documents
 - Note: Offerings are open to accredited investors only (Rule 506(c)). We verify before you can invest, not before you can read.
 - Done: **Request received.** Elena will email the Cedar Row offering documents within one business day, signed with her name.
@@ -310,7 +310,7 @@ See "CTA box", Contact.
   - When would you like to invest? Now · Within 6 months · Just exploring
   - Are you an adviser asking for a client? No, for myself · Yes, for a client
 - Anything else · Help: Optional. It helps us prepare.
-  - How did you hear about us? Choose one · A colleague or friend · My CPA or adviser · Search · Other
+  - How did you hear about us? (dropdown, placeholder "Choose one") A colleague or friend · My CPA or adviser · Search · Other
   - What should we prepare? *(optional)* (placeholder "For example: how distributions are taxed")
   - Checkbox: Invite my CPA or adviser to the call
 - Bar: Link "Change the time" · **[when]** with [partner name]
@@ -321,7 +321,7 @@ See "CTA box", Contact.
 - H2: You're booked. *Talk soon.*
 - Text: A calendar invite with the video link is on its way to your inbox. If something comes up, reply to that email and [partner first name] will find another time. ("the partner" when First available)
 - **Before the call, if you have 10 minutes**
-  - Look through all 11 past deals, including the one that fell short
+  - Look through our past deals, including the one that fell short
   - Read how investing works: fees, taxes and risks
 - Button: Back to the home page · Link: Reschedule
 - Ticket: [partner name] · [role] · will call you
@@ -356,18 +356,18 @@ See "CTA box", Contact.
 | Minimum investment | $50,000 / $50k | Home hero, Home offering, HowSteps 04, Offering figures and table, Book step 2 amounts |
 | Hold period | 5 to 7 years | Home hero, Home offering, Offering, How investing works lead |
 | Fees | 1.5% at purchase, 1% a year | HowSteps foot |
-| Properties | 11 since 2017 | Home track record, Past deals H2, Team story, Book step 3 |
+| Properties | 11 since 2017 | Home track record, Past deals H2, Team story |
+| Deal that fell short | Mill Creek Apartments, Greensboro: 6.2% vs 11% target, insurance and repair costs | Past deals, Team story, testimonials (Helen R.) |
+| First deal | Hawthorne Flats, Charlotte, 2017: 212 units, 84 investors | Past deals, Team story |
 | Cedar Row | 186 units, built 1998, $31.4M, 14–16% IRR projected, closes 15 Jan 2027 | Home offering, Offering |
 | Cedar Row raise | $7.9M of $12.5M (63%); Income $2.1M of $4.0M left, Growth $2.5M of $8.5M left | Home offering, Offering table |
 | Figures dated | 26 November 2026 | Home offering, Offering |
 | Past-deal results | Hawthorne 17.8%, Brookline 14.1%, Mill Creek 6.2% (target 11%) | Past deals, testimonials |
-| Reply time | One business day | Team hero, CTA contact and documents, Team office, Elena's quote ("working day") |
+| Reply time | One business day | Team hero, CTA contact and documents, Team office, Elena's quote |
 | K-1 | By March 15 | HowSteps 05 |
 | Partners' own money | 10% of each raise | Team story |
 
-## Open copy questions (for Zoltan, not decided)
+## Copy decisions log
 
-1. **Which deal fell short?** The Team story says "One deal in Durham returned less than projected when renovation costs jumped in 2022." Past deals say the one below target is **Mill Creek, Greensboro**, because of insurance and repair costs. Brookline Commons in Durham returned 14.1%.
-2. **First purchase in 2017:** the Team story says a 64-unit community in Greensboro with 38 investors. Past deals show Hawthorne Flats, Charlotte, also bought in 2017 (212 units, 84 investors). Both can be true, but a careful reader may ask.
-3. **"Working day" vs "business day":** Elena's quote says "within one working day"; everywhere else says "one business day".
-4. **"Look through all 11 past deals"** (Book step 3) links to the Home past deals section, which shows 3. It could point to the Track record page once that exists.
+- 26 Nov 2026 (Zoltan: one version everywhere): the deal that fell short is always Mill Creek, Greensboro (insurance and repair costs). The first deal is always Hawthorne Flats, Charlotte, 2017. Always "business day", never "working day". Book step 3 says "Look through our past deals" (the Home section shows three of them).
+- 26 Nov 2026: every dropdown starts on the placeholder "Choose one" with nothing preselected.

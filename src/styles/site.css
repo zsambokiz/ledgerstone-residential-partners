@@ -381,8 +381,8 @@ a{color:var(--link)}a:hover{color:var(--link-hover)}
 .bp-field{display:flex;flex-direction:column;gap:var(--space-2);font-size:var(--text-small);font-weight:500}
 .bp-field.full{grid-column:1 / -1}
 .bp-field i{font-style:normal;font-weight:400;color:var(--text-muted)}
-.bp-field input,.bp-field select,.bp-field textarea{font:inherit;font-weight:400;font-size:var(--text-body);color:var(--text);background:var(--bg-raised);border:0;border-radius:var(--radius);padding:var(--space-3) var(--space-4)}
-.bp-field input:focus,.bp-field select:focus,.bp-field textarea:focus{outline:2px solid var(--focus);outline-offset:2px}
+.bp-field input,.bp-field textarea{font:inherit;font-weight:400;font-size:var(--text-body);color:var(--text);background:var(--bg-raised);border:0;border-radius:var(--radius);padding:var(--space-3) var(--space-4)}
+.bp-field input:focus,.bp-field textarea:focus{outline:2px solid var(--focus);outline-offset:2px}
 
 .bp-q{display:flex;flex-direction:column;gap:var(--space-3);border:0;margin:0;padding:0;min-width:0}
 .bp-q+.bp-q{margin-top:var(--space-6)}
@@ -436,11 +436,10 @@ a{color:var(--link)}a:hover{color:var(--link-hover)}
 .oc-sec{position:relative;border-top:1px solid var(--line);padding-top:var(--space-9);padding-bottom:var(--space-9);--lt:96px}
 .doc-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--space-4);max-width:640px;margin:var(--space-7) auto 0;text-align:left}
 .doc-form label{display:flex;flex-direction:column;gap:var(--space-2);font-size:var(--text-small);font-weight:500;color:var(--text-on-dark)}
-.doc-form input,.doc-form select{font:inherit;font-weight:400;font-size:var(--text-body);color:var(--text-on-dark);background:transparent;border:0;border-bottom:1px solid var(--text-on-dark-muted);border-radius:0;padding:var(--space-3) 0}
-.doc-form select option{color:var(--text)}
+.doc-form input{font:inherit;font-weight:400;font-size:var(--text-body);color:var(--text-on-dark);background:transparent;border:0;border-bottom:1px solid var(--text-on-dark-muted);border-radius:0;padding:var(--space-3) 0}
 .doc-form input::placeholder{color:var(--text-on-dark-muted)}
 .doc-form .full{grid-column:1 / -1}
-.doc-form button{grid-column:1 / -1;justify-self:center;margin-top:var(--space-3)}
+.doc-form>button{grid-column:1 / -1;justify-self:center;margin-top:var(--space-3)}
 @media (max-width:600px){.doc-form{grid-template-columns:minmax(0,1fr)}}
 .hw-more{color:var(--text-on-dark);text-decoration:underline;text-decoration-color:var(--detail);text-underline-offset:5px}
 
@@ -610,10 +609,33 @@ html.modal-open{overflow:hidden}
 .nav-mark{transition:color .2s}.nav-mark:hover{color:var(--accent)}
 .v3-navlist a:hover{box-shadow:inset 0 -1px 0 var(--detail)}
 
-/* Dropdown arrow: one thin chevron for every select (booking form and CTA forms),
-   inset from the right by --chev-inset. Colour follows the field's text. */
-.bp-field select,.doc-form select{--chev:var(--text);--chev-inset:var(--space-4);--chev-s:calc(var(--space-1) * 1.5);appearance:none;cursor:pointer;padding-right:var(--space-7);background-image:linear-gradient(45deg,transparent calc(50% - 1px),var(--chev) calc(50% - 1px),var(--chev) calc(50% + 0.5px),transparent calc(50% + 0.5px)),linear-gradient(135deg,transparent calc(50% - 1px),var(--chev) calc(50% - 1px),var(--chev) calc(50% + 0.5px),transparent calc(50% + 0.5px));background-size:var(--chev-s) var(--chev-s);background-position:calc(100% - var(--chev-inset) - var(--chev-s)) 50%,calc(100% - var(--chev-inset)) 50%;background-repeat:no-repeat}
-.doc-form select{--chev:var(--text-on-dark);--chev-inset:var(--space-1)}
+/* Brand dropdown (Select component). The open list is exactly as wide as the field and sits
+   just under it; options keep the field's padding so the words line up. One thin chevron,
+   inset from the right by --chev-inset, turns over while the list is open.
+   Light = raised paper field (booking page). Dark = underlined field on ink (CTA box forms). */
+.ls-select{--chev-inset:var(--space-4);--chev-s:calc(var(--space-1) * 1.5);--sel-pad-x:var(--space-4);display:flex;flex-direction:column;gap:var(--space-2);min-width:0;font-size:var(--text-small);font-weight:500}
+.ls-select-label i{font-style:normal;font-weight:400;color:var(--text-muted)}
+.ls-select-box{position:relative}
+.ls-select-btn{position:relative;display:block;width:100%;margin:0;text-align:left;font:inherit;font-weight:400;font-size:var(--text-body);color:var(--text);background:var(--bg-raised);border:0;border-radius:var(--radius);padding:var(--space-3) var(--space-7) var(--space-3) var(--sel-pad-x);cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ls-select-btn::after{content:"";position:absolute;top:50%;right:var(--chev-inset);width:calc(var(--chev-s) * 2);height:var(--chev-s);margin-top:calc(var(--chev-s) / -2);background-image:linear-gradient(45deg,transparent calc(50% - 1px),currentColor calc(50% - 1px),currentColor calc(50% + 0.5px),transparent calc(50% + 0.5px)),linear-gradient(135deg,transparent calc(50% - 1px),currentColor calc(50% - 1px),currentColor calc(50% + 0.5px),transparent calc(50% + 0.5px));background-size:var(--chev-s) var(--chev-s);background-position:0 0,100% 0;background-repeat:no-repeat;transition:transform .2s ease}
+.ls-open .ls-select-btn::after{transform:rotate(180deg)}
+.ls-select-empty{color:var(--text-muted)}
+.ls-select-btn:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+.ls-select-list{position:absolute;left:0;right:0;top:calc(100% + var(--space-1));z-index:30;margin:0;padding:var(--space-1) 0;list-style:none;background:var(--bg-raised);border-radius:var(--radius);outline:1px solid var(--line-strong);outline-offset:-1px;max-height:calc(var(--space-9) * 3);overflow-y:auto;font-size:var(--text-body);font-weight:400;text-align:left}
+.ls-select-list[hidden]{display:none}
+.ls-select-opt{position:relative;padding:var(--space-3) var(--space-7) var(--space-3) var(--sel-pad-x);color:var(--text);cursor:pointer}
+.ls-select-opt.ls-active{background:var(--link-hover-bg)}
+.ls-select-opt[aria-selected="true"]{color:var(--accent);font-weight:500}
+.ls-select-opt[aria-selected="true"]::after{content:"";position:absolute;top:50%;right:calc(var(--chev-inset) + var(--space-1));width:var(--space-3);height:var(--space-2);margin-top:calc(var(--space-1) * -1);border-left:1px solid currentColor;border-bottom:1px solid currentColor;transform:rotate(-45deg)}
+/* Dark: on the ink CTA box, an underlined field like the other inputs there */
+.ls-select-dark{--chev-inset:var(--space-1);--sel-pad-x:0;color:var(--text-on-dark)}
+.ls-select-dark .ls-select-label i{color:var(--text-on-dark-muted)}
+.ls-select-dark .ls-select-btn{color:var(--text-on-dark);background:transparent;border-radius:0;border-bottom:1px solid var(--text-on-dark-muted)}
+.ls-select-dark .ls-select-empty{color:var(--text-on-dark-muted)}
+.ls-select-dark .ls-select-list{--sel-pad-x:var(--space-4);background:var(--bg-dark);outline-color:var(--line-on-dark)}
+.ls-select-dark .ls-select-opt{color:var(--text-on-dark)}
+.ls-select-dark .ls-select-opt.ls-active{background:var(--line-on-dark)}
+.ls-select-dark .ls-select-opt[aria-selected="true"]{color:var(--accent-on-dark)}
 
 /* Side labels: fade in as they enter, then drift down a little while the page scrolls.
    Pure CSS scroll-driven animation; browsers without it (and reduced motion) show the label still. */

@@ -8,6 +8,7 @@
 import Layout from '../layouts/Layout.astro';
 import SiteNav from '../components/SiteNav.astro';
 import SiteFooter from '../components/SiteFooter.astro';
+import Select from '../components/Select.astro';
 
 const days = [[1, 'Tue'], [2, 'Wed'], [3, 'Thu'], [4, 'Fri'], [7, 'Mon'], [8, 'Tue'], [9, 'Wed'], [10, 'Thu'], [11, 'Fri'], [14, 'Mon']] as const;
 const dayNames: Record<string, string> = { Mon: 'Monday', Tue: 'Tuesday', Wed: 'Wednesday', Thu: 'Thursday', Fri: 'Friday' };
@@ -100,7 +101,7 @@ const chips = (from: number, to: number) => slots.slice(from, to).map((t, k) => 
           <div class="bp-row">
             <div><h2>Anything else</h2><p class="help">Optional. It helps us prepare.</p></div>
             <div class="bp-fields">
-              <label class="bp-field full"><span>How did you hear about us?</span><select name="source"><option>Choose one</option><option>A colleague or friend</option><option>My CPA or adviser</option><option>Search</option><option>Other</option></select></label>
+              <Select class="bp-field full" label="How did you hear about us?" name="source" placeholder="Choose one" options={['A colleague or friend', 'My CPA or adviser', 'Search', 'Other']} />
               <label class="bp-field full"><span>What should we prepare? <i>(optional)</i></span><textarea name="notes" rows="3" placeholder="For example: how distributions are taxed"></textarea></label>
               <label class="bp-check full bp-span"><input type="checkbox" name="cpa" /> Invite my CPA or adviser to the call</label>
             </div>
@@ -121,7 +122,7 @@ const chips = (from: number, to: number) => slots.slice(from, to).map((t, k) => 
             <p class="bp-done-p">A calendar invite with the video link is on its way to your inbox. If something comes up, reply to that email and <span data-who-first>Daniel</span> will find another time.</p>
             <div class="bp-before">
               <b>Before the call, if you have 10 minutes</b>
-              <ul class="bp-next"><li><a href="/#past-deals" class="tx-link tm-plain">Look through all 11 past deals, including the one that fell short</a></li><li><a href="/how-it-works" class="tx-link tm-plain">Read how investing works: fees, taxes and risks</a></li></ul>
+              <ul class="bp-next"><li><a href="/#past-deals" class="tx-link tm-plain">Look through our past deals, including the one that fell short</a></li><li><a href="/how-it-works" class="tx-link tm-plain">Read how investing works: fees, taxes and risks</a></li></ul>
             </div>
             <div class="bp-done-actions"><a href="/" class="bp-btn">Back to the home page</a><button type="button" class="bp-link" data-go="time">Reschedule</button></div>
           </div>

@@ -45,7 +45,8 @@ Astro 7 + Tailwind 4, static. Designer: Zoltan. The design is made in the Claude
 
 - Pages: `/` (Home v3 on tokens), `/offering`, `/how-it-works`, `/team`, `/book`. Each canvas board has a page.
 - Components and variants: `SiteNav` (current: home | offering | how | team | book), `SiteFooter` (full | slim),
-  `CtaBox` (deal-summary | contact | documents; `flush` on Home), `Partners` (short | full), `HowSteps` (simple | detailed).
+  `CtaBox` (deal-summary | contact | documents; `flush` on Home), `Partners` (short | full), `HowSteps` (simple | detailed),
+  `Select` (light | dark: the brand dropdown; never use a native `<select>`).
 - Shared styles: `src/styles/site.css` (ported from the canvas `site.css`), plus `ledgerstone.css` for `.sec-label`.
 - Reference PNGs per section: `design/sections/<page>-<section>-<1440|1024|390>.png` (home-*, offering-*, how-*, team-*, book-*).
 - Booking: every "Book an intro call" links to `/book`. `BookingModal.astro` is not used on any page.
