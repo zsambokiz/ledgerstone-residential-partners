@@ -30,7 +30,7 @@ Components use jobs only, never paint and never hex.
 | `--line` / `--line-strong` / `--line-on-dark` | stone / stone dark / paper 18% | rules and borders |
 | `--detail` | brass #A07E4A | link underlines and small details. **Never text** (3.3:1) |
 | `--error` | rust #A3402F | form error text and borders only (5.6:1) |
-| `--alert` / `--on-alert` | rust / paper | alert badge (5.6:1). Note: the Past deals 'Below its 11% target' flag uses `--panel` + `--text` (mint, Zoltan's pick), not alert |
+| `--alert` / `--on-alert` | rust / paper | alert badge (5.6:1), e.g. the Past deals 'Below its 11% target' flag (rust, Zoltan's pick) |
 | `--focus` | mint | focus ring, 2px, offset 2px |
 | `--scrim` | ink 62% | modal backdrop |
 
@@ -132,6 +132,6 @@ Add a line whenever a design call is made during the build.
 - 2026-11-26: Homepage rebuilt from the canvas boards "Home v3 on tokens" 1/2 and 2/2, using the canvas
   components as Astro components (SiteNav, SiteFooter, CtaBox, Partners, HowSteps). Canvas styles ported
   to src/styles/site.css. Added --alert / --on-alert to tokens.css (already listed in this spec and in the
-  canvas copy of tokens.css). Open question for Zoltan: the canvas renders the 'Below its 11% target' flag
-  in rust (--alert); the note in section 2 says mint. The build follows the canvas for now.
+  canvas copy of tokens.css). The 'Below its 11% target' flag stays rust (--alert / --on-alert): Zoltan's
+  pick, the old mint note in section 2 is corrected.
   Reference screenshots of every homepage section are in design/sections/ (1440, 1024, 390).
