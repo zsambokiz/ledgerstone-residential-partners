@@ -20,7 +20,7 @@ Last synced with the code: 26 Nov 2026 (commit after 8b9830b).
 - Tagline: Real assets. Open books.
 
 ### Site nav
-- Wordmark: Ledgerstone *Residential*
+- Wordmark: Ledgerstone | RESIDENTIAL / PARTNERS (name, rule, two caps lines)
 - Invest (dropdown)
   - Current offering · The deal open to investors now
   - How investing works · Five steps from intro call to distributions
@@ -29,6 +29,7 @@ Last synced with the code: 26 Nov 2026 (commit after 8b9830b).
 - Team
 - Button: Book an intro call
 - Mobile toggle: Menu / Close
+- On phones (600px and under) the Book an intro call button moves into the menu as its last item, same words.
 
 ### Footer (full)
 - **Invest:** Current offering · How investing works · Deal summary (PDF)
@@ -108,7 +109,7 @@ Team only, between the two partners: **How we started**
 - Done: **Request received.** Elena will email the Cedar Row offering documents within one business day, signed with her name.
 
 ### Screen reader labels (not visible)
-- Nav: Main · Loader: Loading
+- Nav: Main · Nav wordmark link: Ledgerstone Residential Partners, home · Loader: Loading
 - Book page: Booking steps · each day button reads as "[Weekday] [date] December", e.g. Tuesday 1 December
 - Home testimonials dots: Testimonial pages
 
@@ -371,3 +372,4 @@ See "CTA box", Contact.
 
 - 26 Nov 2026 (Zoltan: one version everywhere): the deal that fell short is always Mill Creek, Greensboro (insurance and repair costs). The first deal is always Hawthorne Flats, Charlotte, 2017. Always "business day", never "working day". Book step 3 says "Look through our past deals" (the Home section shows three of them).
 - 26 Nov 2026: every dropdown starts on the placeholder "Choose one" with nothing preselected.
+- 26 Nov 2026: nav wordmark is option G, "Ledgerstone | Residential Partners" (Zoltan). Loader and footer wordmarks unchanged for now.

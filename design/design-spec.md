@@ -72,6 +72,8 @@ Use the class (`.t-h2`) or the variables (`var(--text-h2)`).
 | `.t-small` | Plex Sans 400/500 | 14px | 1.5 | tables, captions, form fields' labels |
 | `.t-label` | Plex Sans 500 | 13px | 1 | side labels (caps, 0.14em), nav, fine print |
 | `--text-wordmark` | Newsreader 300 | 72 → 262px | tight | footer "Ledgerstone" wordmark only |
+| `--text-mark-name` | Newsreader 400 | 26.4px × `--wm` | 1 | wordmark name (nav size at `--wm:1`) |
+| `--text-mark-cap` | Plex Sans 500 caps, 0.2em | 8px × `--wm`, never under 8px | 1 | wordmark "Residential / Partners" |
 
 Icon glyph sizes (the × close button, arrows, drop cap, initials) are marked
 `/* token-check: ignore */` in the code; they are drawings, not text.
@@ -116,7 +118,7 @@ an Astro component in `src/components/` and a board in the canvas "Components" c
 
 | Component | Variants | Used on | Notes |
 |---|---|---|---|
-| `SiteNav` | current: home, offering, how, team, book | every page | wordmark, Invest dropdown (3 links with a one-line description), Track record, Team, "Book an intro call" button; Menu toggle under 900px |
+| `SiteNav` | current: home, offering, how, team, book | every page | wordmark (5.7), Invest dropdown (3 links with a one-line description), Track record, Team, "Book an intro call" button; Menu toggle under 900px; at 600px and under the button moves into the menu as its last item (full width, ink) so the wordmark fits |
 | `SiteFooter` | full, slim | full everywhere, slim on Book | full: Invest / Firm / Office columns, legal text, cropped wordmark on ink |
 | `HowSteps` | simple, detailed | Home (simple), How investing works (detailed) | forest section, five numbered steps, one open at a time on hover or tap; the last step opens upward |
 | `Partners` | short, full | Home (short), Team (full) | "Two partners. No sales team." Full adds the "How we started" story and direct emails; "Book a call with Daniel/Elena" preselects the partner on /book |
@@ -177,6 +179,15 @@ bar (no top rule) carries the chosen time and the next button. Confirmation: min
 - Hovers: 0.2s colour and background changes. Dropdown chevron turns in 0.2s.
 - The loader, side labels and page transitions respect reduced motion.
 
+### 5.7 Wordmark
+
+Option G, "name and rule", chosen 26 Nov. One source: `.wm` in site.css, used by the nav (`.nav-mark.wm`).
+"Ledgerstone" in Newsreader 400 (`--text-mark-name`, ink), a 1px brass rule (`--detail`) as tall as the caps,
+`--space-3` either side, then "Residential" over "Partners" in Plex Sans 500 caps (`--text-mark-cap`, 0.2em, forest).
+Scale with one number, `--wm` (1 in the nav, 0.88 at 600px and under). On ink add `.wm-on-dark` (paper name, mint caps).
+Hover in the nav turns the name forest. Screen readers hear "Ledgerstone Residential Partners, home".
+The canvas board "Wordmark" shows it large, on ink, in the nav and on a phone. Loader and footer wordmarks are not changed yet.
+
 ## 6. House rules
 
 1. This file first: a design change is not done until the right section here says so.
@@ -217,3 +228,4 @@ state; this log holds the history.
 - 26 Nov 2026: Brand dropdown (Select component) replaces every native select: the open list is exactly as wide as its field, options keep the field padding, mint hover, forest tick on the chosen one, one thin chevron that turns over. Light on the booking page, underlined dark on the CTA box. Every dropdown starts on 'Choose one' with nothing preselected. Copy made consistent everywhere (Mill Creek is the deal that fell short, Hawthorne Flats the first deal, 'business day').
 - 26 Nov 2026: This file is now the single source of truth for the design (Zoltan). Every change, from the canvas or the code, updates the right section here in the same commit, not only this log. Sections 4 to 6 rewritten to match the current site and canvas (components with variants, buttons and links, side label, forms and the dropdown, figures and tables, booking page, motion).
 - 26 Nov 2026: CSS down to two files (Zoltan): tokens.css (values) and site.css (everything else). ledgerstone.css, the loader's own styles and Lenis's CSS moved into site.css; global.css and Tailwind removed (the base reset Tailwind brought is kept in site.css). Screenshots of every page at 1440, 1024 and 390 match before and after.
+- 26 Nov 2026: Wordmark G, name and rule (Zoltan): new section 5.7, tokens `--text-mark-name` and `--text-mark-cap`, used in the nav. On phones the nav's Book an intro call button moves into the menu so the full name fits. The A to H variations board was cut down to this one wordmark.

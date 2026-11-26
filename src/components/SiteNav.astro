@@ -24,7 +24,7 @@ const investCurrent = current === 'offering' || current === 'how';
 
 <header class="v3-bar" data-site-nav>
   <div class="v3-wrap nav-row">
-    <a href="/" class="nav-mark">Ledgerstone <em class="v3-mark-sub">Residential</em></a>
+    <a href="/" class="nav-mark wm" aria-label="Ledgerstone Residential Partners, home"><span class="n">Ledgerstone</span><span class="rule" aria-hidden="true"></span><span class="stack"><span class="cap">Residential</span><span class="cap">Partners</span></span></a>
     <nav class="v3-nav" aria-label="Main" id="main-nav">
       <ul class="v3-navlist">
         <li class="nav-dd-item">
@@ -40,6 +40,7 @@ const investCurrent = current === 'offering' || current === 'how';
         </li>
         <li><a href="/#track-record">Track record</a></li>
         <li><a href="/team" aria-current={current === 'team' ? 'page' : undefined}>Team</a></li>
+        <li class="nav-book"><a href="/book" data-open={bookOpens}>Book an intro call</a></li>
       </ul>
     </nav>
     <a href="/book" class="v3-cta nav-cta" data-open={bookOpens} aria-current={current === 'book' ? 'page' : undefined}>Book an intro call</a>
