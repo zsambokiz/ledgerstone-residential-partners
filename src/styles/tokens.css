@@ -19,7 +19,7 @@
   --paint-mint:        #BFD8C9; /* hover, focus, highlight panels */
   --paint-brass:       #A07E4A; /* underlines and details ONLY: 3.3:1, never small text */
   --paint-fog:         #C9C3B8; /* muted text on ink: 8.6:1 */
-  --paint-rust:        #A3402F; /* form errors only: 5.6:1 on paper */
+  --paint-rust:        #A3402F; /* errors and alerts: 5.6:1 with paper */
 
   /* ---------- 2. Jobs (semantic roles): use these everywhere ---------- */
   --bg:                 var(--paint-paper);
@@ -41,7 +41,9 @@
   --line-on-dark:       rgba(245, 241, 232, 0.18);
   --focus:              var(--paint-mint);
   --detail:             var(--paint-brass);
-  --error:              var(--paint-rust);
+  --error:              var(--paint-rust);  /* form error text and borders */
+  --alert:              var(--paint-rust);  /* alert badge background, e.g. 'Below its 11% target' */
+  --on-alert:           var(--paint-paper); /* text on an alert badge: 5.6:1 */
   --scrim:              rgba(28, 39, 51, 0.62);
   --shadow-modal:       0 30px 36px rgba(15, 22, 30, 0.45);
   --grain:              url('/images/paper-grain.svg');

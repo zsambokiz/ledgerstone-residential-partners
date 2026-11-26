@@ -1,212 +1,51 @@
 ---
 /**
- * Site footer: Invest / Firm / Office columns, the legal/disclaimer bar,
- * and an oversized "Ledgerstone" wordmark cropped by the footer's bottom edge.
+ * SiteFooter: the canvas component "SiteFooter".
+ * variant "full": Invest / Firm / Office columns, disclaimer, cropped wordmark.
+ * variant "slim": one dark line with the disclaimer (Book page).
+ * bookOpens: id of a <dialog> the "Book an intro call" link opens instead of /book.
  */
-interface FooterLink {
-  label: string;
-  href?: string;
-  /** id of a <dialog> to open instead of following href */
-  opens?: string;
-}
-
 interface Props {
-  bookingOpens?: string;
+  variant?: 'full' | 'slim';
+  bookOpens?: string;
 }
-
-const { bookingOpens } = Astro.props;
-
-const columns: { title: string; links: FooterLink[] }[] = [
-  {
-    title: 'Invest',
-    links: [
-      { label: 'Current offering', href: '/#offering' },
-      { label: 'How investing works', href: '#' },
-      { label: 'Investor guide', href: '#' },
-    ],
-  },
-  {
-    title: 'Firm',
-    links: [
-      { label: 'Track record', href: '/#track-record' },
-      { label: 'Team', href: '/#team' },
-      bookingOpens
-        ? { label: 'Book an intro call', opens: bookingOpens }
-        : { label: 'Book an intro call', href: '#' },
-    ],
-  },
-];
-
-const year = new Date().getFullYear();
+const { variant = 'full', bookOpens } = Astro.props;
 ---
 
-<footer class="site-footer">
-  <div class="wrap">
-    <div class="ft-top">
-      {columns.map((col) => (
+{variant === 'full' ? (
+  <footer class="ft">
+    <div class="v3-wrap">
+      <div class="ft-top">
         <div>
-          <b class="ft-head">{col.title}</b>
+          <b class="ft-h">Invest</b>
           <ul class="ft-list">
-            {col.links.map((l) => (
-              <li>
-                {l.opens ? (
-                  <button type="button" class="ft-link ft-link-btn" data-open={l.opens}>{l.label}</button>
-                ) : (
-                  <a href={l.href} class="ft-link">{l.label}</a>
-                )}
-              </li>
-            ))}
+            <li><a href="/offering" class="ft-link">Current offering</a></li>
+            <li><a href="/how-it-works" class="ft-link">How investing works</a></li>
+            <li><a href="/#deal-summary" class="ft-link">Deal summary (PDF)</a></li>
           </ul>
         </div>
-      ))}
-
-      <div>
-        <b class="ft-head">Office</b>
-        <address class="ft-address">
-          Ledgerstone Residential Partners<br />
-          200 South Tryon Street<br />
-          Suite 1400<br />
-          Charlotte, NC 28202
-        </address>
+        <div>
+          <b class="ft-h">Firm</b>
+          <ul class="ft-list">
+            <li><a href="/#track-record" class="ft-link">Track record</a></li>
+            <li><a href="/team" class="ft-link">Team</a></li>
+            <li><a href="/book" class="ft-link" data-open={bookOpens}>Book an intro call</a></li>
+          </ul>
+        </div>
+        <div>
+          <b class="ft-h">Office</b>
+          <p class="ft-addr">Ledgerstone Residential Partners<br />200 South Tryon Street<br />Suite 1400<br />Charlotte, NC 28202</p>
+        </div>
       </div>
+      <div class="ft-bottom">
+        <p class="ft-legal">Concept site for a fictional company, made for a design challenge. Figures are invented and nothing here is an offer to sell or a solicitation to buy securities. Offerings are made only to accredited investors through the offering documents.</p>
+        <span class="ft-meta"><span>© 2026 Ledgerstone Residential Partners LLC</span><a href="#" class="ft-link ft-small">Disclosures</a><a href="#" class="ft-link ft-small">Privacy</a></span>
+      </div>
+      <div class="ft-name" aria-hidden="true">Ledgerstone</div>
     </div>
-
-    <div class="ft-bottom">
-      <p>
-        Concept site for a fictional company, made for a design challenge. Figures are invented and nothing here is an
-        offer to sell or a solicitation to buy securities. Offerings are made only to accredited investors through the
-        offering documents.
-      </p>
-      <span class="ft-legal">
-        <span>© {year} Ledgerstone Residential Partners LLC</span>
-        <a href="#" class="ft-link ft-link-muted">Disclosures</a>
-        <a href="#" class="ft-link ft-link-muted">Privacy</a>
-      </span>
-    </div>
-
-    <div class="ft-name" aria-hidden="true">Ledgerstone</div>
-  </div>
-</footer>
-
-<style>
-  .site-footer {
-
-    background: var(--bg-dark);
-    color: var(--text-on-dark);
-    padding-top: var(--space-9);
-    padding-bottom: 0;
-    font-family: var(--font-sans);
-    font-size: var(--text-body);
-    line-height: 1.55;
-    overflow: hidden;
-  }
-  .wrap {
-    max-width: 1320px;
-    margin: 0 auto;
-    padding-left: max(var(--space-4), env(safe-area-inset-left, 0px));
-    padding-right: max(var(--space-4), env(safe-area-inset-right, 0px));
-    box-sizing: border-box;
-  }
-  .ft-top {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: var(--space-7);
-    padding-bottom: var(--space-4);
-  }
-  .ft-head {
-    display: block;
-    font-size: var(--text-label);
-    font-weight: 500;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    color: var(--accent-on-dark);
-  }
-  .ft-list {
-    list-style: none;
-    margin: var(--space-4) 0 0;
-    padding: 0;
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-3);
-  }
-  .ft-link {
-    color: var(--text-on-dark);
-    text-decoration: none;
-    font-size: var(--text-body);
-  }
-  .ft-link:hover {
-    color: var(--accent-on-dark);
-    text-decoration: underline;
-    text-decoration-color: var(--detail);
-    text-underline-offset: 4px;
-  }
-  .ft-link-btn {
-    background: none;
-    border: 0;
-    padding: 0;
-    font-family: inherit;
-    line-height: inherit;
-    cursor: pointer;
-    text-align: left;
-  }
-  .ft-link-muted {
-    color: var(--text-on-dark-muted);
-    font-size: var(--text-label);
-  }
-  .ft-address {
-    margin: var(--space-4) 0 0;
-    font-style: normal;
-    font-size: var(--text-body);
-    line-height: 1.6;
-  }
-  .ft-name {
-    font-family: var(--font-serif);
-    font-weight: 300;
-    font-size: var(--text-wordmark);
-    line-height: 0.9;
-    letter-spacing: -0.045em;
-    white-space: nowrap;
-    /* Negative bottom margin lets the footer's overflow crop the letters' base */
-    margin: var(--space-8) 0 -0.32em;
-    color: var(--text-on-dark);
-  }
-  .ft-bottom {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    align-items: flex-end;
-    gap: var(--space-5) var(--space-7);
-    margin-top: var(--space-7);
-    padding-top: var(--space-5);
-    border-top: 1px solid var(--line-on-dark);
-    font-size: var(--text-label);
-    color: var(--text-on-dark-muted);
-    line-height: 1.55;
-  }
-  .ft-bottom p {
-    margin: 0;
-    max-width: 78ch;
-  }
-  .ft-legal {
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--space-2) var(--space-5);
-  }
-
-  @media (max-width: 900px) {
-    .site-footer {
-      padding-top: var(--space-8);
-    }
-    .ft-top {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: var(--space-7) var(--space-5);
-    }
-    .ft-top > div:last-child {
-      grid-column: 1 / -1;
-    }
-    .ft-name {
-      font-size: 18.5vw; /* token-check: ignore (glyph / wordmark size) */
-      margin-top: var(--space-7);
-    }
-  }
-</style>
+  </footer>
+) : (
+  <footer class="bp-foot">
+    <div class="v3-wrap"><span class="ft-legal">Concept site for a fictional company, made for a design challenge. Figures are invented and nothing here is an offer to sell or a solicitation to buy securities.</span><span>© 2026 Ledgerstone Residential Partners LLC</span></div>
+  </footer>
+)}

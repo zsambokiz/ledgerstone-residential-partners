@@ -1,0 +1,87 @@
+---
+/**
+ * HowSteps: the canvas component "HowSteps" (forest-green "How it works" section).
+ * Hover or click a step to open it; the open step shows its text.
+ * variant "simple":   one line per step, link to the How investing works page (Home)
+ * variant "detailed": paragraph and bullets per step (How investing works page)
+ * bookOpens: id of a <dialog> the "Book an intro call" button opens instead of /book.
+ */
+interface Props {
+  variant?: 'simple' | 'detailed';
+  bookOpens?: string;
+}
+const { variant = 'simple', bookOpens } = Astro.props;
+
+const steps = [
+  {
+    n: '01', title: 'Intro call', line: '30 minutes with a partner. No pitch deck.',
+    p: '30 minutes with Daniel or Elena. We ask what you want from your money, walk you through the current deal, and tell you plainly if it is not a fit.',
+    list: ['Video or phone call', 'No pitch deck', 'Bring your CPA if you like'],
+  },
+  {
+    n: '02', title: 'Verify accreditation', line: 'An independent check, usually 1 to 2 business days.',
+    p: 'Our offerings are open to accredited investors only. An independent service checks a short letter from your CPA or attorney.',
+    list: ['One letter, uploaded securely', 'Usually 1 to 2 business days', 'Valid for 90 days'],
+  },
+  {
+    n: '03', title: 'Review documents', line: 'Everything we used to decide, with answers in writing.',
+    p: 'You get everything we used to decide: the offering memorandum, the operating agreement and the full deal model. We answer every question in writing.',
+    list: ['Private placement memorandum', 'Operating agreement', 'Underwriting model in Excel'],
+  },
+  {
+    n: '04', title: 'Invest', line: 'From $50,000, signed online, held in escrow until closing.',
+    p: 'Sign online and wire your money to the fund’s escrow account. It stays there until the purchase closes.',
+    list: ['Minimum $50,000', 'E-signature, no printing', 'Escrow at a US bank'],
+  },
+  {
+    n: '05', title: 'Quarterly reports', line: 'Rent, occupancy, spending and distributions. K-1 by March 15.',
+    p: 'Every quarter you see what we see: rent collected, occupancy, spending and distributions. Your K-1 arrives every March.',
+    list: ['Quarterly report and call', 'Distributions by bank transfer', 'K-1 by March 15'],
+  },
+];
+const simple = variant === 'simple';
+---
+
+<section class="hw-sec" id="how-it-works">
+  <span class="sec-label">How it works</span>
+  <div class="v3-wrap">
+    <ol class="hw-list" data-hw>
+      {steps.map((s, i) => (
+        <li class:list={{ 'hw-on': i === 0 }}>
+          <button type="button" class="hw-t" aria-expanded={i === 0 ? 'true' : 'false'}><span class="hw-n">{s.n}</span><span class="hw-title">{s.title}</span></button>
+          <div class="hw-p">
+            {simple ? <p>{s.line}</p> : (
+              <>
+                <p>{s.p}</p>
+                <ul>{s.list.map((x) => <li>{x}</li>)}</ul>
+              </>
+            )}
+          </div>
+        </li>
+      ))}
+    </ol>
+    {simple ? (
+      <div class="hw-foot"><a href="/book" class="cta-btn" data-open={bookOpens}>Book an intro call</a><a href="/how-it-works" class="hw-more">Fees, taxes and risks, step by step</a><span>Fees: 1.5% at purchase, 1% a year. Nothing else.</span></div>
+    ) : (
+      <div class="hw-foot"><a href="/book" class="cta-btn" data-open={bookOpens}>Book an intro call</a><span>Fees in plain numbers: 1.5% at purchase, 1% a year. Nothing else.</span></div>
+    )}
+  </div>
+</section>
+
+<script>
+  // One step open at a time: hover (pointer devices) or click/tap opens it.
+  document.querySelectorAll<HTMLElement>('[data-hw]').forEach((list) => {
+    const rows = [...list.children] as HTMLElement[];
+    const open = (row: HTMLElement) => {
+      rows.forEach((r) => {
+        const on = r === row;
+        r.classList.toggle('hw-on', on);
+        r.querySelector('.hw-t')?.setAttribute('aria-expanded', String(on));
+      });
+    };
+    rows.forEach((r) => {
+      r.addEventListener('mouseenter', () => open(r));
+      r.addEventListener('click', () => open(r));
+    });
+  });
+</script>

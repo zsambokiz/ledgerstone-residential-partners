@@ -129,3 +129,9 @@ Add a line whenever a design call is made during the build.
   116px → 92px, track record figures 76px → 64px. Spacing rounded to the 10-step scale.
   Retired #8C8478 (failed contrast), #4E5560 (now --text), #CFE3D6 (now mint) and one-off greys.
   Added --error (rust) for form errors.
+- 2026-11-26: Homepage rebuilt from the canvas boards "Home v3 on tokens" 1/2 and 2/2, using the canvas
+  components as Astro components (SiteNav, SiteFooter, CtaBox, Partners, HowSteps). Canvas styles ported
+  to src/styles/site.css. Added --alert / --on-alert to tokens.css (already listed in this spec and in the
+  canvas copy of tokens.css). Open question for Zoltan: the canvas renders the 'Below its 11% target' flag
+  in rust (--alert); the note in section 2 says mint. The build follows the canvas for now.
+  Reference screenshots of every homepage section are in design/sections/ (1440, 1024, 390).

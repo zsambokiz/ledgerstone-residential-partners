@@ -1,12 +1,21 @@
 ---
+/**
+ * Homepage: built from the canvas boards "Home v3 on tokens" (1/2 and 2/2).
+ * Shared pieces are components (same as the canvas Components column):
+ * SiteNav, HowSteps (simple), Partners (short), CtaBox (deal-summary), SiteFooter (full).
+ * Page-only sections (hero, track record, offering, testimonials, past deals) live here.
+ * Styles: src/styles/site.css (ported from the canvas) + ledgerstone.css (section label, modal shell).
+ */
 import Layout from '../layouts/Layout.astro';
-import SiteHeader from '../components/SiteHeader.astro';
+import PageLoader from '../components/PageLoader.astro';
+import SiteNav from '../components/SiteNav.astro';
+import HowSteps from '../components/HowSteps.astro';
+import Partners from '../components/Partners.astro';
+import CtaBox from '../components/CtaBox.astro';
 import SiteFooter from '../components/SiteFooter.astro';
 import BookingModal from '../components/BookingModal.astro';
-import TeamSection from '../components/TeamSection.astro';
-import PageLoader from '../components/PageLoader.astro';
-import CtaSection from '../components/CtaSection.astro';
-import '../styles/ledgerstone.css';
+
+const BOOK = 'booking-modal';
 
 const trackFigures = [
   { value: '11', label: 'Properties since 2017' },
@@ -16,1119 +25,204 @@ const trackFigures = [
 ];
 
 const offerFacts = [
-  { label: 'Purchase price', value: '$31.4M', note: '($169k per unit)', modalNote: '($169k per unit)' },
-  { label: 'Projected return', value: '14–16%', note: '(IRR, projected)', modalNote: '(IRR, projected, not guaranteed)' },
-  { label: 'Units', value: '186', note: '(Built 1998)', modalNote: '(Built 1998, 140 to renovate)' },
-  { label: 'Minimum', value: '$50k', note: '(Per investor)', modalNote: '(Income or Growth class)' },
-  { label: 'Hold', value: '5–7 yrs', note: '(Quarterly reports)', modalNote: '(Quarterly distributions)' },
-  { label: 'Closes', value: '15 Jan', note: '(2027)', modalNote: '(2027, or when fully raised)' },
+  { label: 'Purchase price', value: '$31.4M', note: '($169k per unit)' },
+  { label: 'Projected return', value: '14–16%', note: '(IRR, projected)' },
+  { label: 'Units', value: '186', note: '(Built 1998)' },
+  { label: 'Minimum', value: '$50k', note: '(Per investor)' },
+  { label: 'Hold', value: '5–7 yrs', note: '(Quarterly reports)' },
+  { label: 'Closes', value: '15 Jan', note: '(2027)' },
 ];
 
-const rents = [
-  { year: '2022', value: '1,180', h: 132 },
-  { year: '2023', value: '1,215', h: 136 },
-  { year: '2024', value: '1,240', h: 139 },
-  { year: '2025', value: '1,262', h: 141 },
-  { year: '2026', value: '1,275', h: 143 },
-  { year: 'Target', value: '1,520', h: 170, target: true },
+const testimonials = [
+  { c: 'ts-c1', name: 'Priya S.', role: 'Orthopedic surgeon, Charlotte', alt: 'Portrait of Priya S., orthopedic surgeon', quote: '“I see patients until seven. I needed someone who would do the homework and then show me every number.”', deal: '$100,000 in Hawthorne Flats', result: '17.8% actual' },
+  { c: 'ts-c2', name: 'Marcus T.', role: 'Corporate attorney, Raleigh', alt: 'Portrait of Marcus T., corporate attorney', quote: '“I read the offering documents like a contract. These were the first ones with nothing hidden in the footnotes.”', deal: '$150,000 in Brookline Commons', result: '14.1% actual' },
+  { c: 'ts-c3', name: 'Helen R.', role: 'Anesthesiologist, Durham', alt: 'Portrait of Helen R., anesthesiologist', quote: '“When Mill Creek fell short, Elena called me before the report came out. That call is why I invested again.”', deal: '$75,000 in Mill Creek', result: '6.2% actual' },
+  { c: 'ts-c4', name: 'David K.', role: 'Dentist and practice owner, Greensboro', alt: 'Portrait of David K., dentist', quote: '“My CPA checks every K-1. She says theirs are the cleanest she gets.”', deal: '$50,000 in Hawthorne Flats', result: '17.8% actual' },
 ];
 
-const uses = [
-  ['Purchase price', '$31,400k', '83.7%'],
-  ['Renovation (140 units)', '$4,200k', '11.2%'],
-  ['Closing costs and fees', '$1,000k', '2.7%'],
-  ['Reserves', '$900k', '2.4%'],
-];
-
-const sources = [
-  ['Senior loan (Fannie Mae, 10-year fixed)', '$25,000k', '66.7%'],
-  ['Investor equity', '$11,250k', '30.0%'],
-  ["Partners' equity", '$1,250k', '3.3%'],
-];
-
-const compareRows = [
-  ['Best for', 'Investors who want regular cash now', 'Investors who want the most long-term growth'],
-  ['Distributions', 'Quarterly, from the first quarter', 'None until sale or refinance'],
-  ['Preferred return', '8% a year, paid first', '8% a year, added up and paid at sale'],
-  ['Share of profit on sale', '20%', '70%'],
-  ['Projected return (IRR)', '10–11%', '16–19%'],
-  ['Projected equity multiple', '1.6×', '2.0–2.3×'],
-  ['Who is paid first', 'Income class', 'After the Income class'],
-  ['Tax', 'K-1 each year, share of depreciation', 'K-1 each year, share of depreciation'],
-  ['Minimum', '$50,000', '$50,000'],
-  ['Still available', '$2.1M of $4.0M', '$2.5M of $8.5M'],
+const pastDeals = [
+  { cls: 'pd-a', ph: 'pd-ph1', name: 'Hawthorne Flats', units: '212 units', price: '($18.4M purchase price)', where: 'Charlotte, NC · 2017 to 2022', desc: 'A mid-rise community with balconies near South End. We upgraded the interiors and gardens, then sold to a regional owner.', irr: '17.8%', held: '5 yrs', investors: '84' },
+  { cls: 'pd-b', ph: 'pd-ph2', name: 'Brookline Commons', units: '264 units', price: '($26.1M purchase price)', where: 'Durham, NC · 2018 to 2023', desc: 'A modern mid-rise close to Duke. Interior upgrades on 190 units, and a refinance in year three that returned 40% of capital early.', irr: '14.1%', held: '5 yrs', investors: '126' },
+  { cls: 'pd-a pd-c', ph: 'pd-ph3', name: 'Mill Creek Apartments', units: '168 units', price: '($14.2M purchase price)', where: 'Greensboro, NC · 2019 to 2024', desc: 'Insurance and repair costs ran well over plan. It came in below target, and the final report explains why.', irr: '6.2%', held: '5 yrs', investors: '61', flag: 'Below its 11% target' },
 ];
 ---
 
 <Layout
   title="Ledgerstone Residential · Apartment investing with the books open"
   description="Apartment investing with the books open. Every Ledgerstone deal is published with its result."
-  bodyClass="ls-body"
 >
   <PageLoader />
-  <div class="ls">
-    <!-- HEADER + HERO -->
+  <div class="v3-light page">
+    <!-- HERO (nav sits inside, as on the canvas) -->
     <section class="hero-sec">
-      <SiteHeader ctaOpens="booking-modal" />
-
-      <div class="wrap">
-        <div class="hero">
-          <div class="hero-copy">
+      <SiteNav current="home" bookOpens={BOOK} />
+      <div class="v3-wrap">
+        <div class="v3-hero">
+          <div class="v3-copy hero-copy">
             <h1 class="hero-h1 ld-rise">Apartment investing with the <em>books open</em></h1>
-            <div class="hero-actions ld-rise">
-              <button type="button" class="btn" data-open="booking-modal">Book an intro call</button>
-            </div>
-            <p class="hero-caption">
-              <b>Minimum $50,000 per deal</b>
-              Accredited investors only.<br />Quarterly distributions, typical hold 5 to 7 years.
-            </p>
+            <div class="hero-actions ld-rise"><a href="/book" class="btn" data-open={BOOK}>Book an intro call</a></div>
+            <div class="ls-caption hero-caption"><b>Minimum $50,000 per deal</b>Accredited investors only. <br />Quarterly distributions, typical hold 5 to 7 years.</div>
           </div>
-          <div class="hero-photos" role="img" aria-label="Brick apartment facade in daylight">
-            <div class="hero-photo ld-zoom"></div>
+          <div class="v3-photos" role="img" aria-label="Brick apartment facade in daylight">
+            <div class="v3-ph-main ld-zoom"></div>
           </div>
         </div>
       </div>
     </section>
 
     <!-- TRACK RECORD -->
-    <section class="track" id="track-record">
-      <div class="wrap track-inner">
-        <span class="eyebrow">Our track record</span>
-        <h2 class="display-xl track-h2">Every deal, published with <em>its result</em></h2>
-        <p class="lede">
-          Eleven apartment communities across the Carolinas since 2017. We show each one's target next to what it
-          actually returned, including the one that fell short.
-        </p>
-
-        <div class="figs">
+    <section class="tr-sec" id="track-record">
+      <div class="v3-wrap tr-wrap">
+        <span class="kicker">Our track record</span>
+        <h2 class="h-display tr-h">Every deal, published with <em>its result</em></h2>
+        <p class="tr-lead">Eleven apartment communities across the Carolinas since 2017. We show each one's target next to what it actually returned, including the one that fell short.</p>
+        <div class="v3-figs tr-figs">
           {trackFigures.map((f) => (
-            <div class="fig">
-              <span class="fig-num">{f.value}</span>
-              <span class="fig-label">{f.label}</span>
-            </div>
+            <div class="tr-fig"><span class="tr-num">{f.value}</span><span class="tr-label">{f.label}</span></div>
           ))}
         </div>
-
-        <p class="track-foot">
-          *Total purchase price of all 11 properties. <a href="#">See how we calculate these figures</a>, or read the{' '}
-          <a href="#" class="gold-link">full disclosure</a>.
-        </p>
-        <p class="track-note">
-          Concept site for a fictional company. Figures are invented and nothing here is an offer to sell securities.
-          Photos: Pexels.
-        </p>
+        <p class="tr-note">*Total purchase price of all 11 properties. <a href="#" class="u-link">See how we calculate these figures</a>, or read the <a href="#" class="u-link u-accent">full disclosure</a>.</p>
+        <p class="tr-fine">Concept site for a fictional company. Figures are invented and nothing here is an offer to sell securities. Photos: Pexels.</p>
       </div>
     </section>
 
-    <!-- CURRENT OFFERING -->
-    <section class="offer" id="offering">
+    <!-- CURRENT OFFERING (no pop-ups: the button goes to /offering) -->
+    <section class="of-sec" id="offering">
       <span class="sec-label">Current offering</span>
-      <div class="wrap">
+      <div class="v3-wrap">
         <div class="of-stage">
           <div class="of-head">
-            <h2 class="of-h2">Cedar Row <em>Apartments</em></h2>
-            <p class="of-loc">Raleigh, North Carolina</p>
+            <h2 class="h-display of-h">Cedar Row <em>Apartments</em></h2>
+            <p class="of-place">Raleigh, North Carolina</p>
           </div>
-
-          <div class="of-facts-top">
-            <b>186 units · Built 1998</b>
-            Value-add renovation<br />Closes 15 January 2027
-          </div>
-
-          <div class="of-photo" role="img" aria-label="Stepped apartment terraces in late-afternoon sun"></div>
-
+          <div class="of-facts-top"><b>186 units · Built 1998</b>Value-add renovation<br />Closes 15 January 2027</div>
+          <div class="of-photo" role="img" aria-label="Stepped apartment blocks at Cedar Row in warm daylight"></div>
           <p class="of-asat">Figures as at 26 November 2026</p>
         </div>
 
         <div class="of-detail">
           <div class="of-plan">
-            <h3 class="of-h3">The plan, in three sentences</h3>
-            <p class="of-plan-text">
-              We are buying a 186-unit community in North Raleigh, 12 minutes from Research Triangle Park. We will
-              renovate 140 kitchens and bathrooms over 30 months and raise rents to match the street. Then we hold for
-              five to seven years and sell, or refinance and keep paying distributions.
-            </p>
-            <div class="actions">
-              <button type="button" class="btn" data-open="detail-modal">See the full investment details</button>
-              <button type="button" class="text-btn" data-open="compare-modal">Compare Income vs Growth</button>
-            </div>
-            <p class="small-note">
-              Accredited investors only (Rule 506(c)). Returns shown are projected, not guaranteed. Past performance
-              does not guarantee future results.
-            </p>
+            <h3 class="of-plan-h">The plan, in three sentences</h3>
+            <p class="of-plan-p">We are buying a 186-unit community in North Raleigh, 12 minutes from Research Triangle Park. We will renovate 140 kitchens and bathrooms over 30 months and raise rents to match the street. Then we hold for five to seven years and sell, or refinance and keep paying distributions.</p>
+            <div class="of-actions"><a href="/offering" class="btn">See the full investment details</a></div>
+            <p class="of-fine">Accredited investors only (Rule 506(c)). Returns shown are projected, not guaranteed. Past performance does not guarantee future results.</p>
           </div>
-
-          <div class="of-right">
+          <div class="of-figures">
             <div class="of-sm">
               {offerFacts.map((f) => (
-                <div>
-                  <b class="sm-label">{f.label}</b>
-                  <span class="sm-value">{f.value}</span>
-                  <span class="sm-note">{f.note}</span>
-                </div>
+                <div><b class="of-sm-l">{f.label}</b><span class="of-sm-v">{f.value}</span><span class="of-sm-n">{f.note}</span></div>
               ))}
             </div>
             <div>
-              <div class="raised-row">
-                <b class="sm-label">Raised so far</b>
-                <span class="raised-amt"><span class="raised-num">$7.9M</span> of $12.5M · 63%</span>
-              </div>
-              <div class="bar-track" role="img" aria-label="63% of the $12.5M equity raise committed">
-                <div class="bar-fill" style="width: 63%"></div>
-              </div>
+              <div class="of-raised"><b>Raised so far</b><span><span class="of-raised-v">$7.9M</span> of $12.5M · 63%</span></div>
+              <div class="of-bar" role="img" aria-label="63% of the $12.5M equity raise committed"><div class="of-bar-fill"></div></div>
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <TeamSection bookingOpens="booking-modal" />
+    <!-- HOW INVESTING WORKS (component, simple variant) -->
+    <HowSteps variant="simple" bookOpens={BOOK} />
 
-    <!-- MODAL: INVESTMENT DETAILS -->
-    <dialog data-lenis-prevent class="modal mdl" id="detail-modal" aria-labelledby="detail-title">
-      <div class="mdl-shell" style="--w: 1240px">
-      <button type="button" class="mdl-close" aria-label="Close" data-close>×</button>
-      <div class="mdl-panel panel">
-        <span class="sec-label mdl-label">Investment details</span>
-        <div class="dt-head">
-          <div>
-            <h2 class="modal-h2" id="detail-title">The numbers behind the deal</h2>
-            <p class="dt-lede">Every figure from the offering documents, on one page. Projected figures are not guaranteed.</p>
+    <!-- TESTIMONIALS SLIDER -->
+    <section class="ts-sec" data-ts>
+      <span class="sec-label">Investors</span>
+      <div class="v3-wrap">
+        <div class="ts-head">
+          <h2 class="h-display">Happy <em>customers</em></h2>
+          <div class="ts-nav">
+            <button type="button" class="ts-btn ts-prev ts-off" aria-label="Previous investors" data-ts-prev><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M16 10H4M9 5l-5 5 5 5" fill="none" stroke="currentColor" stroke-width="1.4"></path></svg></button>
+            <button type="button" class="ts-btn ts-next" aria-label="Next investors" data-ts-next><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.4"></path></svg></button>
           </div>
-          <div class="dt-photo" role="img" aria-label="Cedar Row Apartments, stepped apartment blocks in warm daylight"></div>
         </div>
-
-        <div class="big3">
-          {offerFacts.map((f) => (
-            <div class="big-item">
-              <b>{f.label}</b>
-              <span class="big-value">{f.value}</span>
-              <span class="big-note">{f.modalNote}</span>
-            </div>
+        <div class="ts-track" data-ts-track>
+          {testimonials.map((t) => (
+            <article class:list={['ts-card', t.c]}>
+              <div class="ts-name">{t.name}</div>
+              <div class="ts-role">{t.role}</div>
+              <div class="ts-photo" role="img" aria-label={t.alt}></div>
+              <div class="ts-quote">
+                <span class="ts-kicker">Why I invest</span>
+                <p>{t.quote}</p>
+                <div class="ts-deal">{t.deal} · <b>{t.result}</b></div>
+              </div>
+            </article>
           ))}
         </div>
+        <div class="ts-dots" role="group" aria-label="Testimonial pages">
+          {[0, 1, 2].map((i) => (
+            <button type="button" class:list={['ts-dot', { 'ts-on': i === 0 }]} aria-label={`Page ${i + 1}`} data-ts-dot={i}></button>
+          ))}
+        </div>
+      </div>
+    </section>
 
-        <div class="two">
-          <div>
-            <b class="col-label">Average rent per unit, per month</b>
-            <div class="huge">$1,275</div>
-            <div
-              class="rent-chart"
-              role="img"
-              aria-label="Average monthly rent: 2022 $1,180, 2023 $1,215, 2024 $1,240, 2025 $1,262, 2026 $1,275, target after renovation $1,520"
-            >
-              {rents.map((r) => (
-                <div class:list={['rent-col', { target: r.target }]}>
-                  <span class="rent-val">{r.value}</span>
-                  <div class="rent-bar-wrap"><div class="rent-bar" style={`height: ${r.h}px`}></div></div>
-                  <span class="rent-year">{r.year}</span>
-                </div>
-              ))}
-            </div>
-            <p class="chart-note">Actual rents from the seller's rent roll. Target is our projection after renovation.</p>
-            <table class="money">
-              <caption>Where the money goes</caption>
-              <tbody>
-                {uses.map(([a, b, c]) => (
-                  <tr><td>{a}</td><td class="num">{b}</td><td class="num pct">{c}</td></tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-          <div>
-            <b class="col-label">Raised so far</b>
-            <div class="huge">$7.9M</div>
-            <div class="committed">
-              <div class="committed-row"><span>Committed</span><span><b>63%</b> of $12.5M</span></div>
-              <div class="committed-bar" role="img" aria-label="63% of the $12.5M equity raise committed">
-                <div style="width: 63%"></div>
+    <!-- PAST DEALS -->
+    <section class="pd-sec" id="past-deals">
+      <span class="sec-label">Past deals</span>
+      <div class="v3-wrap">
+        <div class="pd-head">
+          <h2 class="h-display pd-h">Three of our 11 deals, <em>with the results.</em></h2>
+          <p class="pd-lead">Each of these has been sold, so every number is what investors actually got back. One of them missed its target, and we show that too.</p>
+        </div>
+        <div class="pd-list">
+          {pastDeals.map((d) => (
+            <article class:list={['pd-deal', d.cls]}>
+              <div class:list={['pd-photo', d.ph]} role="img" aria-label={`${d.name}, exterior`}></div>
+              <div class="pd-panel">
+                <a href="#" class="pd-arrow" aria-label={`Read the ${d.name} final report`}><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
+                <div><div class="pd-big">{d.units}</div><div class="pd-sub">{d.price}</div></div>
               </div>
-              <div class="committed-row committed-scale"><span>$0</span><span>$12.5M</span></div>
-            </div>
-            <p class="chart-note">Partners' own money in this deal: $1.25M (10% of the raise).</p>
-            <table class="money">
-              <caption>How it's funded</caption>
-              <tbody>
-                {sources.map(([a, b, c]) => (
-                  <tr><td>{a}</td><td class="num">{b}</td><td class="num pct">{c}</td></tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
+              <div class="pd-text">
+                <div><h3 class="pd-name">{d.name}</h3><div class="pd-where">{d.where}</div></div>
+                <p class="pd-desc">{d.desc}</p>
+                <div class="pd-figs"><div><span>{d.irr}</span><b>Actual return (IRR)</b></div><div><span>{d.held}</span><b>Held</b></div><div><span>{d.investors}</span><b>Investors</b></div></div>
+                {d.flag && <span class="pd-flag">{d.flag}</span>}
+              </div>
+            </article>
+          ))}
         </div>
-
-        <div class="modal-foot">
-          <div class="actions">
-            <a href="#" class="btn">Request the offering documents</a>
-            <button type="button" class="text-btn" data-open="compare-modal">Compare Income vs Growth</button>
-          </div>
-          <p class="small-note">
-            Figures as at 26 November 2026. Returns are projected, not guaranteed. Accredited investors only (Rule
-            506(c)).
-          </p>
+        <div class="pd-foot">
+          <a href="#" class="cta-btn">See all previous results</a>
+          <span class="pd-fine">Past performance does not guarantee future results.</span>
         </div>
       </div>
-      </div>
-    </dialog>
+    </section>
 
-    <!-- MODAL: INCOME VS GROWTH -->
-    <dialog data-lenis-prevent class="modal mdl" id="compare-modal" aria-labelledby="compare-title">
-      <div class="mdl-shell" style="--w: 1080px">
-      <button type="button" class="mdl-close" aria-label="Close" data-close>×</button>
-      <div class="mdl-panel panel">
-        <span class="sec-label mdl-label">Two ways to invest</span>
-        <h2 class="modal-h2 modal-h2-sm" id="compare-title">Income or Growth: same building, different timing</h2>
-        <p class="compare-lede">
-          Both classes own the same share of Cedar Row. Income pays you every quarter. Growth pays nothing until the
-          sale, then takes a larger share of the profit.
-        </p>
-        <div class="table-scroll">
-          <table class="compare">
-            <thead>
-              <tr>
-                <th><span class="sr-only">Feature</span></th>
-                <th scope="col"><span class="cls">Class A</span><span class="cls-name">Income</span></th>
-                <th scope="col"><span class="cls">Class B</span><span class="cls-name">Growth</span></th>
-              </tr>
-            </thead>
-            <tbody>
-              {compareRows.map(([k, a, b]) => (
-                <tr><th scope="row">{k}</th><td>{a}</td><td>{b}</td></tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-        <div class="modal-foot">
-          <div class="actions">
-            <a href="#" class="btn">Request the offering documents</a>
-            <button type="button" class="text-btn" data-open="detail-modal">Back to the investment details</button>
-          </div>
-          <p class="small-note">
-            Projected figures, not guaranteed. Your class choice is final at signing. Ask your CPA how each fits your
-            tax position.
-          </p>
-        </div>
-      </div>
-      </div>
-    </dialog>
+    <!-- WHO YOU'LL TALK TO (component, short variant) -->
+    <Partners variant="short" bookOpens={BOOK} />
 
-    <BookingModal />
+    <!-- CLOSING CTA + DEAL SUMMARY (component, deal-summary variant) -->
+    <CtaBox variant="deal-summary" bookOpens={BOOK} id="deal-summary" flush />
 
-    <CtaSection bookingOpens="booking-modal" />
-    <SiteFooter bookingOpens="booking-modal" />
+    <SiteFooter variant="full" bookOpens={BOOK} />
   </div>
+
+  <BookingModal id={BOOK} />
 </Layout>
 
 <script>
-  type LenisLike = { stop(): void; start(): void };
-  const getLenis = () => (window as Window & { lenis?: LenisLike }).lenis;
-
-  // Modals
-  const dialogs = document.querySelectorAll<HTMLDialogElement>('dialog.modal');
-  document.querySelectorAll<HTMLElement>('[data-open]').forEach((btn) =>
-    btn.addEventListener('click', (e) => {
-      e.preventDefault();
-      const target = document.getElementById(btn.dataset.open!) as HTMLDialogElement | null;
-      if (!target) return;
-      dialogs.forEach((d) => d !== target && d.open && d.close());
-      if (!target.open) {
-        target.showModal();
-        target.scrollTop = 0;
-        document.documentElement.classList.add('modal-open');
-        getLenis()?.stop();
-      }
-    }),
-  );
-  dialogs.forEach((d) => {
-    d.querySelectorAll('[data-close]').forEach((b) => b.addEventListener('click', () => d.close()));
-    // Close when clicking the dimmed backdrop (outside the panel)
-    d.addEventListener('click', (e) => {
-      if (e.target === d) d.close();
-    });
-    d.addEventListener('close', () => {
-      // Another modal may have opened in its place
-      if (![...dialogs].some((x) => x.open)) {
-        document.documentElement.classList.remove('modal-open');
-        getLenis()?.start();
-      }
-    });
+  // Testimonials slider: 3 positions, arrows and dots.
+  document.querySelectorAll<HTMLElement>('[data-ts]').forEach((sec) => {
+    const track = sec.querySelector<HTMLElement>('[data-ts-track]')!;
+    const prev = sec.querySelector<HTMLButtonElement>('[data-ts-prev]')!;
+    const next = sec.querySelector<HTMLButtonElement>('[data-ts-next]')!;
+    const dots = [...sec.querySelectorAll<HTMLButtonElement>('[data-ts-dot]')];
+    let i = 0;
+    const go = (n: number) => {
+      i = Math.max(0, Math.min(2, n));
+      track.classList.remove('ts-i1', 'ts-i2');
+      if (i) track.classList.add(`ts-i${i}`);
+      prev.classList.toggle('ts-off', i === 0);
+      next.classList.toggle('ts-off', i === 2);
+      dots.forEach((d, k) => {
+        d.classList.toggle('ts-on', k === i);
+        d.setAttribute('aria-current', String(k === i));
+      });
+    };
+    prev.addEventListener('click', () => go(i - 1));
+    next.addEventListener('click', () => go(i + 1));
+    dots.forEach((d, k) => d.addEventListener('click', () => go(k)));
   });
 </script>
-
-<style is:global>
-  html.modal-open {
-    overflow: hidden;
-  }
-  body.ls-body {
-    margin: 0;
-    background-color: var(--bg);
-    color: var(--text);
-  }
-</style>
-
-<style>
-  .ls {
-
-    font-family: var(--font-sans);
-    font-size: var(--text-body);
-    line-height: 1.55;
-    color: var(--text);
-    background-color: var(--bg);
-    background-image: var(--grain);
-    background-size: 240px 240px;
-    overflow-x: clip;
-  }
-  .ls em {
-    color: var(--accent);
-  }
-  .ls a {
-    color: var(--text);
-  }
-  .ls a:hover {
-    color: var(--accent);
-  }
-
-  .wrap {
-    max-width: 1320px;
-    margin: 0 auto;
-    padding-left: max(var(--space-4), env(safe-area-inset-left, 0px));
-    padding-right: max(var(--space-4), env(safe-area-inset-right, 0px));
-    box-sizing: border-box;
-  }
-
-  /* Shared bits */
-  .btn {
-    display: inline-block;
-    background: var(--action);
-    color: var(--on-action) !important;
-    text-decoration: none;
-    padding: var(--space-4) var(--space-5);
-    font-weight: 500;
-    font-size: var(--text-body);
-    line-height: 1.3;
-    border-radius: var(--radius);
-    border: 0;
-    cursor: pointer;
-    font-family: inherit;
-  }
-  .btn:hover {
-    background: var(--action-hover);
-  }
-  .text-btn {
-    background: none;
-    border: 0;
-    padding: 0;
-    cursor: pointer;
-    font: inherit;
-    font-size: var(--text-body);
-    color: var(--text);
-    text-decoration: underline;
-    text-decoration-color: var(--detail);
-    text-underline-offset: 5px;
-    min-height: 44px;
-  }
-  .text-btn:hover {
-    color: var(--accent);
-  }
-  .actions {
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--space-4) var(--space-5);
-    align-items: center;
-  }
-  .eyebrow {
-    font-size: var(--text-label);
-    font-weight: 500;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-    color: var(--accent);
-  }
-  .small-note {
-    margin: 0;
-    font-size: var(--text-label);
-    color: var(--text-muted);
-    max-width: 52ch;
-  }
-  .sr-only {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    overflow: hidden;
-    clip: rect(0 0 0 0);
-    white-space: nowrap;
-  }
-
-  /* Hero */
-  .hero-sec {
-    overflow: hidden;
-  }
-  .hero {
-    position: relative;
-    height: 880px;
-  }
-  .hero-copy {
-    position: absolute;
-    left: 0;
-    top: 72px;
-    bottom: 0;
-    width: 46%;
-    z-index: 2;
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-  }
-  .hero-h1 {
-    margin: 0 0 var(--space-7);
-    font-family: var(--font-serif);
-    font-weight: 300;
-    font-size: var(--text-display);
-    line-height: 0.98;
-    letter-spacing: -0.02em;
-    text-wrap: balance;
-    max-width: 644px;
-  }
-  .hero-caption {
-    margin: auto 0 var(--space-7);
-    font-size: var(--text-label);
-    color: var(--text-muted);
-    line-height: 1.45;
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-1);
-    max-width: 276px;
-  }
-  .hero-caption b {
-    color: var(--text);
-    font-weight: 500;
-  }
-  .hero-photo {
-    position: absolute;
-    left: 18%;
-    right: 0;
-    top: 72px;
-    height: 808px;
-    background: url('/images/hero-facade.jpg') center 38% / cover;
-    clip-path: polygon(44% 0, 100% 0, 100% 64%, 92% 64%, 92% 100%, 10% 100%, 10% 90%, 4% 90%, 4% 72%, 0 72%, 0 50%, 6% 50%, 6% 42%, 44% 42%);
-  }
-
-  /* Track record */
-  .track {
-    padding-top: var(--space-9);
-    padding-bottom: var(--space-9);
-    border-top: 1px solid var(--line);
-  }
-  .track-inner {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    text-align: center;
-  }
-  .display-xl {
-    font-family: var(--font-serif);
-    font-weight: 300;
-    font-size: var(--text-display);
-    line-height: 0.98;
-    letter-spacing: -0.02em;
-    text-wrap: balance;
-  }
-  .track-h2 {
-    margin: var(--space-6) 0 0;
-    max-width: 14ch;
-  }
-  .lede {
-    margin: var(--space-6) 0 0;
-    font-size: var(--text-lead);
-    font-weight: 300;
-    line-height: 1.5;
-    color: var(--text);
-    max-width: 46ch;
-  }
-  .figs {
-    display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: var(--space-5);
-    width: 100%;
-    max-width: 1120px;
-    margin-top: var(--space-9);
-  }
-  .fig {
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-2);
-  }
-  .fig + .fig {
-    border-left: 1px solid var(--line);
-  }
-  .fig-num {
-    font-family: var(--font-serif);
-    font-size: var(--text-h2);
-    line-height: 1;
-    letter-spacing: -0.02em;
-    font-variant-numeric: lining-nums;
-    color: var(--accent);
-  }
-  .fig-label {
-    font-size: var(--text-body);
-    color: var(--text-muted);
-  }
-  .track-foot {
-    margin: var(--space-9) 0 0;
-    font-size: var(--text-small);
-    color: var(--text);
-  }
-  .track-foot a {
-    text-underline-offset: 3px;
-  }
-  .gold-link {
-    color: var(--accent) !important;
-    text-decoration-color: var(--detail);
-  }
-  .track-note {
-    margin: var(--space-4) 0 0;
-    font-size: var(--text-label);
-    color: var(--text-muted);
-  }
-
-  /* Offering */
-  .offer {
-    --lt: 96px;
-    position: relative;
-    border-top: 1px solid var(--line);
-    padding-top: var(--space-9);
-    padding-bottom: var(--space-9);
-  }
-  .of-stage {
-    position: relative;
-    height: 960px;
-  }
-  .of-head {
-    position: absolute;
-    left: 0;
-    top: 0;
-    width: 62%;
-    z-index: 2;
-  }
-  .of-h2 {
-    margin: 0;
-    font-family: var(--font-serif);
-    font-weight: 300;
-    font-size: var(--text-display);
-    line-height: 0.96;
-    letter-spacing: -0.025em;
-    max-width: 537px;
-  }
-  .of-loc {
-    margin: var(--space-4) 0 0;
-    font-family: var(--font-serif);
-    font-size: var(--text-h4);
-    font-style: italic;
-    color: var(--text-muted);
-  }
-  .of-facts-top {
-    position: absolute;
-    left: 0;
-    top: 380px;
-    z-index: 2;
-    font-size: var(--text-body);
-    line-height: 1.45;
-  }
-  .of-facts-top b {
-    display: block;
-    font-weight: 500;
-  }
-  .of-photo {
-    position: absolute;
-    left: 8%;
-    right: 0;
-    top: 0;
-    height: 960px;
-    background: url('/images/offering-terraces.jpg') 40% center / cover;
-    clip-path: polygon(60% 0, 100% 0, 100% 100%, 20% 100%, 20% 93%, 30% 93%, 30% 87%, 18% 87%, 18% 72%, 15% 72%, 15% 62%, 18% 62%, 18% 56%, 6% 56%, 6% 43%, 18% 43%, 18% 37%, 60% 37%);
-  }
-  .of-asat {
-    position: absolute;
-    left: 0;
-    bottom: 24px;
-    z-index: 2;
-    margin: 0;
-    font-size: var(--text-label);
-    color: var(--text-muted);
-  }
-  .of-detail {
-    display: grid;
-    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
-    gap: var(--space-9);
-    align-items: start;
-    margin-top: var(--space-9);
-  }
-  .of-plan {
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-5);
-  }
-  .of-plan .actions {
-    margin-top: var(--space-2);
-  }
-  .of-plan .small-note {
-    margin-top: var(--space-2);
-    max-width: 46ch;
-  }
-  .of-h3 {
-    margin: 0;
-    font-family: var(--font-serif);
-    font-weight: 400;
-    font-size: var(--text-h3);
-    line-height: 1.05;
-  }
-  .of-plan-text {
-    margin: 0;
-    font-size: var(--text-lead);
-    max-width: 40ch;
-  }
-  .of-right {
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-7);
-  }
-  .of-sm {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    border-top: 2px solid var(--text);
-  }
-  .of-sm > div {
-    padding: var(--space-4) var(--space-4) var(--space-5) 0;
-    border-bottom: 1px solid var(--line-strong);
-  }
-  .of-sm > div:not(:nth-child(3n + 1)) {
-    padding-left: var(--space-4);
-    border-left: 1px solid var(--line);
-  }
-  .sm-label {
-    display: block;
-    font-size: var(--text-small);
-    font-weight: 500;
-  }
-  .sm-value {
-    display: block;
-    font-family: var(--font-serif);
-    font-weight: 300;
-    line-height: 0.95;
-    letter-spacing: -0.03em;
-    color: var(--accent);
-    font-variant-numeric: lining-nums;
-    font-size: var(--text-h3);
-    margin-top: var(--space-2);
-  }
-  .sm-note {
-    display: block;
-    font-size: var(--text-label);
-    color: var(--text-muted);
-    margin-top: var(--space-2);
-  }
-  .raised-row {
-    display: flex;
-    justify-content: space-between;
-    align-items: baseline;
-    gap: var(--space-4);
-  }
-  .raised-amt {
-    font-size: var(--text-body);
-    font-variant-numeric: tabular-nums;
-  }
-  .raised-num {
-    font-family: var(--font-serif);
-    font-size: var(--text-h4);
-    color: var(--accent);
-  }
-  .bar-track {
-    height: 12px;
-    background: var(--panel-quiet);
-    margin-top: var(--space-3);
-  }
-  .bar-fill {
-    height: 12px;
-    background: var(--panel);
-  }
-
-  /* Modals (shell + cut-outs live in src/styles/ledgerstone.css) */
-  .panel {
-    padding: var(--space-9) var(--space-8) var(--space-8);
-  }
-  .modal-h2 {
-    margin: 0;
-    font-family: var(--font-serif);
-    font-weight: 300;
-    font-size: var(--text-h2);
-    line-height: 1;
-    letter-spacing: -0.02em;
-    max-width: 16ch;
-  }
-  .modal-h2-sm {
-    font-size: var(--text-h2);
-    max-width: 18ch;
-  }
-  .dt-head {
-    display: grid;
-    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
-    gap: var(--space-7);
-    align-items: end;
-  }
-  .dt-lede {
-    margin: var(--space-5) 0 0;
-    font-size: var(--text-lead);
-    line-height: 1.5;
-    color: var(--text);
-    max-width: 36ch;
-  }
-  .dt-photo {
-    aspect-ratio: 4 / 3;
-    background: url('/images/offering-terraces.jpg') center / cover;
-    clip-path: polygon(30% 0, 100% 0, 100% 100%, 0 100%, 0 38%, 30% 38%);
-  }
-  .big3 {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: var(--space-7) var(--space-7);
-    margin-top: var(--space-7);
-  }
-  .big-item {
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-2);
-  }
-  .big-item b {
-    font-size: var(--text-body);
-    font-weight: 500;
-  }
-  .big-value {
-    font-family: var(--font-serif);
-    font-weight: 300;
-    line-height: 0.95;
-    letter-spacing: -0.03em;
-    color: var(--accent);
-    font-variant-numeric: lining-nums;
-    font-size: var(--text-h3);
-  }
-  .big-note {
-    font-size: var(--text-small);
-    color: var(--text-muted);
-  }
-  .two {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: var(--space-8);
-    margin-top: var(--space-9);
-  }
-  .col-label {
-    font-size: var(--text-body);
-    font-weight: 500;
-  }
-  .huge {
-    font-family: var(--font-serif);
-    font-weight: 300;
-    line-height: 0.95;
-    letter-spacing: -0.03em;
-    color: var(--accent);
-    font-variant-numeric: lining-nums;
-    font-size: var(--text-h3);
-    margin-top: var(--space-2);
-  }
-  .rent-chart {
-    display: grid;
-    grid-template-columns: repeat(6, minmax(0, 1fr));
-    gap: var(--space-4);
-    margin-top: var(--space-7);
-    border-top: 1px solid var(--text-muted);
-    padding-top: var(--space-3);
-  }
-  .rent-col {
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-2);
-  }
-  .rent-val,
-  .rent-year {
-    font-size: var(--text-body);
-    text-align: center;
-  }
-  .rent-year {
-    border-top: 1px solid var(--text-muted);
-    padding-top: var(--space-2);
-  }
-  .rent-col.target .rent-val,
-  .rent-col.target .rent-year {
-    font-weight: 600;
-  }
-  .rent-bar-wrap {
-    height: 170px;
-    display: flex;
-    align-items: flex-end;
-  }
-  .rent-bar {
-    width: 100%;
-    background: var(--panel-quiet);
-  }
-  .rent-col.target .rent-bar {
-    background: var(--panel);
-  }
-  .chart-note {
-    margin: var(--space-3) 0 0;
-    font-size: var(--text-label);
-    color: var(--text-muted);
-  }
-  .money {
-    width: 100%;
-    border-collapse: collapse;
-    font-size: var(--text-body);
-    margin-top: var(--space-7);
-  }
-  .money caption {
-    text-align: left;
-    font-weight: 500;
-    padding: 0 0 var(--space-2);
-    border-bottom: 2px solid var(--text);
-  }
-  .money td {
-    padding: var(--space-2) 0;
-    border-bottom: 1px solid var(--line-strong);
-  }
-  .money .num {
-    padding-left: var(--space-4);
-    text-align: right;
-    font-variant-numeric: tabular-nums;
-    white-space: nowrap;
-  }
-  .money .pct {
-    width: 64px;
-  }
-  .committed {
-    margin-top: var(--space-7);
-    border-top: 1px solid var(--text-muted);
-    padding-top: var(--space-3);
-  }
-  .committed-row {
-    display: flex;
-    justify-content: space-between;
-    font-size: var(--text-body);
-    font-variant-numeric: tabular-nums;
-  }
-  .committed-row b {
-    font-weight: 600;
-  }
-  .committed-scale {
-    padding-top: var(--space-2);
-  }
-  .committed-bar {
-    height: 170px;
-    background: var(--panel-quiet);
-    margin-top: var(--space-3);
-    position: relative;
-  }
-  .committed-bar > div {
-    position: absolute;
-    left: 0;
-    top: 0;
-    bottom: 0;
-    background: var(--panel);
-  }
-  .modal-foot {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    align-items: center;
-    gap: var(--space-5) var(--space-7);
-    margin-top: var(--space-8);
-    padding-top: var(--space-6);
-    border-top: 1px solid var(--text);
-  }
-  .compare-lede {
-    margin: var(--space-5) 0 0;
-    font-size: var(--text-lead);
-    max-width: 56ch;
-    color: var(--text);
-  }
-  .table-scroll {
-    overflow-x: auto;
-    margin-top: var(--space-7);
-  }
-  .compare {
-    width: 100%;
-    min-width: 600px;
-    border-collapse: collapse;
-    font-size: var(--text-body);
-    line-height: 1.45;
-  }
-  .compare thead th {
-    text-align: left;
-    padding: 0 var(--space-5) var(--space-4) 0;
-    border-bottom: 2px solid var(--text);
-    vertical-align: bottom;
-  }
-  .cls {
-    display: block;
-    font-size: var(--text-small);
-    font-weight: 500;
-  }
-  .cls-name {
-    display: block;
-    font-family: var(--font-serif);
-    font-weight: 300;
-    font-size: var(--text-h3);
-    line-height: 1;
-    color: var(--accent);
-    letter-spacing: -0.02em;
-    margin-top: var(--space-2);
-  }
-  .compare tbody th,
-  .compare tbody td {
-    padding: var(--space-4) var(--space-5) var(--space-4) 0;
-    border-bottom: 1px solid var(--line-strong);
-    vertical-align: top;
-    text-align: left;
-  }
-  .compare tbody th {
-    font-weight: 500;
-    width: 30%;
-  }
-
-  /* Tablet / phone */
-  @media (max-width: 900px) {
-    .hero {
-      height: auto;
-      display: flex;
-      flex-direction: column;
-      padding-bottom: var(--space-6);
-    }
-    .hero-copy {
-      position: static;
-      width: auto;
-      padding-top: var(--space-7);
-    }
-    .hero-h1 {
-      font-size: var(--text-display);
-      margin-bottom: var(--space-6);
-    }
-    .hero-caption {
-      margin: var(--space-5) 0 0;
-    }
-    .hero-photos {
-      position: relative;
-      aspect-ratio: 4 / 4.4;
-      margin-top: var(--space-6);
-    }
-    .hero-photo {
-      left: 0;
-      right: 0;
-      top: 0;
-      height: 100%;
-      clip-path: polygon(30% 0, 100% 0, 100% 70%, 90% 70%, 90% 100%, 8% 100%, 8% 88%, 0 88%, 0 22%, 30% 22%);
-    }
-
-    .track {
-      padding-top: var(--space-8);
-      padding-bottom: var(--space-8);
-    }
-    .display-xl {
-      font-size: var(--text-display);
-    }
-    .figs {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: var(--space-7) var(--space-4);
-      margin-top: var(--space-8);
-    }
-    .fig:nth-child(odd) {
-      border-left: 0;
-    }
-    .track-foot {
-      margin-top: var(--space-7);
-    }
-
-    .offer {
-      --lt: 88px;
-      padding-top: var(--space-8);
-      padding-bottom: var(--space-9);
-    }
-    .of-stage {
-      height: auto;
-      display: flex;
-      flex-direction: column;
-    }
-    .of-head,
-    .of-facts-top,
-    .of-asat {
-      position: static;
-      width: auto;
-    }
-    .of-facts-top {
-      margin-top: var(--space-4);
-    }
-    .of-photo {
-      position: relative;
-      left: 0;
-      height: auto;
-      aspect-ratio: 4 / 4.6;
-      margin-top: var(--space-6);
-      clip-path: polygon(22% 0, 100% 0, 100% 100%, 14% 100%, 14% 90%, 0 90%, 0 30%, 8% 30%, 8% 14%, 22% 14%);
-    }
-    .of-asat {
-      margin-top: var(--space-3);
-    }
-    .of-detail {
-      grid-template-columns: minmax(0, 1fr);
-      gap: var(--space-7);
-      margin-top: var(--space-7);
-    }
-    .of-h3 {
-      font-size: var(--text-h3);
-    }
-    .of-sm {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-    .of-sm > div:not(:nth-child(3n + 1)) {
-      padding-left: 0;
-      border-left: 0;
-    }
-    .of-sm > div:nth-child(2n) {
-      padding-left: var(--space-4);
-      border-left: 1px solid var(--line);
-    }
-
-    .panel {
-      padding: var(--space-9) var(--space-6) var(--space-7);
-    }
-    .dt-head {
-      gap: var(--space-6);
-    }
-    .big3 {
-      gap: var(--space-7) var(--space-5);
-    }
-    .two {
-      gap: var(--space-7);
-      margin-top: var(--space-8);
-    }
-    .rent-chart {
-      gap: var(--space-2);
-    }
-    .rent-val,
-    .rent-year {
-      font-size: var(--text-label);
-    }
-  }
-
-  @media (max-width: 600px) {
-    .panel {
-      padding: var(--space-9) var(--space-5) var(--space-7);
-    }
-    .dt-head {
-      grid-template-columns: minmax(0, 1fr);
-    }
-    .big3 {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-    .two {
-      grid-template-columns: minmax(0, 1fr);
-      gap: var(--space-8);
-    }
-  }
-
-</style>

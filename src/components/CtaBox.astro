@@ -1,0 +1,80 @@
+---
+/**
+ * CtaBox: the canvas component "CtaBox" (dark box with the stepped cut).
+ * variant "deal-summary": "Take the numbers to your CPA." + email form (Home, How it works)
+ * variant "contact":      "Ask a partner directly." + Email Daniel / Email Elena (Team)
+ * variant "documents":    "Read the offering documents." + request form (Offering)
+ * Every variant ends with "Rather talk it through first? Book an intro call".
+ * The forms are a demo: submitting shows the confirmation, nothing is sent.
+ * flush: no space above the box (Home, where it follows the Partners section's own bottom space).
+ * bookOpens: id of a <dialog> the "Book an intro call" link opens instead of /book.
+ */
+interface Props {
+  variant?: 'deal-summary' | 'contact' | 'documents';
+  bookOpens?: string;
+  id?: string;
+  flush?: boolean;
+}
+const { variant = 'deal-summary', bookOpens, id, flush = false } = Astro.props;
+---
+
+<section class:list={['cta-sec', { 'cta-flush': flush }]} id={id}>
+  <div class="v3-wrap">
+    <div class="cta-box" data-cta-box>
+      {variant === 'deal-summary' && (
+        <>
+          <h2 class="cta-h">Take the numbers <em>to your CPA.</em></h2>
+          <p class="cta-lead">Get the one-page Cedar Row deal summary as a PDF: fees, hold period, projected returns, distributions and K-1 timing. Ready to forward.</p>
+          <div data-cta-form>
+            <form class="dl-form">
+              <label class="dl-field"><span class="dl-sr">Email address</span><input type="email" name="email" required autocomplete="email" placeholder="Your email address" /></label>
+              <button type="submit" class="cta-btn dl-btn">Download the deal summary</button>
+            </form>
+            <p class="dl-note">One email with the PDF. No newsletter unless you ask for it.</p>
+          </div>
+          <div class="dl-done" role="status" data-cta-done hidden><span class="dl-tick" aria-hidden="true">✓</span><div><b>On its way.</b> Check your inbox for the Cedar Row deal summary (PDF, 1 page). Forward it to your CPA as it is.</div></div>
+        </>
+      )}
+      {variant === 'contact' && (
+        <>
+          <h2 class="cta-h">Ask a partner <em>directly.</em></h2>
+          <p class="cta-lead">Write to Daniel or Elena. One of them replies within one business day, signed with their own name.</p>
+          <div class="cta-mails">
+            <a href="mailto:daniel@ledgerstone.example" class="cta-btn">Email Daniel</a>
+            <a href="mailto:elena@ledgerstone.example" class="cta-btn">Email Elena</a>
+          </div>
+        </>
+      )}
+      {variant === 'documents' && (
+        <>
+          <h2 class="cta-h">Read the <em>offering documents.</em></h2>
+          <p class="cta-lead cta-lead-wide">The private placement memorandum, the operating agreement and the full deal model for Cedar Row. Elena sends them within one business day.</p>
+          <div data-cta-form>
+            <form class="doc-form">
+              <label><span>Full name</span><input type="text" name="name" required autocomplete="name" placeholder="Priya Shah" /></label>
+              <label><span>Email</span><input type="email" name="email" required autocomplete="email" placeholder="you@example.com" /></label>
+              <label><span>Accredited investor?</span><select name="acc"><option>Yes</option><option>Not sure</option><option>No</option></select></label>
+              <label><span>Class you're leaning towards</span><select name="cls"><option>Income</option><option>Growth</option><option>Not sure yet</option></select></label>
+              <button type="submit" class="cta-btn dl-btn">Request the offering documents</button>
+            </form>
+            <p class="dl-note">Offerings are open to accredited investors only (Rule 506(c)). We verify before you can invest, not before you can read.</p>
+          </div>
+          <div class="dl-done" role="status" data-cta-done hidden><span class="dl-tick" aria-hidden="true">✓</span><div><b>Request received.</b> Elena will email the Cedar Row offering documents within one business day, signed with her name.</div></div>
+        </>
+      )}
+      <p class="dl-alt">Rather talk it through first? <a href="/book" data-open={bookOpens}>Book an intro call</a></p>
+    </div>
+  </div>
+</section>
+
+<script>
+  // Demo forms: show the confirmation in place of the form. Nothing is sent.
+  document.querySelectorAll<HTMLElement>('[data-cta-box]').forEach((box) => {
+    const form = box.querySelector('form');
+    form?.addEventListener('submit', (e) => {
+      e.preventDefault();
+      box.querySelector<HTMLElement>('[data-cta-form]')!.hidden = true;
+      box.querySelector<HTMLElement>('[data-cta-done]')!.hidden = false;
+    });
+  });
+</script>

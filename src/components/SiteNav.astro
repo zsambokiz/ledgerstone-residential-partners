@@ -1,0 +1,95 @@
+---
+/**
+ * SiteNav: the canvas component "SiteNav" (Components column).
+ * Wordmark, main navigation with the "Invest" dropdown, the "Book an intro call"
+ * button, and a Menu toggle under 900px. Styles: .v3-* in site.css.
+ *
+ * current   which page is open: highlights Invest (offering, how) or Team.
+ * bookOpens id of a <dialog> the CTA opens (the homepage booking modal).
+ *           Without it, the CTA links to /book.
+ */
+interface Props {
+  current?: 'home' | 'offering' | 'how' | 'team' | 'book';
+  bookOpens?: string;
+}
+const { current = 'home', bookOpens } = Astro.props;
+
+const invest = [
+  { title: 'Current offering', text: 'The deal open to investors now', href: '/offering' },
+  { title: 'How investing works', text: 'Five steps from intro call to distributions', href: '/how-it-works' },
+  { title: 'Deal summary', text: 'One-page PDF to share with your CPA', href: '/#deal-summary' },
+];
+const investCurrent = current === 'offering' || current === 'how';
+---
+
+<header class="v3-bar" data-site-nav>
+  <div class="v3-wrap nav-row">
+    <a href="/" class="nav-mark">Ledgerstone <em class="v3-mark-sub">Residential</em></a>
+    <nav class="v3-nav" aria-label="Main" id="main-nav">
+      <ul class="v3-navlist">
+        <li class="nav-dd-item">
+          <button class:list={['v3-ddbtn', { cur: investCurrent }]} type="button" aria-expanded="false" aria-controls="invest-menu" data-dd-btn>
+            Invest
+            <svg class="nav-chev" width="9" height="9" viewBox="0 0 10 10" aria-hidden="true"><path d="M1 3l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.4"></path></svg>
+          </button>
+          <ul class="v3-dd" id="invest-menu" hidden>
+            {invest.map((l) => (
+              <li><a href={l.href}><b class="nav-dd-title">{l.title}</b><span class="nav-dd-text">{l.text}</span></a></li>
+            ))}
+          </ul>
+        </li>
+        <li><a href="/#track-record">Track record</a></li>
+        <li><a href="/team" aria-current={current === 'team' ? 'page' : undefined}>Team</a></li>
+      </ul>
+    </nav>
+    <a href="/book" class="v3-cta nav-cta" data-open={bookOpens} aria-current={current === 'book' ? 'page' : undefined}>Book an intro call</a>
+    <button class="v3-menubtn" type="button" aria-expanded="false" aria-controls="main-nav" data-menu-btn>Menu</button>
+  </div>
+</header>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-site-nav]').forEach((bar) => {
+    const ddBtn = bar.querySelector<HTMLButtonElement>('[data-dd-btn]');
+    const dd = bar.querySelector<HTMLElement>('.v3-dd');
+    const menuBtn = bar.querySelector<HTMLButtonElement>('[data-menu-btn]');
+
+    const setDd = (open: boolean) => {
+      if (!ddBtn || !dd) return;
+      ddBtn.setAttribute('aria-expanded', String(open));
+      dd.hidden = !open;
+    };
+    const setMenu = (open: boolean) => {
+      bar.classList.toggle('v3-bar-open', open);
+      menuBtn?.setAttribute('aria-expanded', String(open));
+      if (menuBtn) menuBtn.textContent = open ? 'Close' : 'Menu';
+    };
+
+    ddBtn?.addEventListener('click', (e) => {
+      e.stopPropagation();
+      setDd(ddBtn.getAttribute('aria-expanded') !== 'true');
+    });
+    menuBtn?.addEventListener('click', () => setMenu(!bar.classList.contains('v3-bar-open')));
+
+    // Close on outside click or Escape
+    document.addEventListener('click', (e) => {
+      if (dd && !dd.hidden && !(e.target as Element).closest?.('.nav-dd-item')) setDd(false);
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key !== 'Escape') return;
+      if (dd && !dd.hidden) {
+        setDd(false);
+        ddBtn?.focus();
+      } else if (bar.classList.contains('v3-bar-open')) {
+        setMenu(false);
+        menuBtn?.focus();
+      }
+    });
+    // Following a link closes everything
+    bar.querySelectorAll('a').forEach((a) =>
+      a.addEventListener('click', () => {
+        setDd(false);
+        setMenu(false);
+      }),
+    );
+  });
+</script>

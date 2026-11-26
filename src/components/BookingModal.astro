@@ -342,6 +342,44 @@ const { id = 'booking-modal' } = Astro.props;
   });
 </script>
 
+<script>
+  // Modal wiring (moved here from index.astro so every page with the booking modal gets it):
+  // any element with data-open="<dialog id>" opens that dialog; [data-close] closes it.
+  type LenisLike = { stop(): void; start(): void };
+  const getLenis = () => (window as Window & { lenis?: LenisLike }).lenis;
+
+  // Modals
+  const dialogs = document.querySelectorAll<HTMLDialogElement>('dialog.modal');
+  document.querySelectorAll<HTMLElement>('[data-open]').forEach((btn) =>
+    btn.addEventListener('click', (e) => {
+      e.preventDefault();
+      const target = document.getElementById(btn.dataset.open!) as HTMLDialogElement | null;
+      if (!target) return;
+      dialogs.forEach((d) => d !== target && d.open && d.close());
+      if (!target.open) {
+        target.showModal();
+        target.scrollTop = 0;
+        document.documentElement.classList.add('modal-open');
+        getLenis()?.stop();
+      }
+    }),
+  );
+  dialogs.forEach((d) => {
+    d.querySelectorAll('[data-close]').forEach((b) => b.addEventListener('click', () => d.close()));
+    // Close when clicking the dimmed backdrop (outside the panel)
+    d.addEventListener('click', (e) => {
+      if (e.target === d) d.close();
+    });
+    d.addEventListener('close', () => {
+      // Another modal may have opened in its place
+      if (![...dialogs].some((x) => x.open)) {
+        document.documentElement.classList.remove('modal-open');
+        getLenis()?.start();
+      }
+    });
+  });
+</script>
+
 <style>
   .bk-dialog {
 
