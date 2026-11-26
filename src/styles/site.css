@@ -901,16 +901,11 @@ html.modal-open{overflow:hidden}
   will-change: transform, opacity;
   animation: ld-mark 1.3s linear both;
 }
-.ld-mark {
-  font-family: var(--font-serif);
-  font-weight: 300;
-  font-size: var(--text-h2);
-  letter-spacing: -0.03em;
-  color: var(--text-on-dark);
-  line-height: 1;
+.ld-mark.wm {
+  --wm: 2; /* wordmark G (.wm), twice the nav size */
 }
-.ld-mark em {
-  color: var(--accent-on-dark);
+@media (max-width: 600px) {
+  .ld-mark.wm { --wm: 1.3; }
 }
 .ld-line {
   width: min(280px, 70vw);
@@ -1010,4 +1005,22 @@ html.ld-skip .ld-veil {
 @media (max-width:600px){
   .nav-book{display:block}
   .v3-navlist>li.nav-book>a{justify-content:center;margin-top:var(--space-3);background:var(--bg-dark);color:var(--text-on-dark);border-radius:var(--radius);font-weight:500}
+}
+
+/* Edge images (26 Nov): big photos run past the content edge to the page edge, never wider than --page-max.
+   Hero, Cedar Row and the office go right; the Team hero goes left; past deals alternate (1st and 3rd left, 2nd right).
+   Cedar Row and the office are the same size as the home hero image. */
+body{overflow-x:clip}
+.v3-ph-main{right:calc(-1 * var(--bleed))}
+.of-photo{right:calc(-1 * var(--bleed))}
+.tm-ph{left:calc(-1 * var(--bleed))}
+.pd-a .pd-photo{margin-left:calc(-1 * var(--bleed))}
+.pd-b .pd-photo{margin-right:calc(-1 * var(--bleed))}
+@media (min-width:901px){
+  .of-stage{height:808px}
+  .of-photo{left:18%;height:808px}
+}
+@media (max-width:900px){
+  .of-photo{right:auto;margin-right:calc(-1 * var(--bleed))}
+  .tm-ph{left:auto;margin-left:calc(-1 * var(--bleed))}
 }

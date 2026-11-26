@@ -99,7 +99,7 @@ Ten values. Every gap, padding and margin uses one of them.
 | `--space-10` | 144 | section padding on desktop |
 
 Layout: `--gutter` (16 → 48px page side margin), `--section-y` (72 → 144px section top and bottom),
-`--content-max` 1320px. Grid: 12 columns desktop, 8 tablet (≤1024px), 4 phone (≤600px), gutter `--space-5`.
+`--content-max` 1320px. `--page-max` 90rem (1440px): edge images stop there on wider screens; `--bleed` is the distance from the content edge to that page edge. Grid: 12 columns desktop, 8 tablet (≤1024px), 4 phone (≤600px), gutter `--space-5`.
 Proximity rule: things that belong together sit close; the next step gets a bigger gap.
 
 ## 4. Shapes
@@ -109,6 +109,10 @@ Proximity rule: things that belong together sit close; the next step gets a bigg
   Used on the CTA box (step 40px, 28px on phones), the booking confirmation ticket (32px) and every
   pop-up (`--cut-step` 48px, 36px under 900px; `--cut-notch` 48 / 32 / 24px).
   Known gap: the CTA box and ticket step sizes are written in site.css, not yet tokens.
+- **Edge images**: the big stepped photos run past the content edge to the page edge (`--bleed`), never past
+  `--page-max`. Home hero, Cedar Row and the office go right; the Team hero goes left; the three past deals
+  alternate (1st and 3rd left, 2nd right). Cedar Row and the office photo are the same size as the home hero photo
+  (18% from the left of the content, 808px tall), so the "186 units" note beside them stays clear.
 - Round close button on pop-ups sits in the top-right corner of the shell (top: 0, right: 0).
 
 ## 5. Components
@@ -124,7 +128,7 @@ an Astro component in `src/components/` and a board in the canvas "Components" c
 | `Partners` | short, full | Home (short), Team (full) | "Two partners. No sales team." Full adds the "How we started" story and direct emails; "Book a call with Daniel/Elena" preselects the partner on /book |
 | `CtaBox` | deal-summary, contact, documents | Home, How it works / Team / Offering | dark box with the cut; always ends with "Rather talk it through first? Book an intro call"; forms are demos |
 | `Select` | light, dark | Book (light), CtaBox documents (dark) | the brand dropdown, see 5.3. Never use a native `<select>` |
-| `PageLoader` | | Home, first visit per session | wordmark and tagline, ink veil lifts in three columns |
+| `PageLoader` | | Home, first visit per session | wordmark G on ink (`--wm` 2, 1.3 on phones), drawn line and tagline; ink veil lifts in three columns |
 | `BookingModal` | | not used | kept in the repo; booking lives on the /book page |
 
 Page-only sections (built in the page, not components yet): hero, track record figures, Cedar Row
@@ -186,7 +190,7 @@ Option G, "name and rule", chosen 26 Nov. One source: `.wm` in site.css, used by
 `--space-3` either side, then "Residential" over "Partners" in Plex Sans 500 caps (`--text-mark-cap`, 0.2em, forest).
 Scale with one number, `--wm` (1 in the nav, 0.88 at 600px and under). On ink add `.wm-on-dark` (paper name, mint caps).
 Hover in the nav turns the name forest. Screen readers hear "Ledgerstone Residential Partners, home".
-The canvas board "Wordmark" shows it large, on ink, in the nav and on a phone. Loader and footer wordmarks are not changed yet.
+The canvas board "Wordmark" shows it large, on ink, in the nav and on a phone. The loader uses it too (on ink, twice the size). The big cropped footer name is not changed.
 
 ## 6. House rules
 
@@ -229,3 +233,4 @@ state; this log holds the history.
 - 26 Nov 2026: This file is now the single source of truth for the design (Zoltan). Every change, from the canvas or the code, updates the right section here in the same commit, not only this log. Sections 4 to 6 rewritten to match the current site and canvas (components with variants, buttons and links, side label, forms and the dropdown, figures and tables, booking page, motion).
 - 26 Nov 2026: CSS down to two files (Zoltan): tokens.css (values) and site.css (everything else). ledgerstone.css, the loader's own styles and Lenis's CSS moved into site.css; global.css and Tailwind removed (the base reset Tailwind brought is kept in site.css). Screenshots of every page at 1440, 1024 and 390 match before and after.
 - 26 Nov 2026: Wordmark G, name and rule (Zoltan): new section 5.7, tokens `--text-mark-name` and `--text-mark-cap`, used in the nav. On phones the nav's Book an intro call button moves into the menu so the full name fits. The A to H variations board was cut down to this one wordmark.
+- 26 Nov 2026 (Zoltan): edge images (section 4, tokens `--page-max` 90rem and `--bleed`): hero, Cedar Row, office to the right edge, Team hero to the left, past deals alternate. Cedar Row and office photos now the same size as the hero photo. Loader shows wordmark G.

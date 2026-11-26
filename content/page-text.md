@@ -16,7 +16,7 @@ Last synced with the code: 26 Nov 2026 (commit after 8b9830b).
 ## Shared on every page
 
 ### Loader (first visit only)
-- Wordmark: Ledgerstone *Residential*
+- Wordmark: Ledgerstone | RESIDENTIAL / PARTNERS (same as the nav)
 - Tagline: Real assets. Open books.
 
 ### Site nav
@@ -372,4 +372,5 @@ See "CTA box", Contact.
 
 - 26 Nov 2026 (Zoltan: one version everywhere): the deal that fell short is always Mill Creek, Greensboro (insurance and repair costs). The first deal is always Hawthorne Flats, Charlotte, 2017. Always "business day", never "working day". Book step 3 says "Look through our past deals" (the Home section shows three of them).
 - 26 Nov 2026: every dropdown starts on the placeholder "Choose one" with nothing preselected.
-- 26 Nov 2026: nav wordmark is option G, "Ledgerstone | Residential Partners" (Zoltan). Loader and footer wordmarks unchanged for now.
+- 26 Nov 2026: nav wordmark is option G, "Ledgerstone | Residential Partners" (Zoltan). Footer big name unchanged for now.
+- 26 Nov 2026: the loader uses the nav wordmark too (Zoltan).

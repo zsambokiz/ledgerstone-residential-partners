@@ -100,6 +100,8 @@
   --gutter:      clamp(16px, 4vw, 48px);   /* page side margin: space-4 -> space-7 */
   --section-y:   clamp(72px, 10vw, 144px); /* section top/bottom: space-8 -> space-10 */
   --content-max: 1320px;
+  --page-max:    90rem;                    /* 1440px: edge images stop here on wider screens */
+  --bleed:       calc((min(100vw, var(--page-max)) - min(100vw, var(--content-max))) / 2 + var(--space-4)); /* content edge to page edge */
 
   /* ---------- 5. Corners and the brand cut ---------- */
   --radius:       2px;    /* buttons, inputs, cards */
