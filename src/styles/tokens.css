@@ -1,9 +1,10 @@
 /* ==========================================================================
    Ledgerstone Residential Partners · design tokens
    --------------------------------------------------------------------------
-   ONE source of truth. THIS FILE is the master copy.
-   The canvas "Ledgerstone Design" has a copy (project/tokens.css) that is
-   synced FROM this file. Change values here first, then sync the canvas.
+   design/design-spec.md is the single source of truth; this file is the
+   machine copy of its token tables and must match them. Change the spec and
+   this file together. The canvas "Ledgerstone Design" keeps a copy
+   (project/tokens.css), synced FROM this file.
    Rule: components use the JOBS (section 2), never the PAINT (1).
    ========================================================================== */
 

@@ -6,7 +6,8 @@ Astro 7 + Tailwind 4, static. Designer: Zoltan. The design is made in the Claude
 
 ## Read first, every session
 
-1. `design/design-spec.md`: the design system in words (colours, type, spacing, shapes, components, rules).
+1. `design/design-spec.md`: **the single source of truth for the design** (colours, type, spacing, shapes,
+   components, rules). Read its "How a change flows" section.
 2. `src/styles/tokens.css`: the values. This is the master copy.
 3. `design/sections/*.png` when building or reviewing a section: the approved design.
 4. `content/page-text.md`: every word on the site. This is the master copy of the text.
@@ -23,6 +24,13 @@ Astro 7 + Tailwind 4, static. Designer: Zoltan. The design is made in the Claude
   before making new ones. Same thing twice = make a component.
 - Design calls (copy vs. wireframe conflicts, layout choices) are Zoltan's. List them and ask; don't pick.
   Write each decision in the Decisions log at the end of `design/design-spec.md`.
+- **Every design change updates `design/design-spec.md` in the same commit**, whether it started on the
+  canvas or in the code: change the matching section (token table, component, rule), then add a dated line
+  to the Decisions log. A change is not done until the spec says so.
+- Then bring the other side along: code change → update the canvas board; canvas change → update the code.
+  If the spec, the canvas and the code disagree, list each difference and ask Zoltan.
+- "Sync my canvas changes" means: read the canvas, compare it with the spec, write the differences into
+  the spec, then update the code.
 - Tablet (iPad, 1024px) is the main reading size. Check 1440, 1024 and 390 widths.
 - Accessibility: text contrast 4.5:1, real buttons and links, visible focus ring (`--focus`), alt text.
 - After a change, run `npm run check:tokens`. The count of values outside the system must not go up.
@@ -58,8 +66,8 @@ in token names (e.g. 'gap is 28px, should be --space-6')." Zoltan decides what t
 
 ## Keeping the canvas in sync
 
-When `tokens.css` changes, the canvas copy must be updated: ask Claude in the project to
-"sync tokens.css from the repo to the canvas". One direction only: repo → canvas.
+`tokens.css` is the machine copy of the spec's token tables and must match them. When it changes, the
+canvas copy (project/tokens.css) is updated in the same round: repo → canvas.
 
 ## Commands
 

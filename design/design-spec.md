@@ -1,8 +1,22 @@
 # Ledgerstone design spec
 
-The design system in words. Values live in `src/styles/tokens.css` (master). The canvas
-"Ledgerstone Design" (https://claude.ai/artifact/GG1oLFsckuJSPf9yBoUvws) shows the same tokens on its
-**Design system** board and keeps a synced copy of the file.
+**This file is the single source of truth for the design.** Every design decision lives here, in the
+right section (not only in the log at the end). The canvas and the code follow this file:
+
+- `src/styles/tokens.css` is the machine copy of the values in sections 1 to 4. It must always match the
+  tables below. The canvas keeps a copy of it (project/tokens.css), synced from the repo.
+- The canvas "Ledgerstone Design" (https://claude.ai/artifact/GG1oLFsckuJSPf9yBoUvws) is where new ideas
+  are tried. Its **Design system** board shows these tokens.
+- The words on the site live in `content/page-text.md`, not here.
+
+**How a change flows (canvas or code, either way):**
+1. Change the design (canvas board or code).
+2. Update the matching section of this file in the same commit: a new token, a changed component,
+   a new rule. Then add one dated line to the Decisions log.
+3. Bring the other side along: code change → update the canvas board; canvas change → update the code.
+4. If this file, the canvas and the code disagree, list every difference and ask Zoltan. Never pick one.
+5. Zoltan edited the canvas himself? He says "sync my canvas changes": Claude compares the canvas with
+   this file, writes the differences into it, then updates the code.
 
 Brand: Transparent, Grounded, Assured. Tagline "Real assets. Open books."
 Reader: Dr. Priya Shah, 51, surgeon, reads on an iPad in the evening with her CPA.
@@ -31,10 +45,13 @@ Components use jobs only, never paint and never hex.
 | `--detail` | brass #A07E4A | link underlines and small details. **Never text** (3.3:1) |
 | `--error` | rust #A3402F | form error text and borders only (5.6:1) |
 | `--alert` / `--on-alert` | rust / paper | alert badge (5.6:1), e.g. the Past deals 'Below its 11% target' flag (rust, Zoltan's pick) |
+| `--link` / `--link-line` | ink / brass | text links: ink text, 1px brass underline |
+| `--link-hover` / `--link-hover-bg` | ink / mint | link hover: mint wash behind the text |
+| `--link-on-dark` / `--link-hover-on-dark` | paper / mint | links on forest and ink sections (How it works, Past deals, footer, CTA box): no wash, text turns mint |
 | `--focus` | mint | focus ring, 2px, offset 2px |
 | `--scrim` | ink 62% | modal backdrop |
 
-Every text colour pair must pass 4.5:1 (WCAG AA). Check new pairs with the WebAIM contrast checker.
+Every link and button has a visible hover. Every text colour pair must pass 4.5:1 (WCAG AA). Check new pairs with the WebAIM contrast checker.
 
 ## 2. Type
 
@@ -85,44 +102,99 @@ Proximity rule: things that belong together sit close; the next step gets a bigg
 
 ## 4. Shapes
 
-- `--radius` 2px: buttons, inputs, cards. `--radius-round`: the close button and dots. No other radii.
-- **The cut** (brand shape) for every modal and pop-up: two-step staircase at top-right
-  (`--cut-step` 48px, 36px under 900px) plus a small step at bottom-left (`--cut-notch` 48 / 32 / 24px).
-  Round close button sits in the top-right corner of the shell (top: 0, right: 0).
-  Implemented once in `src/styles/ledgerstone.css` (`.mdl`, `.mdl-shell`, `.mdl-panel`, `.mdl-close`).
+- `--radius` 2px: buttons, inputs, cards. `--radius-round`: round buttons (slider arrows), dots, chips. No other radii.
+- **The cut** (brand shape): a two-step staircase at top-right plus a small step at bottom-left.
+  Used on the CTA box (step 40px, 28px on phones), the booking confirmation ticket (32px) and every
+  pop-up (`--cut-step` 48px, 36px under 900px; `--cut-notch` 48 / 32 / 24px).
+  Known gap: the CTA box and ticket step sizes are written in site.css, not yet tokens.
+- Round close button on pop-ups sits in the top-right corner of the shell (top: 0, right: 0).
 
 ## 5. Components
 
-Build once, reuse. If you change the same thing in two places, make it a component.
+Build once, reuse. Used twice = make it a component. Each one exists in both places with the same name:
+an Astro component in `src/components/` and a board in the canvas "Components" column.
 
-| Component | Where | Notes |
-|---|---|---|
-| Site header | `src/components/SiteHeader.astro` | Invest dropdown, phone menu |
-| Site footer | `src/components/SiteFooter.astro` | dark, big wordmark |
-| Booking modal | `src/components/BookingModal.astro` | uses the cut, cal.com |
-| CTA section | `src/components/CtaSection.astro` | dark boxed CTA |
-| Team section | `src/components/TeamSection.astro` | two partners on mint panels |
-| Page loader | `src/components/PageLoader.astro` | once per session |
-| Side label | `.sec-label` in `ledgerstone.css` | rotated 90°, no number, two-column sections and detail pop-ups only; horizontal above the heading under 1000px |
-| Modal shell | `.mdl*` in `ledgerstone.css` | the cut |
-| Button | to build: `Button.astro` | primary (action), secondary (1px ink outline), text link (brass underline). Padding space-4 × space-5, body 500 |
-| Stat figure | to build: `StatFigure.astro` | `.t-figure` in accent + `.t-small` caption, gap space-2 |
-| Data table | to build: `DataTable.astro` | "Where the money goes" style: rows space-3, mono numbers right-aligned, rules line-strong |
-| Section heading | to build: `SectionHeading.astro` | side label + H2 + lead |
+| Component | Variants | Used on | Notes |
+|---|---|---|---|
+| `SiteNav` | current: home, offering, how, team, book | every page | wordmark, Invest dropdown (3 links with a one-line description), Track record, Team, "Book an intro call" button; Menu toggle under 900px |
+| `SiteFooter` | full, slim | full everywhere, slim on Book | full: Invest / Firm / Office columns, legal text, cropped wordmark on ink |
+| `HowSteps` | simple, detailed | Home (simple), How investing works (detailed) | forest section, five numbered steps, one open at a time on hover or tap; the last step opens upward |
+| `Partners` | short, full | Home (short), Team (full) | "Two partners. No sales team." Full adds the "How we started" story and direct emails; "Book a call with Daniel/Elena" preselects the partner on /book |
+| `CtaBox` | deal-summary, contact, documents | Home, How it works / Team / Offering | dark box with the cut; always ends with "Rather talk it through first? Book an intro call"; forms are demos |
+| `Select` | light, dark | Book (light), CtaBox documents (dark) | the brand dropdown, see 5.3. Never use a native `<select>` |
+| `PageLoader` | | Home, first visit per session | wordmark and tagline, ink veil lifts in three columns |
+| `BookingModal` | | not used | kept in the repo; booking lives on the /book page |
+
+Page-only sections (built in the page, not components yet): hero, track record figures, Cedar Row
+offering, testimonials slider, past deals, offering figures and Income vs Growth table, Team hero and
+office, booking steps. Still to extract: Button, StatFigure, DataTable, SectionHeading.
+
+### 5.1 Buttons and links
+- Primary button: `--action` background, `--on-action` text, padding space-4 × space-5, body 500,
+  `--radius`. Hover: `--action-hover`.
+- On dark sections the button turns light: `--bg` background, `--text` text (`.cta-btn`); hover = mint.
+- Partner button ("Book a call with ..."): ink, padding space-3 × space-5; hover = forest.
+- Text link: `--link` text with a 1px `--link-line` underline; hover = `--link-hover-bg` wash. On dark
+  sections use the -on-dark pair (text turns mint, no wash). Nav links: brass line under on hover.
+
+### 5.2 Side label
+`.sec-label`: uppercase `.t-label`, rotated 90° reading bottom to top, in the left page margin, top aligned
+with the H2. No numbers. Only on two-column sections (Current offering, Investors, Past deals, Who you'll
+talk to / The partners, Our office, Two ways to invest, How it works) and detail pop-ups. Horizontal above
+the heading under 1000px. Motion: fades in and settles 48px into place as it scrolls up (CSS scroll-driven
+animation); still where unsupported or with reduced motion.
+
+### 5.3 Forms
+- Fields on paper: `--bg-raised` box, no border, `--radius`, padding space-3 × space-4, body text.
+  Label above in `.t-small` 500, gap space-2. Placeholders in `--text-muted`.
+- Fields on ink (CTA box): transparent, 1px `--text-on-dark-muted` underline, padding space-3 × 0.
+- **Dropdown (`Select`)**: same box as the other fields. The open list is exactly as wide as the field,
+  sits space-1 below it, `--bg-raised` with a 1px `--line-strong` edge (ink with `--line-on-dark` on dark).
+  Options keep the field's padding so the words line up; hover = mint (`--link-hover-bg`), chosen =
+  forest text with a thin tick. One thin chevron, space-4 from the right (space-1 on dark), turns over
+  while open. Starts on "Choose one" with nothing preselected. Keyboard: arrows, Home/End, letters,
+  Enter, Escape.
+- Checkbox: square, 1px ink border; ticked = forest with a paper tick.
+- Choice chips (booking): round, 1px `--line-strong`; chosen = ink with paper text.
+- Focus: 2px `--focus` ring, offset 2px, on every control.
+
+### 5.4 Figures and tables
+- Key figures: Newsreader 300, `--accent`, lining numbers; label above in `.t-small` 500, note below
+  muted. Track record figures use the h2 size, offering figures the h3 size.
+- Data table (Income vs Growth, legal details): body text, header row with a 2px ink rule, rows with
+  `--line` rules, row headers left.
+- Progress bar (raised so far): `--panel-quiet` track, `--panel` fill.
+- "Below target" flag: `--alert` badge with `--on-alert` text, `.t-label` size.
+
+### 5.5 Booking page
+Three steps (Pick a time, A few details, Confirmed) shown as a stepper with a 2px top rule per step.
+Full-width "ledger rows": question and help text on the left, controls on the right. A raised summary
+bar (no top rule) carries the chosen time and the next button. Confirmation: mint ticket with the cut.
+
+### 5.6 Motion
+- Page transitions between pages: 0.6s, ease-out (`cubic-bezier(0.22, 1, 0.36, 1)`).
+- Home hero: heading and button rise in, photo settles from a slight zoom (after the loader).
+- Hovers: 0.2s colour and background changes. Dropdown chevron turns in 0.2s.
+- The loader, side labels and page transitions respect reduced motion.
 
 ## 6. House rules
 
-1. Use the job, never the paint, never a hex.
-2. Only values from tokens.css. Need a new value? Add it to tokens.css (and this spec) first.
-3. Used twice? Make it a component.
-4. No eyebrow labels above headings. Side labels have no numbers.
-5. One modal cut for every pop-up.
-6. Wireframe a new section first; design it in the canvas after approval; then build.
-7. Photos: architecture in daylight, no brick for deals, no gold, no sunset skylines, no handshakes.
+1. This file first: a design change is not done until the right section here says so.
+2. Use the job, never the paint, never a hex.
+3. Only values from tokens.css. Need a new value? Add it here and to tokens.css first, then use it.
+   `npm run check:tokens` must stay at 0.
+4. Used twice? Make it a component, on the canvas and in the code, with the same name.
+5. No eyebrow labels above headings. Side labels have no numbers.
+6. One cut for every pop-up and boxed call to action.
+7. Every link and button has a visible hover. Never steer an investor towards one class or option
+   (no "Most chosen", nothing preselected).
+8. Wireframe a new section first; design it in the canvas after approval; then build.
+9. Photos: architecture in daylight, no brick for deals, no gold, no sunset skylines, no handshakes.
 
 ## 7. Decisions log
 
-Add a line whenever a design call is made during the build.
+One dated line per design decision, from the canvas or the code. The sections above hold the current
+state; this log holds the history.
 
 - 2026-11-26: Design system v1 set up. All components moved onto tokens (token check: 315 → 0).
   Body text 15px → 16px for iPad reading. Type scale fitted to the built site: biggest heading
@@ -143,3 +215,4 @@ Add a line whenever a design call is made during the build.
 - 26 Nov 2026: Side labels fade in and settle 48px into place as they scroll up (CSS scroll-driven animation; static where unsupported or with reduced motion). Team hero photo Pexels 4963434, office photo Pexels 23467205 (brick, plants). Offering heading top-aligned with the photo, label level with the place line (Zoltan's canvas edit).
 - 26 Nov 2026: content/page-text.md added: every word on the site, page by page. It is the single source of truth for copy; any text change (code or canvas) updates it in the same commit. Four open copy questions are listed at the end of the file.
 - 26 Nov 2026: Brand dropdown (Select component) replaces every native select: the open list is exactly as wide as its field, options keep the field padding, mint hover, forest tick on the chosen one, one thin chevron that turns over. Light on the booking page, underlined dark on the CTA box. Every dropdown starts on 'Choose one' with nothing preselected. Copy made consistent everywhere (Mill Creek is the deal that fell short, Hawthorne Flats the first deal, 'business day').
+- 26 Nov 2026: This file is now the single source of truth for the design (Zoltan). Every change, from the canvas or the code, updates the right section here in the same commit, not only this log. Sections 4 to 6 rewritten to match the current site and canvas (components with variants, buttons and links, side label, forms and the dropdown, figures and tables, booking page, motion).
