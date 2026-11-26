@@ -4,13 +4,14 @@
  * variant "deal-summary": "Take the numbers to your CPA." + email form (Home, How it works)
  * variant "contact":      "Ask a partner directly." + Email Daniel / Email Elena (Team)
  * variant "documents":    "Read the offering documents." + request form (Offering)
+ * variant "guide":        "Get the guide by email." + email form (Investor guide)
  * Every variant ends with "Rather talk it through first? Book an intro call".
  * The forms are a demo: submitting shows the confirmation, nothing is sent.
  * flush: no space above the box (Home, where it follows the Partners section's own bottom space).
  * bookOpens: id of a <dialog> the "Book an intro call" link opens instead of /book.
  */
 interface Props {
-  variant?: 'deal-summary' | 'contact' | 'documents';
+  variant?: 'deal-summary' | 'contact' | 'documents' | 'guide';
   bookOpens?: string;
   id?: string;
   flush?: boolean;
@@ -62,6 +63,20 @@ const { variant = 'deal-summary', bookOpens, id, flush = false } = Astro.props;
             <p class="dl-note">Offerings are open to accredited investors only (Rule 506(c)). We verify before you can invest, not before you can read.</p>
           </div>
           <div class="dl-done" role="status" data-cta-done hidden><span class="dl-tick" aria-hidden="true">✓</span><div><b>Request received.</b> Elena will email the Cedar Row offering documents within one business day, signed with her name.</div></div>
+        </>
+      )}
+      {variant === 'guide' && (
+        <>
+          <h2 class="cta-h">Get the guide <em>by email.</em></h2>
+          <p class="cta-lead">We send the PDF to your inbox straight away. Read it in your own time, with your CPA if you like.</p>
+          <div data-cta-form>
+            <form class="dl-form">
+              <label class="dl-field"><span class="dl-sr">Email address</span><input type="email" name="email" required autocomplete="email" placeholder="Your email address" /></label>
+              <button type="submit" class="cta-btn dl-btn">Send me the guide</button>
+            </form>
+            <p class="dl-note">One email with the PDF. No newsletter unless you ask for it.</p>
+          </div>
+          <div class="dl-done" role="status" data-cta-done hidden><span class="dl-tick" aria-hidden="true">✓</span><div><b>On its way.</b> Check your inbox for the investor guide (PDF, 32 pages).</div></div>
         </>
       )}
       <p class="dl-alt">Rather talk it through first? <a href="/book" data-open={bookOpens}>Book an intro call</a></p>

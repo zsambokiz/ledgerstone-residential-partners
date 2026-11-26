@@ -1,0 +1,92 @@
+---
+/**
+ * PageHero: the canvas component "PageHero". One section: heading and lead on the left,
+ * stepped photo (or the guide cover) on the right, a row of figures, then fine print.
+ * variant "offering":   The numbers behind the deal (Cedar Row)
+ * variant "guide":      How we invest: an honest guide, with the book cover
+ * variant "case-study": Hawthorne Flats, our first deal, with its key facts
+ */
+interface Props { variant?: 'offering' | 'guide' | 'case-study' }
+const { variant = 'offering' } = Astro.props;
+
+const figs = {
+  offering: [
+    { label: 'Purchase price', value: '$31.4M', note: '($169k per unit)' },
+    { label: 'Projected return', value: '14–16%', note: '(IRR, projected, not guaranteed)' },
+    { label: 'Units', value: '186', note: '(Built 1998, 140 to renovate)' },
+    { label: 'Minimum', value: '$50k', note: '(Income or Growth class)' },
+    { label: 'Hold', value: '5–7 yrs', note: '(Quarterly distributions)' },
+    { label: 'Closes', value: '15 Jan', note: '(2027, or when fully raised)' },
+  ],
+  guide: [
+    { label: 'Pages', value: '32', note: '(about an hour to read)' },
+    { label: 'Format', value: 'PDF', note: '(prints well, easy to forward)' },
+    { label: 'Price', value: 'Free', note: '(no call needed to get it)' },
+  ],
+  'case-study': [
+    { label: 'Actual return', value: '17.8%', note: '(IRR a year, target was 15%)' },
+    { label: 'Equity multiple', value: '2.1×', note: '($100,000 became $210,000)' },
+    { label: 'Held', value: '5 yrs', note: '(bought 2017, sold 2022)' },
+    { label: 'Bought for', value: '$18.4M', note: '($87k per unit)' },
+    { label: 'Sold for', value: '$29.6M', note: '(to a regional owner)' },
+    { label: 'Investors', value: '84', note: '(including the two partners)' },
+  ],
+}[variant];
+const label = { offering: 'Current offering', guide: 'Investor guide', 'case-study': 'Case study' }[variant];
+const fine = {
+  offering: 'Figures as at 26 November 2026. Projected figures are not guaranteed. Past performance does not guarantee future results.',
+  guide: 'Edition of November 2026. General information only, not tax, legal or investment advice.',
+  'case-study': 'All figures after fees, from the final report (audited). Past performance does not guarantee future results.',
+}[variant];
+---
+
+<section class="oc-sec oc-first">
+  <span class="sec-label">{label}</span>
+  <div class="v3-wrap">
+    <div class:list={['dt-head', { 'gd-head': variant === 'guide' }]}>
+      {variant === 'offering' && (
+        <>
+          <div class="oc-headcopy">
+            <h1 class="oc-h1">The numbers behind <em>the deal</em></h1>
+            <p class="oc-place">Cedar Row Apartments · Raleigh, North Carolina</p>
+            <p class="oc-lead">Every figure from the offering documents, on one page. Projected figures are not guaranteed.</p>
+          </div>
+          <div class="dt-photo" role="img" aria-label="Cedar Row Apartments, stepped apartment blocks in warm daylight"></div>
+        </>
+      )}
+      {variant === 'guide' && (
+        <>
+          <div class="oc-headcopy">
+            <h1 class="oc-h1">How we invest: <em>an honest guide</em></h1>
+            <p class="oc-lead">32 pages, written by Daniel and Elena for busy professionals who are new to private real estate. Fees, taxes and risks in plain words, with real numbers.</p>
+            <p class="oc-actions"><a href="#guide-form" class="btn">Get the free guide</a></p>
+          </div>
+          <div class="gd-cover-wrap">
+            <div class="gd-cover" role="img" aria-label="Cover of the guide: How we invest, an honest guide">
+              <span class="wm wm-on-dark" aria-hidden="true"><span class="n">Ledgerstone</span><span class="rule"></span><span class="stack"><span class="cap">Residential</span><span class="cap">Partners</span></span></span>
+              <p class="gd-cover-t">How we invest: <em>an honest guide</em></p>
+              <div class="gd-cover-m"><span>Daniel Reyes and Elena Marsh</span><span>Edition 2026</span></div>
+            </div>
+          </div>
+        </>
+      )}
+      {variant === 'case-study' && (
+        <>
+          <div class="oc-headcopy">
+            <p class="oc-place oc-crumb"><a href="/track-record" class="tx-link">Track record</a> · Sold in 2022</p>
+            <h1 class="oc-h1">Hawthorne Flats, <em>our first deal</em></h1>
+            <p class="oc-place oc-place-under">Charlotte, North Carolina · 2017 to 2022</p>
+            <p class="oc-lead">212 apartments near South End, bought from a family owner, renovated while residents stayed, and sold after five years above its target.</p>
+          </div>
+          <div class="dt-photo dt-hawthorne" role="img" aria-label="Hawthorne Flats, exterior"></div>
+        </>
+      )}
+    </div>
+    <div class="oc-figs">
+      <div class="of-big of-big3">
+        {figs.map((f) => (<div class="oc-fig"><b>{f.label}</b><span class="oc-fig-v">{f.value}</span><span class="oc-fig-n">{f.note}</span></div>))}
+      </div>
+    </div>
+    <p class="oc-fine">{fine}</p>
+  </div>
+</section>

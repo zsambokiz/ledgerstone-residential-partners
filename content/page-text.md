@@ -9,7 +9,7 @@ Every word on the site, page by page and section by section. **This file is the 
 - **Alt** = text for screen readers (photo descriptions, button labels). It is copy too.
 - Figures are invented (concept site). Keep every number consistent across pages: see "Figures that repeat" at the end.
 
-Last synced with the code: 26 Nov 2026 (commit after 8b9830b).
+Last synced with the code: 26 Nov 2026 (Guide, Track record and Hawthorne Flats pages built).
 
 ---
 
@@ -84,10 +84,10 @@ Team only, between the two partners: **How we started**
 - Quote: “The goal was never to be the biggest sponsor in the Carolinas. It was to be the one you'd recommend to your own family.” Daniel Reyes
 - P4: The partners put their own money into every deal, 10% of each raise. A small advisory board keeps them honest: a retired Fannie Mae multifamily lender, a Raleigh real estate attorney, and an independent CPA firm that audits every fund each year.
 
-### CTA box (three versions, all end the same way)
+### CTA box (four versions, all end the same way)
 - Last line (all versions): Rather talk it through first? Link "Book an intro call"
 
-**Deal summary** (Home, How investing works)
+**Deal summary** (Home, How investing works, Hawthorne Flats case study)
 - H2: Take the numbers *to your CPA.*
 - Lead: Get the one-page Cedar Row deal summary as a PDF: fees, hold period, projected returns, distributions and K-1 timing. Ready to forward.
 - Field: Email address (placeholder "Your email address")
@@ -95,7 +95,7 @@ Team only, between the two partners: **How we started**
 - Note: One email with the PDF. No newsletter unless you ask for it.
 - Done: **On its way.** Check your inbox for the Cedar Row deal summary (PDF, 1 page). Forward it to your CPA as it is.
 
-**Contact** (Team)
+**Contact** (Team, Track record)
 - H2: Ask a partner *directly.*
 - Lead: Write to Daniel or Elena. One of them replies within one business day, signed with their own name.
 - Buttons: Email Daniel · Email Elena
@@ -107,6 +107,14 @@ Team only, between the two partners: **How we started**
 - Button: Request the offering documents
 - Note: Offerings are open to accredited investors only (Rule 506(c)). We verify before you can invest, not before you can read.
 - Done: **Request received.** Elena will email the Cedar Row offering documents within one business day, signed with her name.
+
+**Guide** (Investor guide)
+- H2: Get the guide *by email.*
+- Lead: We send the PDF to your inbox straight away. Read it in your own time, with your CPA if you like.
+- Field: Email address (placeholder "Your email address")
+- Button: Send me the guide
+- Note: One email with the PDF. No newsletter unless you ask for it.
+- Done: **On its way.** Check your inbox for the investor guide (PDF, 32 pages).
 
 ### Screen reader labels (not visible)
 - Nav: Main · Nav wordmark link: Ledgerstone Residential Partners, home · Loader: Loading
@@ -131,7 +139,7 @@ Team only, between the two partners: **How we started**
 - H2: Every deal, published with *its result*
 - Lead: Eleven apartment communities across the Carolinas since 2017. We show each one's target next to what it actually returned, including the one that fell short.
 - Figures: 11 · Properties since 2017 | 1,420 · Apartment units | $210M · Acquired* | 4 · Full exits
-- Note: *Total purchase price of all 11 properties. Link "See how we calculate these figures", or read the link "full disclosure".
+- Note: *Total purchase price of all 11 properties. Link "See how we calculate these figures" (goes to Track record, How we calculate), or read the link "full disclosure".
 - Fine print: Concept site for a fictional company. Figures are invented and nothing here is an offer to sell securities. Photos: Pexels.
 
 ### Current offering
@@ -178,7 +186,8 @@ See "How it works (HowSteps)", simple version.
 | Brookline Commons | 264 units ($26.1M purchase price) | Durham, NC · 2018 to 2023 | A modern mid-rise close to Duke. Interior upgrades on 190 units, and a refinance in year three that returned 40% of capital early. | 14.1% | 5 yrs | 126 | |
 | Mill Creek Apartments | 168 units ($14.2M purchase price) | Greensboro, NC · 2019 to 2024 | Insurance and repair costs ran well over plan. It came in below target, and the final report explains why. | 6.2% | 5 yrs | 61 | Below its 11% target |
 
-- Button: See all previous results
+- Links: the Hawthorne Flats arrow opens its case study (/track-record/hawthorne-flats); the other two arrows have no page yet.
+- Button: See all previous results (goes to /track-record)
 - Fine print: Past performance does not guarantee future results.
 
 ### Who you'll talk to
@@ -457,19 +466,202 @@ See "CTA box", Contact.
 
 ---
 
-## Investor guide `/guide` (shell page, not in the nav yet)
+## Investor guide `/guide` (not in the nav or footer yet)
 
 - Browser title: Investor guide · Ledgerstone Residential
-- Meta description: Fees, taxes and risks explained in plain words. Coming soon.
-- H1: Investor *guide*
-- Lead: Fees, taxes and risks explained in plain words. Coming soon.
+- Meta description: How we invest: an honest guide. 32 pages on fees, taxes and risks in plain words, with real numbers. Free PDF.
 
-## Track record `/track-record` (shell page, not in the nav yet)
+### Hero
+- Side label: Investor guide
+- H1: How we invest: *an honest guide*
+- Lead: 32 pages, written by Daniel and Elena for busy professionals who are new to private real estate. Fees, taxes and risks in plain words, with real numbers.
+- Button: Get the free guide (jumps to the form)
+- Book cover: Ledgerstone | RESIDENTIAL / PARTNERS · How we invest: *an honest guide* · Daniel Reyes and Elena Marsh · Edition 2026
+- Alt (cover): Cover of the guide: How we invest, an honest guide
+- Figures: Pages 32 (about an hour to read) | Format PDF (prints well, easy to forward) | Price Free (no call needed to get it)
+- Fine print: Edition of November 2026. General information only, not tax, legal or investment advice.
+
+### Chapters
+- Side label: What is inside
+- H2: Six chapters, *in the order you need them*
+- Lead: Start with whether private real estate suits you at all. End with the questions to ask any sponsor, including us.
+- Table heading: Contents
+
+| Chapter | Title | Line | Page |
+|---|---|---|---|
+| 1 | Is private real estate right for you? | Who it suits, who it does not, and how much of your savings it should be. | p. 3 |
+| 2 | How a syndication works | Sponsor, investors, the bank loan, and who decides what. | p. 7 |
+| 3 | Reading a deal | Purchase price, business plan, projected returns and the downside case. | p. 12 |
+| 4 | Fees, in dollars | Every fee we charge, worked through on a $100,000 investment. | p. 18 |
+| 5 | Taxes and the K-1 | Depreciation, distributions, the K-1 each March and state returns. | p. 23 |
+| 6 | Questions to ask any sponsor | Twelve questions, ours included, and the answers to expect. | p. 28 |
+
+- Table heading: Good to read with
+  - Your CPA · Chapter 5 is written so you can hand it over as it is.
+  - The deal summary · One page on Cedar Row, the deal open now.
+  - Our questions page · Link "How investing works" has the short answers.
+
+### Preview pages
+- Side label: Preview
+- H2: Three pages *from inside*
+- Lead: Plain words, real numbers, one idea per page.
+- Page 1 (Chapter 2, p. 7): How a syndication works · A sponsor finds the building, borrows most of the price from a bank, and raises the rest from investors like you. · Bank loan 67% · Investors 30% · The partners 3% · You own a share of the building through an LLC. The sponsor runs it; you get the reports. · Caption: **Who does what** · the people in every deal
+- Page 2 (Chapter 4, p. 18): Fees, in dollars · On a $100,000 investment in Cedar Row, over six years: · Acquisition fee $3,760 · Asset management $6,000 · Total fees $9,760 · Every projection in our documents is shown after these fees. · Caption: **Fees** · worked through on one investment
+- Page 3 (Chapter 5, p. 23): Taxes and the K-1 · 15 March · The date your K-1 arrives every year. Give it to your CPA with your return. · In the early years, depreciation often offsets most of the income you receive, so the tax on your distributions can be lower than you expect. · Caption: **Taxes** · written to hand to your CPA
+
+### Reader quote
+- Side label: A reader
+- Kicker: Why I read it
+- Quote: "My CPA and I read chapter four together. It was the first time a sponsor showed me the fees in dollars instead of percentages."
+- Name: Helen R. · Anesthesiologist, Durham
+- Alt (photo): Portrait of Helen R., anesthesiologist
+
+### CTA
+See "CTA box", Guide.
+
+---
+
+## Track record `/track-record`
 
 - Browser title: Track record · Ledgerstone Residential
-- Meta description: Every deal since 2017, with its target and its actual result. Coming soon.
-- H1: Track *record*
-- Lead: Every deal since 2017, with its target and its actual result. Coming soon.
+- Meta description: Every Ledgerstone deal since 2017, with its target next to what it actually returned, including the one that fell short.
+
+### Hero
+- Side label: Track record
+- H1: Every deal, published with *its result*
+- Lead: Eleven apartment communities across the Carolinas since 2017. Each one shows its target next to what it actually returned, including the one that fell short.
+- Figures: same as Home "Track record" (11 · 1,420 · $210M* · 4)
+- Note: *Total purchase price of all 11 properties. Figures as at 26 November 2026. Past performance does not guarantee future results.
+
+### Past deals (one at a time)
+- Side label: Past deals
+- H2: What we bought, *what we changed.*
+- Lead: Each of these has been sold, so every number is final. Each one has its own report, including the deal that missed its target.
+- Button on every deal: Read the final report (Hawthorne Flats opens its case study)
+- Photo alt: [deal name], exterior
+- **Bold** = the highlighted words in each story.
+
+| Deal | Units box | Where, when | Story |
+|---|---|---|---|
+| Hawthorne Flats | 212 units ($18.4M purchase price) | Charlotte, NC · 2017 to 2022 | Our first deal, bought from a family owner who had not raised rents in six years. We **renovated all 212 kitchens** while residents stayed, **added a fitness room and a dog park** on unused land, and **cut water costs by a third** with new fittings. Rents rose 24% in five years, and the sale returned **2.1 times investors' money.** |
+| Brookline Commons | 264 units ($26.1M purchase price) | Durham, NC · 2018 to 2023 | A modern mid-rise close to Duke, bought from a developer who wanted out after lease-up. We **upgraded 190 interiors**, turned an empty business centre into **co-working space residents pay for**, and refinanced in year three, **returning 40% of investors' capital early.** The sale came in above plan: 14.1% a year against a 13% target. |
+| Mill Creek Apartments | 168 units ($14.2M purchase price) | Greensboro, NC · 2019 to 2024 | **The deal that fell short.** Insurance costs doubled after two storm seasons, and the roofs needed $1.1M of repairs our inspection missed. We **paused distributions for three quarters**, told investors first, and held on rather than sell cheaply. It returned 6.2% a year against an 11% target. **We now pay for a second roof survey on every deal.** Flag: Below its 11% target |
+
+- Button: Show the next deal · Counter: Showing 1 of 3 case studies (2 of 3, 3 of 3; the button goes away at the last one)
+- Fine print: Past performance does not guarantee future results.
+
+### All deals
+- Side label: All deals
+- H2: All 11 deals, *target next to result*
+- Lead: Sold deals show the final return a year (IRR). Deals we still own show the cash paid to investors a year so far, not a guess at the final return.
+
+**Sold: 4 deals** (Property · Bought · Sold · Units · Price · Target IRR · Actual IRR)
+
+| Property | Bought | Sold | Units | Price | Target IRR | Actual IRR |
+|---|---|---|---|---|---|---|
+| Hawthorne Flats, Charlotte, NC | 2017 | 2022 | 212 | $18.4M | 15% | 17.8% |
+| Brookline Commons, Durham, NC | 2018 | 2023 | 264 | $26.1M | 13% | 14.1% |
+| Larkspur Court, Wilmington, NC | 2018 | 2024 | 96 | $11.8M | 13% | 15.2% |
+| Mill Creek Apartments, Greensboro, NC | 2019 | 2024 | 168 | $14.2M | 11% | 6.2% (flag: Below target) |
+
+**Still owned: 7 deals** (Property · Bought · Units · Price · Target IRR · Cash paid a year)
+
+| Property | Bought | Units | Price | Target IRR | Cash paid a year |
+|---|---|---|---|---|---|
+| Ashby Station, Charlotte, NC | 2020 | 124 | $19.6M | 14% | 7.4% |
+| Wren Hollow, Asheville, NC | 2021 | 88 | $13.9M | 13% | 6.9% |
+| Granite Mill Lofts, Durham, NC | 2021 | 140 | $27.2M | 15% | 6.1% |
+| Sable Point, Wilmington, NC | 2022 | 76 | $12.4M | 13% | 5.8% |
+| Quarry Ridge, Raleigh, NC | 2022 | 96 | $22.1M | 14% | 6.3% |
+| Fenwick Row, Greenville, SC | 2023 | 80 | $18.9M | 14% | 5.2% |
+| Harbor Oaks, Charleston, SC | 2024 | 76 | $25.4M | 15% | 3.9% |
+
+- Total row: All 11 deals · 1,420 · $210.0M
+- Note: Harbor Oaks was bought in 2024 and is still being renovated, so its cash paid is low by plan. Every deal sends a quarterly report to its investors.
+
+### How we calculate (anchor #how-we-calculate)
+- Side label: How we calculate
+- H2: How we calculate *these figures*
+- Lead: Every figure is after all fees, from the day investors put money in to the day they got it back. An independent CPA firm checks them every year.
+- Line: Read the link "full disclosure" or ask us in an link "intro call".
+- Table heading: The words we use
+  - Actual IRR (sold deals) · The return a year investors actually got, after all fees, counting every distribution and the sale.
+  - Target IRR · The return a year we projected in the offering documents, before buying. We never change it afterwards.
+  - Cash paid a year (deals we still own) · Distributions paid so far, as a share of the money invested, a year on average. The final return is only known at the sale.
+  - Acquired · The sum of the purchase prices of all 11 properties, not their value today.
+  - Below target · Any deal whose result is under its target. We flag it in rust and explain why in its final report.
+
+### CTA
+See "CTA box", Contact.
+
+---
+
+## Hawthorne Flats case study `/track-record/hawthorne-flats`
+
+- Browser title: Hawthorne Flats, our first deal · Ledgerstone Residential
+- Meta description: Hawthorne Flats, Charlotte: 212 apartments bought in 2017, renovated while residents stayed, sold in 2022 at 17.8% a year against a 15% target.
+
+### Hero
+- Side label: Case study
+- Above the H1: link "Track record" · *Sold in 2022*
+- H1: Hawthorne Flats, *our first deal*
+- Subheading: Charlotte, North Carolina · 2017 to 2022
+- Lead: 212 apartments near South End, bought from a family owner, renovated while residents stayed, and sold after five years above its target.
+- Alt (photo): Hawthorne Flats, exterior
+- Figures: Actual return 17.8% (IRR a year, target was 15%) | Equity multiple 2.1× ($100,000 became $210,000) | Held 5 yrs (bought 2017, sold 2022) | Bought for $18.4M ($87k per unit) | Sold for $29.6M (to a regional owner) | Investors 84 (including the two partners)
+- Fine print: All figures after fees, from the final report (audited). Past performance does not guarantee future results.
+
+### The plan
+- Side label: The plan
+- H2: What we bought, *what we changed*
+- Lead: A well-built 1998 community with dated interiors and rents six years behind the street. The plan was simple and it mostly went to schedule.
+
+**What we bought**
+
+| Line | Note | Amount |
+|---|---|---|
+| Property | three-storey garden buildings, built 1998 | 212 units |
+| Purchase price | | $18.40M |
+| Renovation budget | about $14,000 per unit | $2.97M |
+| Closing costs, fee and reserves | | $1.13M |
+| Bank loan | 7 years fixed at 4.4% | $15.70M |
+| Investors' equity | | $6.80M |
+| Total cost | | $22.50M |
+
+**What we changed**
+
+| When | What | Line |
+|---|---|---|
+| 2017 | Bought and took over management | New on-site manager, rents reset as leases ended. |
+| 2018–2020 | Renovated all 212 kitchens | About six a month, residents stayed in their homes. |
+| 2019 | Fitness room and dog park | Built on unused land by the leasing office. |
+| 2020 | New water fittings | Water costs per unit down by a third. |
+| 2022 | Sold | To a regional owner, a year ahead of the plan's year six. |
+
+### Before and after
+- Side label: Before and after
+- H2: Before and after, *in numbers*
+
+| | When we bought, 2017 | When we sold, 2022 | Change |
+|---|---|---|---|
+| Average rent a month | $1,020 | $1,265 | +24% |
+| Occupancy | 89% | 96% | +7 pts |
+| Operating income a year | $1.34M | $2.02M | +51% |
+| Water cost per unit a month | $62 | $41 | −34% |
+| Value | $18.4M | $29.6M | +61% |
+
+- Photo captions: **Before** · 2017, at purchase | **After** · 2022, at sale
+- Alt: Hawthorne Flats before the renovation · Hawthorne Flats after the renovation
+
+### Investor quote
+- Side label: An investor
+- Kicker: $100,000 in Hawthorne Flats
+- Quote: "The quarterly reports told me when the renovation slipped two months, before I would ever have noticed. That is why I invested again."
+- Name: Priya S. · Orthopedic surgeon, Charlotte
+- Alt (photo): Portrait of Priya S., orthopedic surgeon
+
+### CTA
+See "CTA box", Deal summary.
 
 ---
 
@@ -480,15 +672,15 @@ See "CTA box", Contact.
 | Minimum investment | $50,000 / $50k | Home hero, Home offering, HowSteps 04, Offering figures and table, Book step 2 amounts |
 | Hold period | 5 to 7 years | Home hero, Home offering, Offering, How investing works lead and FAQ |
 | Fees | 1.5% at purchase ($0.47M on Cedar Row), 1% a year | HowSteps foot, Offering "Where the money goes", How investing works FAQ |
-| Properties | 11 since 2017 | Home track record, Past deals H2, Team story |
+| Properties | 11 since 2017: 1,420 units, $210M acquired, 4 full exits (all 11 deals listed on Track record) | Home track record, Past deals H2, Team story, Track record |
 | Deal that fell short | Mill Creek Apartments, Greensboro: 6.2% vs 11% target, insurance and repair costs | Past deals, Team story, testimonials (Helen R.) |
-| First deal | Hawthorne Flats, Charlotte, 2017: 212 units, 84 investors | Past deals, Team story |
+| First deal | Hawthorne Flats, Charlotte, 2017 to 2022: 212 units, 84 investors, bought $18.4M, sold $29.6M, 17.8% vs 15% target, 2.1× | Past deals, Team story, Track record, Hawthorne Flats case study |
 | Cedar Row | 186 units, built 1998, $31.4M, 14–16% IRR projected, closes 15 Jan 2027 | Home offering, Offering |
 | Cedar Row raise | $7.9M of $12.5M (63%), 95 investors; Income $1.9M of $4.0M committed ($2.1M left, 31 investors), Growth $6.0M of $8.5M ($2.5M left, 64 investors) | Home offering, Offering Amount raised and Income vs Growth table |
 | Cedar Row budget | $37.50M total: $31.40M price, $4.20M renovation, $0.62M closing, $0.47M fee, $0.81M reserves; $25.00M Fannie Mae loan (7 yrs fixed, 5.6%) + $12.50M equity | Offering Business plan, FAQ (reserves) |
 | Cedar Row rents | $1,450 today, $1,690 after renovation, 94% occupancy | Offering Business plan, Projected returns |
 | Figures dated | 26 November 2026 | Home offering, Offering |
-| Past-deal results | Hawthorne 17.8%, Brookline 14.1%, Mill Creek 6.2% (target 11%) | Past deals, testimonials |
+| Past-deal results | Hawthorne 17.8% (target 15%), Brookline 14.1% (13%), Larkspur Court 15.2% (13%), Mill Creek 6.2% (11%) | Past deals, testimonials, Track record |
 | Reply time | One business day | Team hero, CTA contact and documents, Team office, Elena's quote |
 | K-1 | By 15 March each year | HowSteps 05, How investing works FAQ |
 | Partners' own money | 10% of each raise ($1.25M in Cedar Row) | Team story, Offering "How it is paid for", FAQ |
@@ -501,3 +693,4 @@ See "CTA box", Contact.
 - 26 Nov 2026: the loader uses the nav wordmark too (Zoltan).
 - 26 Nov 2026: Offering page gets Business plan, Projected returns and Amount raised; How investing works gets one FAQ (who can invest, fees, hold and distributions, taxes and the K-1, risks) instead of separate sections (Zoltan).
 - 26 Nov 2026: on the Offering page "Cedar Row Apartments · Raleigh, North Carolina" is a subheading under the H1, not a line above it (Zoltan).
+- 26 Nov 2026 (Zoltan approved the canvas): Investor guide, Track record and the Hawthorne Flats case study get their full copy (replacing the "coming soon" shells). Track record is linked from the nav, footer and Home; the Guide is not linked from any menu yet. CTA box gets a fourth version, Guide.

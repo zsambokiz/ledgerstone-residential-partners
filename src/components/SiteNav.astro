@@ -9,7 +9,7 @@
  *           Without it, the CTA links to /book.
  */
 interface Props {
-  current?: 'home' | 'offering' | 'how' | 'team' | 'book';
+  current?: 'home' | 'offering' | 'how' | 'track' | 'team' | 'book';
   bookOpens?: string;
 }
 const { current, bookOpens } = Astro.props;
@@ -38,7 +38,7 @@ const investCurrent = current === 'offering' || current === 'how';
             ))}
           </ul>
         </li>
-        <li><a href="/#track-record">Track record</a></li>
+        <li><a href="/track-record" aria-current={current === 'track' ? 'page' : undefined}>Track record</a></li>
         <li><a href="/team" aria-current={current === 'team' ? 'page' : undefined}>Team</a></li>
         <li class="nav-book"><a href="/book" data-open={bookOpens}>Book an intro call</a></li>
       </ul>

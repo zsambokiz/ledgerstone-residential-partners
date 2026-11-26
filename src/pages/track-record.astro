@@ -1,21 +1,100 @@
 ---
 /**
- * Track record: placeholder page. For now it holds only the shared SiteNav and SiteFooter
- * (and a page title), as agreed with Zoltan on 26 Nov. Content comes later.
+ * Track record: canvas board "TrackRecord".
+ * SiteNav (track) · TrackFigures (track-record) · PastDeals (track-record: case study cards, show the next deal) ·
+ * all 11 deals as ledger tables · how we calculate · CtaBox (contact) · SiteFooter (full).
  */
 import Layout from '../layouts/Layout.astro';
 import SiteNav from '../components/SiteNav.astro';
+import TrackFigures from '../components/TrackFigures.astro';
+import PastDeals from '../components/PastDeals.astro';
+import CtaBox from '../components/CtaBox.astro';
 import SiteFooter from '../components/SiteFooter.astro';
+
+// The 11 deals. Totals must stay 1,420 units and $210.0M (see "Figures that repeat" in content/page-text.md).
+const sold = [
+  { name: 'Hawthorne Flats', city: 'Charlotte, NC', bought: '2017', sold: '2022', units: '212', price: '$18.4M', target: '15%', actual: '17.8%' },
+  { name: 'Brookline Commons', city: 'Durham, NC', bought: '2018', sold: '2023', units: '264', price: '$26.1M', target: '13%', actual: '14.1%' },
+  { name: 'Larkspur Court', city: 'Wilmington, NC', bought: '2018', sold: '2024', units: '96', price: '$11.8M', target: '13%', actual: '15.2%' },
+  { name: 'Mill Creek Apartments', city: 'Greensboro, NC', bought: '2019', sold: '2024', units: '168', price: '$14.2M', target: '11%', actual: '6.2%', below: true },
+];
+const owned = [
+  { name: 'Ashby Station', city: 'Charlotte, NC', bought: '2020', units: '124', price: '$19.6M', target: '14%', cash: '7.4%' },
+  { name: 'Wren Hollow', city: 'Asheville, NC', bought: '2021', units: '88', price: '$13.9M', target: '13%', cash: '6.9%' },
+  { name: 'Granite Mill Lofts', city: 'Durham, NC', bought: '2021', units: '140', price: '$27.2M', target: '15%', cash: '6.1%' },
+  { name: 'Sable Point', city: 'Wilmington, NC', bought: '2022', units: '76', price: '$12.4M', target: '13%', cash: '5.8%' },
+  { name: 'Quarry Ridge', city: 'Raleigh, NC', bought: '2022', units: '96', price: '$22.1M', target: '14%', cash: '6.3%' },
+  { name: 'Fenwick Row', city: 'Greenville, SC', bought: '2023', units: '80', price: '$18.9M', target: '14%', cash: '5.2%' },
+  { name: 'Harbor Oaks', city: 'Charleston, SC', bought: '2024', units: '76', price: '$25.4M', target: '15%', cash: '3.9%' },
+];
+const terms = [
+  ['Actual IRR', 'sold deals', 'The return a year investors actually got, after all fees, counting every distribution and the sale.'],
+  ['Target IRR', '', 'The return a year we projected in the offering documents, before buying. We never change it afterwards.'],
+  ['Cash paid a year', 'deals we still own', 'Distributions paid so far, as a share of the money invested, a year on average. The final return is only known at the sale.'],
+  ['Acquired', '', 'The sum of the purchase prices of all 11 properties, not their value today.'],
+  ['Below target', '', 'Any deal whose result is under its target. We flag it in rust and explain why in its final report.'],
+];
 ---
 
-<Layout title="Track record · Ledgerstone Residential" description="Every deal since 2017, with its target and its actual result. Coming soon.">
+<Layout title="Track record · Ledgerstone Residential" description="Every Ledgerstone deal since 2017, with its target next to what it actually returned, including the one that fell short.">
   <div class="v3-light page">
-    <SiteNav />
-    <main class="pg-intro">
-      <div class="v3-wrap pt-head">
-        <h1 class="h-display">Track <em>record</em></h1>
-        <p class="pg-lead">Every deal since 2017, with its target and its actual result. Coming soon.</p>
-      </div>
+    <SiteNav current="track" />
+    <main>
+      <TrackFigures variant="track-record" />
+      <PastDeals variant="track-record" />
+
+      <!-- ALL 11 DEALS -->
+      <section class="oc-sec">
+        <span class="sec-label">All deals</span>
+        <div class="v3-wrap">
+          <h2 class="oc-h2">All 11 deals, <em>target next to result</em></h2>
+          <p class="oc-intro">Sold deals show the final return a year (IRR). Deals we still own show the cash paid to investors a year so far, not a guess at the final return.</p>
+          <div class="oc-table-wrap">
+            <table class="lt lt-deals">
+              <caption>Sold: 4 deals</caption>
+              <thead><tr><th>Property</th><th class="num">Bought</th><th class="num">Sold</th><th class="num">Units</th><th class="num">Price</th><th class="num">Target IRR</th><th class="num">Actual IRR</th></tr></thead>
+              <tbody>
+                {sold.map((d) => (
+                  <tr><th scope="row">{d.name}<span class="sub">{d.city}</span></th><td class="num">{d.bought}</td><td class="num">{d.sold}</td><td class="num">{d.units}</td><td class="num">{d.price}</td><td class="num">{d.target}</td><td class="num">{d.actual}{d.below && <span class="pd-flag">Below target</span>}</td></tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          <div class="oc-table-wrap">
+            <table class="lt lt-deals">
+              <caption>Still owned: 7 deals</caption>
+              <thead><tr><th>Property</th><th class="num">Bought</th><th class="num">Units</th><th class="num">Price</th><th class="num">Target IRR</th><th class="num">Cash paid a year</th></tr></thead>
+              <tbody>
+                {owned.map((d) => (
+                  <tr><th scope="row">{d.name}<span class="sub">{d.city}</span></th><td class="num">{d.bought}</td><td class="num">{d.units}</td><td class="num">{d.price}</td><td class="num">{d.target}</td><td class="num">{d.cash}</td></tr>
+                ))}
+              </tbody>
+              <tfoot><tr><th scope="row">All 11 deals</th><td></td><td class="num">1,420</td><td class="num">$210.0M</td><td></td><td></td></tr></tfoot>
+            </table>
+          </div>
+          <p class="oc-note">Harbor Oaks was bought in 2024 and is still being renovated, so its cash paid is low by plan. Every deal sends a quarterly report to its investors.</p>
+        </div>
+      </section>
+
+      <!-- HOW WE CALCULATE -->
+      <section class="oc-sec" id="how-we-calculate">
+        <span class="sec-label">How we calculate</span>
+        <div class="v3-wrap fq-grid">
+          <div class="fq-head">
+            <h2 class="oc-h2">How we calculate <em>these figures</em></h2>
+            <p>Every figure is after all fees, from the day investors put money in to the day they got it back. An independent CPA firm checks them every year.</p>
+            <p class="oc-note">Read the <a href="#" class="tx-link">full disclosure</a> or ask us in an <a href="/book" class="tx-link">intro call</a>.</p>
+          </div>
+          <table class="lt">
+            <caption>The words we use</caption>
+            <tbody>
+              {terms.map(([t, s, d]) => (<tr><th scope="row">{t}{s && <span class="sub">{s}</span>}</th><td>{d}</td></tr>))}
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <CtaBox variant="contact" />
     </main>
     <SiteFooter variant="full" />
   </div>

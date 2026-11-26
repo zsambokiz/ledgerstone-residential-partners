@@ -1,0 +1,100 @@
+---
+/**
+ * PastDeals: the canvas component "PastDeals" (dark section, alternating photo + mint box).
+ * variant "home":         three sold deals with three figures each, arrow to the report, "See all previous results"
+ * variant "track-record": case study cards: story paragraph with highlighted points and a
+ *                         "Read the final report" button. One card shows; "Show the next deal" adds the next.
+ */
+interface Props { variant?: 'home' | 'track-record' }
+const { variant = 'home' } = Astro.props;
+
+const deals = [
+  { cls: 'pd-a', ph: 'pd-ph1', name: 'Hawthorne Flats', units: '212 units', price: '($18.4M purchase price)', where: 'Charlotte, NC · 2017 to 2022', href: '/track-record/hawthorne-flats',
+    desc: 'A mid-rise community with balconies near South End. We upgraded the interiors and gardens, then sold to a regional owner.', irr: '17.8%', held: '5 yrs', investors: '84',
+    story: "Our first deal, bought from a family owner who had not raised rents in six years. We <strong>renovated all 212 kitchens</strong> while residents stayed, <strong>added a fitness room and a dog park</strong> on unused land, and <strong>cut water costs by a third</strong> with new fittings. Rents rose 24% in five years, and the sale returned <strong>2.1 times investors' money</strong>." },
+  { cls: 'pd-b', ph: 'pd-ph2', name: 'Brookline Commons', units: '264 units', price: '($26.1M purchase price)', where: 'Durham, NC · 2018 to 2023', href: '#',
+    desc: 'A modern mid-rise close to Duke. Interior upgrades on 190 units, and a refinance in year three that returned 40% of capital early.', irr: '14.1%', held: '5 yrs', investors: '126',
+    story: "A modern mid-rise close to Duke, bought from a developer who wanted out after lease-up. We <strong>upgraded 190 interiors</strong>, turned an empty business centre into <strong>co-working space residents pay for</strong>, and <strong>refinanced in year three</strong>, returning 40% of investors' capital early. The sale came in <strong>above plan</strong>: 14.1% a year against a 13% target." },
+  { cls: 'pd-a pd-c', ph: 'pd-ph3', name: 'Mill Creek Apartments', units: '168 units', price: '($14.2M purchase price)', where: 'Greensboro, NC · 2019 to 2024', href: '#',
+    desc: 'Insurance and repair costs ran well over plan. It came in below target, and the final report explains why.', irr: '6.2%', held: '5 yrs', investors: '61', flag: 'Below its 11% target',
+    story: 'The deal that fell short. <strong>Insurance costs doubled</strong> after two storm seasons, and the roofs needed <strong>$1.1M of repairs</strong> our inspection missed. We paused distributions for three quarters, <strong>told investors first</strong>, and held on rather than sell cheaply. It returned <strong>6.2% a year against an 11% target</strong>. We now pay for a second roof survey on every deal.' },
+];
+const isHome = variant === 'home';
+---
+
+<section class="pd-sec" id="past-deals" data-past-deals={isHome ? undefined : ''}>
+  <span class="sec-label">Past deals</span>
+  <div class="v3-wrap">
+    <div class="pd-head">
+      {isHome
+        ? <h2 class="h-display pd-h">Three of our 11 deals, <em>with the results.</em></h2>
+        : <h2 class="h-display pd-h">What we bought, <em>what we changed.</em></h2>}
+      {isHome
+        ? <p class="pd-lead">Each of these has been sold, so every number is what investors actually got back. One of them missed its target, and we show that too.</p>
+        : <p class="pd-lead">Each of these has been sold, so every number is final. Each one has its own report, including the deal that missed its target.</p>}
+    </div>
+    <div class="pd-list">
+      {deals.map((d, i) => (
+        <article class:list={['pd-deal', d.cls]} hidden={!isHome && i > 0} data-pd-card>
+          <div class:list={['pd-photo', d.ph]} role="img" aria-label={`${d.name}, exterior`}></div>
+          {isHome ? (
+            <div class="pd-panel">
+              <a href={d.href} class="pd-arrow" aria-label={`Read the ${d.name} final report`}><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
+              <div><div class="pd-big">{d.units}</div><div class="pd-sub">{d.price}</div></div>
+            </div>
+          ) : (
+            <div class="pd-panel pd-solo"><div><div class="pd-big">{d.units}</div><div class="pd-sub">{d.price}</div></div></div>
+          )}
+          <div class="pd-text">
+            <div><h3 class="pd-name">{d.name}</h3><div class="pd-where">{d.where}</div></div>
+            {isHome ? (
+              <>
+                <p class="pd-desc">{d.desc}</p>
+                <div class="pd-figs"><div><span>{d.irr}</span><b>Actual return (IRR)</b></div><div><span>{d.held}</span><b>Held</b></div><div><span>{d.investors}</span><b>Investors</b></div></div>
+                {d.flag && <span class="pd-flag">{d.flag}</span>}
+              </>
+            ) : (
+              <>
+                <p class="pd-story" set:html={d.story} />
+                {d.flag && <span class="pd-flag">{d.flag}</span>}
+                <a href={d.href} class="cta-btn pd-go">Read the final report</a>
+              </>
+            )}
+          </div>
+        </article>
+      ))}
+    </div>
+    {isHome ? (
+      <div class="pd-foot">
+        <a href="/track-record" class="cta-btn">See all previous results</a>
+        <span class="pd-fine">Past performance does not guarantee future results.</span>
+      </div>
+    ) : (
+      <div class="pd-more">
+        <button type="button" class="btn-line" data-pd-next>Show the next deal</button>
+        <span class="pd-count" data-pd-count aria-live="polite">Showing 1 of {deals.length} case studies</span>
+        <span class="pd-fine-right">Past performance does not guarantee future results.</span>
+      </div>
+    )}
+  </div>
+</section>
+
+<script>
+  // "Show the next deal": reveals one more case study card at a time (Track record page).
+  document.addEventListener('astro:page-load', () => {
+    document.querySelectorAll<HTMLElement>('[data-past-deals]').forEach((sec) => {
+      const cards = [...sec.querySelectorAll<HTMLElement>('[data-pd-card]')];
+      const btn = sec.querySelector<HTMLButtonElement>('[data-pd-next]');
+      const count = sec.querySelector<HTMLElement>('[data-pd-count]');
+      btn?.addEventListener('click', () => {
+        const next = cards.find((c) => c.hidden);
+        if (next) next.hidden = false;
+        const shown = cards.filter((c) => !c.hidden).length;
+        if (count) count.textContent = `Showing ${shown} of ${cards.length} case studies`;
+        if (shown === cards.length) btn.hidden = true;
+        next?.querySelector<HTMLElement>('.pd-name')?.setAttribute('tabindex', '-1');
+        next?.querySelector<HTMLElement>('.pd-name')?.focus();
+      });
+    });
+  });
+</script>

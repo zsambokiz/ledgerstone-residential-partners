@@ -1,0 +1,30 @@
+---
+/**
+ * QuoteCard: the canvas component "QuoteCard". One quote, photo left and quote right
+ * (the horizontal version of the Home investor quote card).
+ * variant "guide":      Helen R., a reader of the guide
+ * variant "case-study": Priya S., an investor in Hawthorne Flats
+ */
+interface Props { variant?: 'guide' | 'case-study' }
+const { variant = 'guide' } = Astro.props;
+const q = {
+  guide: { label: 'A reader', ph: 'hq-helen', alt: 'Portrait of Helen R., anesthesiologist', kicker: 'Why I read it',
+    quote: '“My CPA and I read chapter four together. It was the first time a sponsor showed me the fees in dollars instead of percentages.”', name: 'Helen R.', role: 'Anesthesiologist, Durham' },
+  'case-study': { label: 'An investor', ph: 'hq-priya', alt: 'Portrait of Priya S., orthopedic surgeon', kicker: '$100,000 in Hawthorne Flats',
+    quote: '“The quarterly reports told me when the renovation slipped two months, before I would ever have noticed. That is why I invested again.”', name: 'Priya S.', role: 'Orthopedic surgeon, Charlotte' },
+}[variant];
+---
+
+<section class="oc-sec">
+  <span class="sec-label">{q.label}</span>
+  <div class="v3-wrap">
+    <article class="hq">
+      <div class:list={['hq-photo', q.ph]} role="img" aria-label={q.alt}></div>
+      <div class="hq-quote">
+        <span class="ts-kicker">{q.kicker}</span>
+        <p>{q.quote}</p>
+        <div><div class="hq-name">{q.name}</div><div class="hq-role">{q.role}</div></div>
+      </div>
+    </article>
+  </div>
+</section>

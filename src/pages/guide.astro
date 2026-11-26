@@ -1,21 +1,100 @@
 ---
 /**
- * Investor guide: placeholder page. For now it holds only the shared SiteNav and SiteFooter
- * (and a page title), as agreed with Zoltan on 26 Nov. Content comes later.
+ * Investor guide: canvas board "Guide".
+ * SiteNav · PageHero (guide: book cover, figures) · what's inside (chapters) · three preview pages ·
+ * QuoteCard (guide) · CtaBox (guide) · SiteFooter (full).
  */
 import Layout from '../layouts/Layout.astro';
 import SiteNav from '../components/SiteNav.astro';
+import PageHero from '../components/PageHero.astro';
+import QuoteCard from '../components/QuoteCard.astro';
+import CtaBox from '../components/CtaBox.astro';
 import SiteFooter from '../components/SiteFooter.astro';
+
+const chapters = [
+  ['Chapter 1', 'Is private real estate right for you?', 'Who it suits, who it does not, and how much of your savings it should be.', 'p. 3'],
+  ['Chapter 2', 'How a syndication works', 'Sponsor, investors, the bank loan, and who decides what.', 'p. 7'],
+  ['Chapter 3', 'Reading a deal', 'Purchase price, business plan, projected returns and the downside case.', 'p. 12'],
+  ['Chapter 4', 'Fees, in dollars', 'Every fee we charge, worked through on a $100,000 investment.', 'p. 18'],
+  ['Chapter 5', 'Taxes and the K-1', 'Depreciation, distributions, the K-1 each March and state returns.', 'p. 23'],
+  ['Chapter 6', 'Questions to ask any sponsor', 'Twelve questions, ours included, and the answers to expect.', 'p. 28'],
+];
 ---
 
-<Layout title="Investor guide · Ledgerstone Residential" description="Fees, taxes and risks explained in plain words. Coming soon.">
+<Layout title="Investor guide · Ledgerstone Residential" description="How we invest: an honest guide. 32 pages on fees, taxes and risks in plain words, with real numbers. Free PDF.">
   <div class="v3-light page">
     <SiteNav />
-    <main class="pg-intro">
-      <div class="v3-wrap pt-head">
-        <h1 class="h-display">Investor <em>guide</em></h1>
-        <p class="pg-lead">Fees, taxes and risks explained in plain words. Coming soon.</p>
-      </div>
+    <main>
+      <PageHero variant="guide" />
+
+      <!-- WHAT'S INSIDE -->
+      <section class="oc-sec">
+        <span class="sec-label">What is inside</span>
+        <div class="v3-wrap">
+          <h2 class="oc-h2">Six chapters, <em>in the order you need them</em></h2>
+          <p class="oc-intro">Start with whether private real estate suits you at all. End with the questions to ask any sponsor, including us.</p>
+          <div class="op-grid">
+            <table class="lt">
+              <caption>Contents</caption>
+              <tbody>
+                {chapters.map(([n, t, d, p]) => (<tr><th scope="row" class="when">{n}</th><td>{t}<span class="sub">{d}</span></td><td class="num">{p}</td></tr>))}
+              </tbody>
+            </table>
+            <table class="lt">
+              <caption>Good to read with</caption>
+              <tbody>
+                <tr><th scope="row">Your CPA</th><td>Chapter 5 is written so you can hand it over as it is.</td></tr>
+                <tr><th scope="row">The deal summary</th><td>One page on Cedar Row, the deal open now.</td></tr>
+                <tr><th scope="row">Our questions page</th><td><a href="/how-it-works" class="tx-link">How investing works</a> has the short answers.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- THREE PAGES FROM INSIDE -->
+      <section class="oc-sec">
+        <span class="sec-label">Preview</span>
+        <div class="v3-wrap">
+          <h2 class="oc-h2">Three pages <em>from inside</em></h2>
+          <p class="oc-intro">Plain words, real numbers, one idea per page.</p>
+          <div class="gd-pages">
+            <figure class="gd-page">
+              <div class="gd-sheet">
+                <div class="gd-run"><span>Chapter 2</span><span>p. 7</span></div>
+                <h3>How a syndication works</h3>
+                <p>A sponsor finds the building, borrows most of the price from a bank, and raises the rest from investors like you.</p>
+                <table class="lt"><tbody><tr><th scope="row">Bank loan</th><td class="num">67%</td></tr><tr><th scope="row">Investors</th><td class="num">30%</td></tr><tr><th scope="row">The partners</th><td class="num">3%</td></tr></tbody></table>
+                <p>You own a share of the building through an LLC. The sponsor runs it; you get the reports.</p>
+              </div>
+              <figcaption><b>Who does what</b> · the people in every deal</figcaption>
+            </figure>
+            <figure class="gd-page">
+              <div class="gd-sheet">
+                <div class="gd-run"><span>Chapter 4</span><span>p. 18</span></div>
+                <h3>Fees, in dollars</h3>
+                <p>On a $100,000 investment in Cedar Row, over six years:</p>
+                <table class="lt"><tbody><tr><th scope="row">Acquisition fee</th><td class="num">$3,760</td></tr><tr><th scope="row">Asset management</th><td class="num">$6,000</td></tr></tbody><tfoot><tr><th scope="row">Total fees</th><td class="num">$9,760</td></tr></tfoot></table>
+                <p>Every projection in our documents is shown after these fees.</p>
+              </div>
+              <figcaption><b>Fees</b> · worked through on one investment</figcaption>
+            </figure>
+            <figure class="gd-page">
+              <div class="gd-sheet">
+                <div class="gd-run"><span>Chapter 5</span><span>p. 23</span></div>
+                <h3>Taxes and the K-1</h3>
+                <span class="gd-big">15 March</span>
+                <p>The date your K-1 arrives every year. Give it to your CPA with your return.</p>
+                <p>In the early years, depreciation often offsets most of the income you receive, so the tax on your distributions can be lower than you expect.</p>
+              </div>
+              <figcaption><b>Taxes</b> · written to hand to your CPA</figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <QuoteCard variant="guide" />
+      <CtaBox variant="guide" id="guide-form" />
     </main>
     <SiteFooter variant="full" />
   </div>

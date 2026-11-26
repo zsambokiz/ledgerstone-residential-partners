@@ -2,25 +2,21 @@
 /**
  * Homepage: built from the canvas boards "Home v3 on tokens" (1/2 and 2/2).
  * Shared pieces are components (same as the canvas Components column):
- * SiteNav, HowSteps (simple), Partners (short), CtaBox (deal-summary), SiteFooter (full).
- * Page-only sections (hero, track record, offering, testimonials, past deals) live here.
+ * SiteNav, TrackFigures (home), HowSteps (simple), PastDeals (home), Partners (short), CtaBox (deal-summary), SiteFooter (full).
+ * Page-only sections (hero, offering, testimonials) live here.
  * Styles: src/styles/tokens.css (values) + src/styles/site.css (everything else).
  */
 import Layout from '../layouts/Layout.astro';
 import PageLoader from '../components/PageLoader.astro';
 import SiteNav from '../components/SiteNav.astro';
+import TrackFigures from '../components/TrackFigures.astro';
+import PastDeals from '../components/PastDeals.astro';
 import HowSteps from '../components/HowSteps.astro';
 import Partners from '../components/Partners.astro';
 import CtaBox from '../components/CtaBox.astro';
 import SiteFooter from '../components/SiteFooter.astro';
 
 
-const trackFigures = [
-  { value: '11', label: 'Properties since 2017' },
-  { value: '1,420', label: 'Apartment units' },
-  { value: '$210M', label: 'Acquired*' },
-  { value: '4', label: 'Full exits' },
-];
 
 const offerFacts = [
   { label: 'Purchase price', value: '$31.4M', note: '($169k per unit)' },
@@ -38,11 +34,6 @@ const testimonials = [
   { c: 'ts-c4', name: 'David K.', role: 'Dentist and practice owner, Greensboro', alt: 'Portrait of David K., dentist', quote: '“My CPA checks every K-1. She says theirs are the cleanest she gets.”', deal: '$50,000 in Hawthorne Flats', result: '17.8% actual' },
 ];
 
-const pastDeals = [
-  { cls: 'pd-a', ph: 'pd-ph1', name: 'Hawthorne Flats', units: '212 units', price: '($18.4M purchase price)', where: 'Charlotte, NC · 2017 to 2022', desc: 'A mid-rise community with balconies near South End. We upgraded the interiors and gardens, then sold to a regional owner.', irr: '17.8%', held: '5 yrs', investors: '84' },
-  { cls: 'pd-b', ph: 'pd-ph2', name: 'Brookline Commons', units: '264 units', price: '($26.1M purchase price)', where: 'Durham, NC · 2018 to 2023', desc: 'A modern mid-rise close to Duke. Interior upgrades on 190 units, and a refinance in year three that returned 40% of capital early.', irr: '14.1%', held: '5 yrs', investors: '126' },
-  { cls: 'pd-a pd-c', ph: 'pd-ph3', name: 'Mill Creek Apartments', units: '168 units', price: '($14.2M purchase price)', where: 'Greensboro, NC · 2019 to 2024', desc: 'Insurance and repair costs ran well over plan. It came in below target, and the final report explains why.', irr: '6.2%', held: '5 yrs', investors: '61', flag: 'Below its 11% target' },
-];
 ---
 
 <Layout
@@ -69,21 +60,8 @@ const pastDeals = [
       </div>
     </section>
 
-    <!-- TRACK RECORD -->
-    <section class="tr-sec" id="track-record">
-      <div class="v3-wrap tr-wrap">
-        <span class="kicker">Our track record</span>
-        <h2 class="h-display tr-h">Every deal, published with <em>its result</em></h2>
-        <p class="tr-lead">Eleven apartment communities across the Carolinas since 2017. We show each one's target next to what it actually returned, including the one that fell short.</p>
-        <div class="v3-figs tr-figs">
-          {trackFigures.map((f) => (
-            <div class="tr-fig"><span class="tr-num">{f.value}</span><span class="tr-label">{f.label}</span></div>
-          ))}
-        </div>
-        <p class="tr-note">*Total purchase price of all 11 properties. <a href="#" class="u-link">See how we calculate these figures</a>, or read the <a href="#" class="u-link u-accent">full disclosure</a>.</p>
-        <p class="tr-fine">Concept site for a fictional company. Figures are invented and nothing here is an offer to sell securities. Photos: Pexels.</p>
-      </div>
-    </section>
+    <!-- TRACK RECORD (component, home variant) -->
+    <TrackFigures variant="home" />
 
     <!-- CURRENT OFFERING (no pop-ups: the button goes to /offering) -->
     <section class="of-sec" id="offering">
@@ -157,37 +135,8 @@ const pastDeals = [
       </div>
     </section>
 
-    <!-- PAST DEALS -->
-    <section class="pd-sec" id="past-deals">
-      <span class="sec-label">Past deals</span>
-      <div class="v3-wrap">
-        <div class="pd-head">
-          <h2 class="h-display pd-h">Three of our 11 deals, <em>with the results.</em></h2>
-          <p class="pd-lead">Each of these has been sold, so every number is what investors actually got back. One of them missed its target, and we show that too.</p>
-        </div>
-        <div class="pd-list">
-          {pastDeals.map((d) => (
-            <article class:list={['pd-deal', d.cls]}>
-              <div class:list={['pd-photo', d.ph]} role="img" aria-label={`${d.name}, exterior`}></div>
-              <div class="pd-panel">
-                <a href="#" class="pd-arrow" aria-label={`Read the ${d.name} final report`}><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
-                <div><div class="pd-big">{d.units}</div><div class="pd-sub">{d.price}</div></div>
-              </div>
-              <div class="pd-text">
-                <div><h3 class="pd-name">{d.name}</h3><div class="pd-where">{d.where}</div></div>
-                <p class="pd-desc">{d.desc}</p>
-                <div class="pd-figs"><div><span>{d.irr}</span><b>Actual return (IRR)</b></div><div><span>{d.held}</span><b>Held</b></div><div><span>{d.investors}</span><b>Investors</b></div></div>
-                {d.flag && <span class="pd-flag">{d.flag}</span>}
-              </div>
-            </article>
-          ))}
-        </div>
-        <div class="pd-foot">
-          <a href="#" class="cta-btn">See all previous results</a>
-          <span class="pd-fine">Past performance does not guarantee future results.</span>
-        </div>
-      </div>
-    </section>
+    <!-- PAST DEALS (component, home variant) -->
+    <PastDeals variant="home" />
 
     <!-- WHO YOU'LL TALK TO (component, short variant) -->
     <Partners variant="short" />

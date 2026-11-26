@@ -1,0 +1,46 @@
+---
+/**
+ * TrackFigures: the canvas component "TrackFigures".
+ * variant "home":         centred section with the four figures (Home, under the hero)
+ * variant "track-record": the Track record page heading (H1 + lead) with the same four figures
+ * The four figures live here only, so Home and Track record always show the same numbers.
+ */
+interface Props { variant?: 'home' | 'track-record' }
+const { variant = 'home' } = Astro.props;
+const figures = [
+  { value: '11', label: 'Properties since 2017' },
+  { value: '1,420', label: 'Apartment units' },
+  { value: '$210M', label: 'Acquired*' },
+  { value: '4', label: 'Full exits' },
+];
+---
+
+{variant === 'home' && (
+  <section class="tr-sec" id="track-record">
+    <div class="v3-wrap tr-wrap">
+      <span class="kicker">Our track record</span>
+      <h2 class="h-display tr-h">Every deal, published with <em>its result</em></h2>
+      <p class="tr-lead">Eleven apartment communities across the Carolinas since 2017. We show each one's target next to what it actually returned, including the one that fell short.</p>
+      <div class="v3-figs tr-figs">
+        {figures.map((f) => (<div class="tr-fig"><span class="tr-num">{f.value}</span><span class="tr-label">{f.label}</span></div>))}
+      </div>
+      <p class="tr-note">*Total purchase price of all 11 properties. <a href="/track-record#how-we-calculate" class="u-link">See how we calculate these figures</a>, or read the <a href="#" class="u-link u-accent">full disclosure</a>.</p>
+      <p class="tr-fine">Concept site for a fictional company. Figures are invented and nothing here is an offer to sell securities. Photos: Pexels.</p>
+    </div>
+  </section>
+)}
+{variant === 'track-record' && (
+  <section class="oc-sec oc-first">
+    <span class="sec-label">Track record</span>
+    <div class="v3-wrap">
+      <div class="pt-head">
+        <h1 class="h-display">Every deal, published with <em>its result</em></h1>
+        <p class="pg-lead">Eleven apartment communities across the Carolinas since 2017. Each one shows its target next to what it actually returned, including the one that fell short.</p>
+      </div>
+      <div class="v3-figs tr-page-figs">
+        {figures.map((f) => (<div class="tr-fig"><span class="tr-num">{f.value}</span><span class="tr-label">{f.label}</span></div>))}
+      </div>
+      <p class="oc-note tr-page-note">*Total purchase price of all 11 properties. Figures as at 26 November 2026. Past performance does not guarantee future results.</p>
+    </div>
+  </section>
+)}

@@ -1,23 +1,16 @@
 ---
 /**
  * Current offering: canvas board "Offering".
- * SiteNav (offering) · the numbers behind the deal · Income vs Growth table ·
+ * SiteNav (offering) · PageHero (offering) · Income vs Growth table ·
  * CtaBox (documents) · SiteFooter (full).
  */
 import Layout from '../layouts/Layout.astro';
 import SiteNav from '../components/SiteNav.astro';
+import PageHero from '../components/PageHero.astro';
 import CtaBox from '../components/CtaBox.astro';
 import SiteFooter from '../components/SiteFooter.astro';
 
 
-const figures = [
-  { label: 'Purchase price', value: '$31.4M', note: '($169k per unit)' },
-  { label: 'Projected return', value: '14–16%', note: '(IRR, projected, not guaranteed)' },
-  { label: 'Units', value: '186', note: '(Built 1998, 140 to renovate)' },
-  { label: 'Minimum', value: '$50k', note: '(Income or Growth class)' },
-  { label: 'Hold', value: '5–7 yrs', note: '(Quarterly distributions)' },
-  { label: 'Closes', value: '15 Jan', note: '(2027, or when fully raised)' },
-];
 
 const rows = [
   ['Best for', 'Investors who want regular cash now', 'Investors who want the most long-term growth'],
@@ -40,28 +33,8 @@ const rows = [
   <div class="v3-light page">
     <SiteNav current="offering" />
 
-    <!-- THE NUMBERS BEHIND THE DEAL (was the investment details pop-up) -->
-    <section class="oc-sec oc-first">
-      <span class="sec-label">Current offering</span>
-      <div class="v3-wrap">
-        <div class="dt-head">
-          <div class="oc-headcopy">
-            <h1 class="oc-h1">The numbers behind <em>the deal</em></h1>
-            <p class="oc-place">Cedar Row Apartments · Raleigh, North Carolina</p>
-            <p class="oc-lead">Every figure from the offering documents, on one page. Projected figures are not guaranteed.</p>
-          </div>
-          <div class="dt-photo" role="img" aria-label="Cedar Row Apartments, stepped apartment blocks in warm daylight"></div>
-        </div>
-        <div class="oc-figs">
-          <div class="of-big of-big3">
-            {figures.map((f) => (
-              <div class="oc-fig"><b>{f.label}</b><span class="oc-fig-v">{f.value}</span><span class="oc-fig-n">{f.note}</span></div>
-            ))}
-          </div>
-        </div>
-        <p class="oc-fine">Figures as at 26 November 2026. Projected figures are not guaranteed. Past performance does not guarantee future results.</p>
-      </div>
-    </section>
+    <!-- THE NUMBERS BEHIND THE DEAL (component) -->
+    <PageHero variant="offering" />
 
     <!-- BUSINESS PLAN -->
     <section class="oc-sec">

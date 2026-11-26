@@ -123,18 +123,23 @@ an Astro component in `src/components/` and a board in the canvas "Components" c
 
 | Component | Variants | Used on | Notes |
 |---|---|---|---|
-| `SiteNav` | current: home, offering, how, team, book | every page | wordmark (5.7), Invest dropdown (3 links with a one-line description), Track record, Team, "Book an intro call" button; Menu toggle under 900px; at 600px and under the button moves into the menu as its last item (full width, ink) so the wordmark fits |
+| `SiteNav` | current: home, offering, how, team, book, track | every page | wordmark (5.7), Invest dropdown (3 links with a one-line description), Track record, Team, "Book an intro call" button; Menu toggle under 900px; at 600px and under the button moves into the menu as its last item (full width, ink) so the wordmark fits |
 | `SiteFooter` | full, slim | full everywhere, slim on Book | full: Invest / Firm / Office columns, legal text, cropped wordmark on ink |
 | `HowSteps` | simple, detailed | Home (simple), How investing works (detailed) | forest section, five numbered steps, one open at a time on hover or tap; the last step opens upward. Dimmed steps sage (`--text-on-accent-dim`), the open step paper italic |
 | `Partners` | short, full | Home (short), Team (full) | "Two partners. No sales team." Full adds the "How we started" story and direct emails; "Book a call with Daniel/Elena" preselects the partner on /book |
-| `CtaBox` | deal-summary, contact, documents | Home, How it works / Team / Offering | dark box with the cut; always ends with "Rather talk it through first? Book an intro call"; forms are demos |
+| `CtaBox` | deal-summary, contact, documents, guide | Home, How it works and the case study (deal-summary), Team and Track record (contact), Offering (documents), Guide (guide) | dark box with the cut; always ends with "Rather talk it through first? Book an intro call"; forms are demos. Guide: email field and "Send me the guide", then a mint "On its way" note |
+| `PageHero` | offering, guide, case-study | Offering, Guide, Hawthorne Flats case study | page heading with an edge photo or the book cover, plus a row of key figures and fine print. Guide: copy sits on the baseline of the tilted forest book cover (`.gd-cover`). Case study: "Track record" link and "Sold in 2022" above the H1, the place line under it |
+| `TrackFigures` | home, track-record | Home, Track record | four big figures (11 properties, 1,420 units, $210M acquired, 4 full exits) with the footnote. Home links to /track-record#how-we-calculate; on Track record it is the page's H1 section |
+| `PastDeals` | home, track-record | Home, Track record | ink section, alternating photo and mint units box (no arrow), deal name and place, a story paragraph with bold highlights, a "Read the final report" button per deal. Home shows all three; Track record shows one and a "Show the next deal" button with "Showing 1 of 3 case studies" |
+| `QuoteCard` | guide, case-study | Guide (Helen R.), case study (Priya S.) | horizontal mint quote card next to a portrait photo, mono kicker, quote, name and role |
 | `Select` | light, dark | Book (light), CtaBox documents (dark) | the brand dropdown, see 5.3. Never use a native `<select>` |
 | `PageLoader` | | Home, first visit per session | wordmark G on ink (`--wm` 2, 1.3 on phones), drawn line and tagline; ink veil lifts in three columns |
 | `BookingModal` | | not used | kept in the repo; booking lives on the /book page |
 
-Page-only sections (built in the page, not components yet): hero, track record figures, Cedar Row
-offering, testimonials slider, past deals, offering figures and Income vs Growth table, Team hero and
-office, booking steps. Still to extract: Button, StatFigure, DataTable, SectionHeading.
+Page-only sections (built in the page, not components yet): Home hero, Cedar Row offering,
+testimonials slider, Income vs Growth table, Team hero and office, booking steps, Guide chapters and the
+three preview pages (`.gd-pages`, `.gd-sheet`), the Track record deal tables and "How we calculate", and
+the case study tables and before/after photos (`.cs-pair`). Still to extract: Button, StatFigure, DataTable, SectionHeading.
 
 ### 5.1 Buttons and links
 - Primary button: `--action` background, `--on-action` text, padding space-4 × space-5, body 500,
@@ -251,3 +256,4 @@ state; this log holds the history.
 - 26 Nov 2026 (Zoltan): side labels stay rotated only while there is 20px either side of them (1400px and up); below that they sit above the heading, lined up with the content, with no scroll animation. Section 5.2.
 - 26 Nov 2026 (Zoltan, after a WAVE contrast error): How it works steps on forest. Dimmed steps were paper at 20% (1.7:1, failed); now solid sage `--text-on-accent-dim` #9CA69C (3.9:1, large text). The highlighted step is paper, white italic (8.6:1), instead of mint. Section 1 updated.
 - 26 Nov 2026 (Zoltan, contrast): the 'Why I invest' label on the stone investor quote cards (Marcus T., David K.) was brass, which is never text (3.3:1). It is now ink (`--text`), like the mint cards' label is forest.
+- 26 Nov 2026 (Zoltan approved the canvas): Guide, Track record and the Hawthorne Flats case study (/track-record/hawthorne-flats) built in the site from the canvas. Repeated sections are now components with variants: PageHero (offering, guide, case-study), TrackFigures and PastDeals (home, track-record), QuoteCard (guide, case-study), CtaBox gets a guide variant. Track record deal cards: no arrow on the mint box, one "Read the final report" button each, one deal at a time with "Show the next deal". Nav and footer Track record links go to /track-record. Section 5 updated.
