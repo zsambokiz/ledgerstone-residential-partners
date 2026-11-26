@@ -381,8 +381,11 @@ a{color:var(--link)}a:hover{color:var(--link-hover)}
 .bp-field{display:flex;flex-direction:column;gap:var(--space-2);font-size:var(--text-small);font-weight:500}
 .bp-field.full{grid-column:1 / -1}
 .bp-field i{font-style:normal;font-weight:400;color:var(--text-muted)}
-.bp-field input,.bp-field select,.bp-field textarea{font:inherit;font-weight:400;font-size:var(--text-body);color:var(--text);background:var(--bg-raised);border:0;border-bottom:1px solid var(--text);border-radius:0;padding:var(--space-3) var(--space-4)}
+.bp-field input,.bp-field select,.bp-field textarea{font:inherit;font-weight:400;font-size:var(--text-body);color:var(--text);background:var(--bg-raised);border:0;border-radius:var(--radius);padding:var(--space-3) var(--space-4)}
 .bp-field input:focus,.bp-field select:focus,.bp-field textarea:focus{outline:2px solid var(--focus);outline-offset:2px}
+/* Dropdown: own chevron, inset from the right by the same space-4 as the text on the left */
+.bp-field select{appearance:none;cursor:pointer;padding-right:var(--space-7);background-image:linear-gradient(45deg,transparent 50%,var(--text) 50%),linear-gradient(135deg,var(--text) 50%,transparent 50%);background-position:calc(100% - var(--space-4) - var(--space-2)) 55%,calc(100% - var(--space-4)) 55%;background-size:var(--space-2) var(--space-2);background-repeat:no-repeat}
+
 .bp-q{display:flex;flex-direction:column;gap:var(--space-3);border:0;margin:0;padding:0;min-width:0}
 .bp-q+.bp-q{margin-top:var(--space-6)}
 .bp-q legend,.bp-q .l{font-size:var(--text-small);font-weight:500;padding:0;margin-bottom:var(--space-3)}
