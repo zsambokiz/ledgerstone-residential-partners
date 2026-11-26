@@ -30,6 +30,7 @@ Components use jobs only, never paint and never hex.
 | `--line` / `--line-strong` / `--line-on-dark` | stone / stone dark / paper 18% | rules and borders |
 | `--detail` | brass #A07E4A | link underlines and small details. **Never text** (3.3:1) |
 | `--error` | rust #A3402F | form error text and borders only (5.6:1) |
+| `--alert` / `--on-alert` | rust / paper | alert badge (5.6:1). Note: the Past deals 'Below its 11% target' flag uses `--panel` + `--text` (mint, Zoltan's pick), not alert |
 | `--focus` | mint | focus ring, 2px, offset 2px |
 | `--scrim` | ink 62% | modal backdrop |
 
