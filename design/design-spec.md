@@ -161,8 +161,10 @@ with the H2. No numbers. Only on two-column sections (Current offering, Investor
 talk to / The partners, Our office, Two ways to invest, How it works, Business plan, Projected returns,
 Amount raised, Questions) and detail pop-ups. Rotated only from 1400px, where the left margin leaves at least
 20px on both sides of it. Under 1400px it turns back and sits above the heading like a preheading, lined up
-with the content edge, and does not move. Motion (rotated only): fades in and settles 48px into place as it
-scrolls up (CSS scroll-driven animation); still where unsupported or with reduced motion.
+with the content edge, and does not move. Motion (rotated only): always at full opacity, it drifts 72px
+(`--space-8`) down into place as the section scrolls through (CSS scroll-driven animation); still where
+unsupported or with reduced motion. A section holding a label clips with `overflow: clip`, never `hidden`
+(hidden makes it its own scroll container and the label stops moving).
 
 ### 5.3 Forms
 - Fields on paper: `--bg-raised` box, no border, `--radius`, padding space-3 × space-4, body text.
@@ -267,3 +269,4 @@ state; this log holds the history.
 - 26 Nov 2026 (Zoltan, contrast): the 'Why I invest' label on the stone investor quote cards (Marcus T., David K.) was brass, which is never text (3.3:1). It is now ink (`--text`), like the mint cards' label is forest.
 - 26 Nov 2026 (Zoltan approved the canvas): Guide, Track record and the Hawthorne Flats case study (/track-record/hawthorne-flats) built in the site from the canvas. Repeated sections are now components with variants: PageHero (offering, guide, case-study), TrackFigures and PastDeals (home, track-record), QuoteCard (guide, case-study), CtaBox gets a guide variant. Track record deal cards: no arrow on the mint box, one "Read the final report" button each, one deal at a time with "Show the next deal". Nav and footer Track record links go to /track-record. Section 5 updated.
 - 26 Nov 2026 (Zoltan): Button, StatFigure, DataTable and SectionHeading are components now, in the code and as boards in the canvas Components column. Every page at 1440, 1024 and 390 is pixel-identical before and after. The booking steps' .bp-btn merged into .btn. Footer name now in the wordmark G name style, Ledgerstone only (Newsreader 400, -0.01em; --text-wordmark 72–262px → 64–234px to keep the width). BookingModal kept for a landing page; the canvas has a Landing board with only the nav and footer for now.
+- 26 Nov 2026 (Zoltan): side labels no longer fade in; they stay at full opacity and drift 72px instead of 48px. The Investors label on Home now moves too (its section used overflow:hidden, now overflow:clip). Section 5.2.

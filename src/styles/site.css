@@ -412,7 +412,7 @@ a{color:var(--link)}a:hover{color:var(--link-hover)}
 }
 
 /* TESTIMONIALS SLIDER */
-.ts-sec{position:relative;overflow:hidden;padding:var(--space-10) 0 var(--space-10);--lt:140px}
+.ts-sec{position:relative;overflow:clip;padding:var(--space-10) 0 var(--space-10);--lt:140px}
 .ts-head{display:flex;justify-content:space-between;align-items:flex-end;gap:var(--space-7)}
 .ts-nav{display:flex;gap:var(--space-3);flex:none}
 .ts-btn{width:56px;height:56px;border-radius:var(--radius-round);border:1px solid var(--text);background:transparent;color:var(--text);display:inline-flex;align-items:center;justify-content:center;cursor:pointer;transition:background .2s,color .2s,opacity .2s;padding:0}
@@ -838,9 +838,10 @@ html.modal-open{overflow:hidden}
 .ls-select-dark .ls-select-opt.ls-active{background:var(--line-on-dark)}
 .ls-select-dark .ls-select-opt[aria-selected="true"]{color:var(--accent-on-dark)}
 
-/* Side labels (rotated, 1400px and up only): fade in as they enter, then drift down a little while the page scrolls.
-   Pure CSS scroll-driven animation; browsers without it (and reduced motion) show the label still. */
-@keyframes sec-label-drift{0%{opacity:0;translate:0 calc(var(--space-7) * -1)}20%{opacity:1}100%{opacity:1;translate:0 0}}
+/* Side labels (rotated, 1400px and up only): always fully visible, they drift down while the page scrolls.
+   Pure CSS scroll-driven animation; browsers without it (and reduced motion) show the label still.
+   A section holding a label must not use overflow:hidden (that makes it a scroll container and freezes the label); use overflow:clip. */
+@keyframes sec-label-drift{0%{translate:0 calc(var(--space-8) * -1)}100%{translate:0 0}}
 @media (prefers-reduced-motion:no-preference) and (min-width:1400px){@supports (animation-timeline:view()){
   .sec-label:not(.mdl-label){animation:sec-label-drift linear both}
   /* separate rule on purpose: the CSS minifier would fold the timeline into the shorthand, which browsers reject */
