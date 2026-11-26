@@ -752,7 +752,7 @@ html.modal-open{overflow:hidden}
 /* Offering page */
 .oc-first{border-top:0;padding-top:var(--space-8)}
 .oc-headcopy{position:relative}
-.oc-place{margin:0 0 var(--space-4);font-family:var(--font-serif);font-size:var(--text-h4);font-style:italic;color:var(--text-muted)}
+.oc-place{margin:var(--space-4) 0 0;font-family:var(--font-serif);font-size:var(--text-h4);font-style:italic;color:var(--text-muted)}
 .oc-h1,.oc-h2{margin:0;font-family:var(--font-serif);font-weight:300;font-size:var(--text-h2);line-height:1;letter-spacing:-0.02em;max-width:16ch}
 .oc-h2{max-width:18ch}
 .oc-h1 em{color:var(--accent)}

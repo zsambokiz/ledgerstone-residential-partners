@@ -196,8 +196,8 @@ See "CTA box", Deal summary.
 
 ### The numbers behind the deal
 - Side label: Current offering
-- Place: Cedar Row Apartments · Raleigh, North Carolina
 - H1: The numbers behind *the deal*
+- Subheading (under the H1): Cedar Row Apartments · Raleigh, North Carolina
 - Lead: Every figure from the offering documents, on one page. Projected figures are not guaranteed.
 - Alt (photo): Cedar Row Apartments, stepped apartment blocks in warm daylight
 - Figures: Purchase price · $31.4M · ($169k per unit) | Projected return · 14–16% · (IRR, projected, not guaranteed) | Units · 186 · (Built 1998, 140 to renovate) | Minimum · $50k · (Income or Growth class) | Hold · 5–7 yrs · (Quarterly distributions) | Closes · 15 Jan · (2027, or when fully raised)
@@ -500,3 +500,4 @@ See "CTA box", Contact.
 - 26 Nov 2026: nav wordmark is option G, "Ledgerstone | Residential Partners" (Zoltan). Footer big name unchanged for now.
 - 26 Nov 2026: the loader uses the nav wordmark too (Zoltan).
 - 26 Nov 2026: Offering page gets Business plan, Projected returns and Amount raised; How investing works gets one FAQ (who can invest, fees, hold and distributions, taxes and the K-1, risks) instead of separate sections (Zoltan).
+- 26 Nov 2026: on the Offering page "Cedar Row Apartments · Raleigh, North Carolina" is a subheading under the H1, not a line above it (Zoltan).
