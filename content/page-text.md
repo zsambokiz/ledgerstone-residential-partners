@@ -147,7 +147,6 @@ Team only, between the two partners: **How we started**
 - H2: Cedar Row *Apartments*
 - Place: Raleigh, North Carolina
 - Facts: **186 units · Built 1998** Value-add renovation / Closes 15 January 2027
-- Below photo: Figures as at 26 November 2026
 - Alt (photo): Stepped apartment blocks at Cedar Row in warm daylight
 - H3: The plan, in three sentences
 - Text: We are buying a 186-unit community in North Raleigh, 12 minutes from Research Triangle Park. We will renovate 140 kitchens and bathrooms over 30 months and raise rents to match the street. Then we hold for five to seven years and sell, or refinance and keep paying distributions.
@@ -703,3 +702,4 @@ See "CTA box", Deal summary.
 - 26 Nov 2026: on the Offering page "Cedar Row Apartments · Raleigh, North Carolina" is a subheading under the H1, not a line above it (Zoltan).
 - 26 Nov 2026 (Zoltan approved the canvas): Investor guide, Track record and the Hawthorne Flats case study get their full copy (replacing the "coming soon" shells). Track record is linked from the nav, footer and Home; the Guide is not linked from any menu yet. CTA box gets a fourth version, Guide.
 - 26 Nov 2026 (Zoltan): the footer's big name stays the one word "Ledgerstone", now in the wordmark G style. A landing page is planned (canvas base frame only, no copy yet).
+- 26 Nov 2026 (Zoltan): Home, Current offering: removed "Figures as at 26 November 2026" under the Cedar Row photo.
