@@ -1,7 +1,7 @@
 # Ledgerstone Residential Partners · site
 
 Marketing site for an invented real estate investment firm (WDC Challenge, live by Dec 4 2026).
-Astro 7 + Tailwind 4, static. Designer: Zoltan. The design is made in the Claude canvas
+Astro 7, static, plain CSS (no Tailwind). Designer: Zoltan. The design is made in the Claude canvas
 "Ledgerstone Design" (https://claude.ai/artifact/GG1oLFsckuJSPf9yBoUvws), not in Figma.
 
 ## Read first, every session
@@ -20,7 +20,7 @@ Astro 7 + Tailwind 4, static. Designer: Zoltan. The design is made in the Claude
   or their `var(--text-*)` sizes. Nothing else.
 - Need a value the system doesn't have? Stop and ask Zoltan. If he agrees, add it to `tokens.css` and
   `design/design-spec.md` in the same change, then use it.
-- Reuse components in `src/components/` and the shared classes in `src/styles/ledgerstone.css`
+- Reuse components in `src/components/` and the shared classes in `src/styles/site.css`
   before making new ones. Same thing twice = make a component.
 - Design calls (copy vs. wireframe conflicts, layout choices) are Zoltan's. List them and ask; don't pick.
   Write each decision in the Decisions log at the end of `design/design-spec.md`.
@@ -55,7 +55,9 @@ Astro 7 + Tailwind 4, static. Designer: Zoltan. The design is made in the Claude
 - Components and variants: `SiteNav` (current: home | offering | how | team | book), `SiteFooter` (full | slim),
   `CtaBox` (deal-summary | contact | documents; `flush` on Home), `Partners` (short | full), `HowSteps` (simple | detailed),
   `Select` (light | dark: the brand dropdown; never use a native `<select>`).
-- Shared styles: `src/styles/site.css` (ported from the canvas `site.css`), plus `ledgerstone.css` for `.sec-label`.
+- CSS: two files only. `src/styles/tokens.css` (values) and `src/styles/site.css` (everything else: base reset,
+  side label, pop-up shell, page transitions, sections, components, loader). Don't add CSS files or `<style>`
+  blocks in components; add to site.css. The canvas keeps the same two files.
 - Reference PNGs per section: `design/sections/<page>-<section>-<1440|1024|390>.png` (home-*, offering-*, how-*, team-*, book-*).
 - Booking: every "Book an intro call" links to `/book`. `BookingModal.astro` is not used on any page.
 

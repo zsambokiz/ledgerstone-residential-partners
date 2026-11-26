@@ -1,6 +1,5 @@
 ---
-import '../styles/global.css';
-import '../styles/ledgerstone.css';
+import '../styles/tokens.css';
 import '../styles/site.css';
 import { ClientRouter } from 'astro:transitions';
 
@@ -53,13 +52,12 @@ const {
       }
     </script>
   </head>
-  <body class:list={[bodyClass, 'antialiased']}>
+  <body class={bodyClass || undefined}>
     <slot />
   </body>
 </html>
 
 <script>
-  import 'lenis/dist/lenis.css';
   import Lenis from 'lenis';
 
   // Smooth scrolling. Skipped for people who ask their OS for reduced motion.
