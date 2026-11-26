@@ -1,0 +1,87 @@
+---
+/**
+ * Team: canvas board "Team".
+ * SiteNav (team) · mirrored hero with photo placeholder · Partners (full) ·
+ * office section (Cedar Row layout) · CtaBox (contact) · SiteFooter (full).
+ */
+import Layout from '../layouts/Layout.astro';
+import SiteNav from '../components/SiteNav.astro';
+import Partners from '../components/Partners.astro';
+import CtaBox from '../components/CtaBox.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+
+const officeFacts = [
+  { label: 'Founded', value: '2016', note: 'Charlotte, NC' },
+  { label: 'Offices', value: '2', note: 'Charlotte and Raleigh' },
+  { label: 'Reply time', value: '1 day', note: 'business day, 08:00 to 18:00 ET' },
+];
+const legal = [
+  ['Company', 'Ledgerstone Residential Partners LLC'],
+  ['Registered in', 'North Carolina, United States'],
+  ['Offerings', 'Rule 506(c), accredited investors only'],
+  ['Fund audits', 'Independent CPA firm, every fund, every year'],
+];
+---
+
+<Layout
+  title="Team · Ledgerstone Residential"
+  description="Two partners, a small team and an independent advisory board. Who you'll talk to at Ledgerstone."
+>
+  <div class="v3-light page">
+    <SiteNav current="team" />
+
+    <!-- TEAM HERO (mirror of the home hero) -->
+    <section class="hero-sec">
+      <div class="v3-wrap">
+        <div class="tm-hero">
+          <div class="tm-copy">
+            <h1 class="hero-h1 tm-h1">Who you'll <em>talk to</em></h1>
+            <div><a href="#contact" class="btn">Contact a partner</a></div>
+            <div class="ls-caption tm-caption"><b>Charlotte and Raleigh</b>Two partners, a small team and an independent advisory board. We reply within one business day.</div>
+          </div>
+          <div class="tm-ph" role="img" aria-label="Photo placeholder: the partners at the Charlotte office"><span class="ph-tag">Photo placeholder · partners at the office</span></div>
+        </div>
+      </div>
+    </section>
+
+    <Partners variant="full" />
+
+    <!-- OFFICE (same structure as the Cedar Row offering section) -->
+    <section class="of-sec">
+      <span class="sec-label">Our office</span>
+      <div class="v3-wrap">
+        <div class="of-stage">
+          <div class="of-head">
+            <h2 class="h-display of-h">200 South <em>Tryon</em></h2>
+            <p class="of-place">Uptown Charlotte, North Carolina</p>
+          </div>
+          <div class="of-facts-top"><b>Suite 1400 · 14th floor</b>Monday to Friday<br />08:00 to 18:00 ET</div>
+          <div class="of-photo of-ph" role="img" aria-label="Photo placeholder: the Charlotte office"><span class="ph-tag">Photo placeholder · Charlotte office</span></div>
+          <p class="of-asat">Visits by appointment</p>
+        </div>
+
+        <div class="of-detail">
+          <div class="of-plan">
+            <h3 class="of-plan-h">Come and read the files</h3>
+            <p class="of-plan-p">Our office is two blocks from the Charlotte Transportation Center. Investors are welcome to visit, read the full deal files and meet the people who run the properties. Elena works from Raleigh and meets investors there.</p>
+            <div class="of-actions"><a href="/book" class="btn">Book a visit</a><a href="#" class="tx-link tm-plain">Get directions</a></div>
+          </div>
+          <div class="of-figures">
+            <div class="of-sm">
+              {officeFacts.map((f) => (
+                <div><b class="of-sm-l">{f.label}</b><span class="of-sm-v">{f.value}</span><span class="of-sm-n">{f.note}</span></div>
+              ))}
+            </div>
+            <table class="ofc-legal">
+              <caption>Legal details</caption>
+              <tbody>{legal.map(([h, d]) => <tr><th scope="row">{h}</th><td>{d}</td></tr>)}</tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <CtaBox variant="contact" id="contact" />
+    <SiteFooter variant="full" />
+  </div>
+</Layout>

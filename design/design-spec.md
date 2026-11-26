@@ -135,3 +135,6 @@ Add a line whenever a design call is made during the build.
   canvas copy of tokens.css). The 'Below its 11% target' flag stays rust (--alert / --on-alert): Zoltan's
   pick, the old mint note in section 2 is corrected.
   Reference screenshots of every homepage section are in design/sections/ (1440, 1024, 390).
+- 2026-11-26: Built /offering, /how-it-works, /team and /book from the canvas boards with the same components.
+  Every "Book an intro call" button now goes to the /book page; the booking pop-up (BookingModal.astro)
+  is no longer used on any page (kept in the repo for now).

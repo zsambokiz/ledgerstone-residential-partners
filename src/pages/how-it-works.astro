@@ -2,16 +2,13 @@
 /**
  * How investing works: canvas board "HowItWorks".
  * SiteNav (how) · page heading · HowSteps (detailed) · CtaBox (deal-summary) · SiteFooter (full).
- * Until the /book page exists, "Book an intro call" opens the booking modal here too.
  */
 import Layout from '../layouts/Layout.astro';
 import SiteNav from '../components/SiteNav.astro';
 import HowSteps from '../components/HowSteps.astro';
 import CtaBox from '../components/CtaBox.astro';
 import SiteFooter from '../components/SiteFooter.astro';
-import BookingModal from '../components/BookingModal.astro';
 
-const BOOK = 'booking-modal';
 ---
 
 <Layout
@@ -19,16 +16,15 @@ const BOOK = 'booking-modal';
   description="Five steps from a first call to quarterly distributions, with the fees, taxes and risks."
 >
   <div class="v3-light page">
-    <SiteNav current="how" bookOpens={BOOK} />
+    <SiteNav current="how" />
     <section class="pg-intro">
       <div class="v3-wrap pt-head">
         <h1 class="h-display">How investing <em>works</em></h1>
         <p class="pg-lead">Five steps from a first call to quarterly distributions. Your money is tied up for 5 to 7 years, so read every step before you decide.</p>
       </div>
     </section>
-    <HowSteps variant="detailed" bookOpens={BOOK} />
-    <CtaBox variant="deal-summary" bookOpens={BOOK} />
-    <SiteFooter variant="full" bookOpens={BOOK} />
+    <HowSteps variant="detailed" />
+    <CtaBox variant="deal-summary" />
+    <SiteFooter variant="full" />
   </div>
-  <BookingModal id={BOOK} />
 </Layout>

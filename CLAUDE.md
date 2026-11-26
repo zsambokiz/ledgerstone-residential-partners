@@ -26,6 +26,15 @@ Astro 7 + Tailwind 4, static. Designer: Zoltan. The design is made in the Claude
 - Accessibility: text contrast 4.5:1, real buttons and links, visible focus ring (`--focus`), alt text.
 - After a change, run `npm run check:tokens`. The count of values outside the system must not go up.
 
+## Pages and components (match the canvas "Components" column)
+
+- Pages: `/` (Home v3 on tokens), `/offering`, `/how-it-works`, `/team`, `/book`. Each canvas board has a page.
+- Components and variants: `SiteNav` (current: home | offering | how | team | book), `SiteFooter` (full | slim),
+  `CtaBox` (deal-summary | contact | documents; `flush` on Home), `Partners` (short | full), `HowSteps` (simple | detailed).
+- Shared styles: `src/styles/site.css` (ported from the canvas `site.css`), plus `ledgerstone.css` for `.sec-label`.
+- Reference PNGs per section: `design/sections/<page>-<section>-<1440|1024|390>.png` (home-*, offering-*, how-*, team-*, book-*).
+- Booking: every "Book an intro call" links to `/book`. `BookingModal.astro` is not used on any page.
+
 ## Review a section (after building it)
 
 "Compare the build with `design/sections/<name>.png` at 1440, 1024 and 390. List every difference

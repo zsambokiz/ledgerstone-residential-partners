@@ -1,0 +1,202 @@
+---
+/**
+ * Book an intro call: canvas board "Book".
+ * Same 3 steps as the booking pop-up (pick a time, a few details, confirmed),
+ * laid out as full-width ledger rows. A demo: nothing is sent anywhere.
+ * SiteNav (book) · stepper · steps · SiteFooter (slim).
+ */
+import Layout from '../layouts/Layout.astro';
+import SiteNav from '../components/SiteNav.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+
+const days = [[1, 'Tue'], [2, 'Wed'], [3, 'Thu'], [4, 'Fri'], [7, 'Mon'], [8, 'Tue'], [9, 'Wed'], [10, 'Thu'], [11, 'Fri'], [14, 'Mon']] as const;
+const dayNames: Record<string, string> = { Mon: 'Monday', Tue: 'Tuesday', Wed: 'Wednesday', Thu: 'Thursday', Fri: 'Friday' };
+const slots = ['9:00 am', '10:30 am', '12:00 pm', '1:30 pm', '3:00 pm', '6:30 pm', '7:30 pm'];
+const people = [
+  { name: 'Daniel Reyes', role: 'Managing Partner', av: 'bp-av bp-av-dr', mark: '', first: 'Daniel' },
+  { name: 'Elena Marsh', role: 'Partner, Investor Relations', av: 'bp-av bp-av-em', mark: '', first: 'Elena' },
+  { name: 'Daniel or Elena', role: 'First available partner', av: 'bp-av bp-av-any', mark: 'L', first: 'the partner' },
+];
+const pickers = [
+  { title: 'Daniel Reyes', sub: 'Managing Partner', av: 'bp-av bp-av-dr', mark: '' },
+  { title: 'Elena Marsh', sub: 'Partner, Investor Relations', av: 'bp-av bp-av-em', mark: '' },
+  { title: 'First available', sub: 'Whoever is free first', av: 'bp-av bp-av-any', mark: '↗' },
+];
+const chips = (from: number, to: number) => slots.slice(from, to).map((t, k) => ({ t, i: from + k }));
+---
+
+<Layout
+  title="Book an intro call · Ledgerstone Residential"
+  description="30 minutes with a Ledgerstone partner, by video or phone. Pick a time in the next two weeks."
+>
+  <div class="v3-light page" data-book data-people={JSON.stringify(people)} data-days={JSON.stringify(days)} data-slots={JSON.stringify(slots)}>
+    <SiteNav current="book" />
+    <main class="v3-wrap bp-main">
+      <div class="bp-top">
+        <div class="pt-head">
+          <h1 class="h-display">Book an intro <em>call</em></h1>
+          <p class="pg-lead">30 minutes with a partner, by video or phone. We ask what you want from your money and tell you plainly if we're not a fit. No pitch deck. Bring your CPA if you like.</p>
+        </div>
+        <ol class="bp-steps" aria-label="Booking steps">
+          <li class="on"><button type="button" data-go="time"><span class="n">1</span><span class="t">Pick a time</span></button></li>
+          <li><button type="button" data-go="details"><span class="n">2</span><span class="t">A few details</span></button></li>
+          <li><button type="button" data-go="done"><span class="n">3</span><span class="t">Confirmed</span></button></li>
+        </ol>
+      </div>
+
+      <!-- STEP 1: pick a time -->
+      <div data-step="time">
+        <div class="bp-rows">
+          <div class="bp-row">
+            <div><h2>Who would you like to talk to?</h2><p class="help">Both partners take intro calls. Daniel leads the deals; Elena writes every investor report.</p></div>
+            <div class="bp-people">
+              {pickers.map((p, i) => (
+                <button type="button" class:list={['bp-person', { sel: i === 0 }]} aria-pressed={i === 0 ? 'true' : 'false'} data-who={i}><span class={p.av} aria-hidden="true">{p.mark}</span><span><b>{p.title}</b><span>{p.sub}</span></span></button>
+              ))}
+            </div>
+          </div>
+          <div class="bp-row">
+            <div><h2>Pick a day</h2><p class="help">The next two weeks. Times are Eastern (Charlotte).</p></div>
+            <div class="bp-days">
+              {days.map(([d, w], i) => (
+                <button type="button" class:list={['bp-day', { sel: i === 0 }]} aria-pressed={i === 0 ? 'true' : 'false'} aria-label={`${dayNames[w]} ${d} December`} data-day={i}><span class="w">{w}</span><span class="d">{d} Dec</span></button>
+              ))}
+            </div>
+          </div>
+          <div class="bp-row">
+            <div><h2>Pick a time</h2><p class="help">Evening slots are for people who work days.</p></div>
+            <div class="bp-times">
+              <div><span class="g">Daytime</span><div class="bp-chips">{chips(0, 5).map((c) => <button type="button" class="bp-chip" aria-pressed="false" data-slot={c.i}>{c.t}</button>)}</div></div>
+              <div><span class="g">Evening</span><div class="bp-chips">{chips(5, 7).map((c) => <button type="button" class:list={['bp-chip', { sel: c.i === 5 }]} aria-pressed={c.i === 5 ? 'true' : 'false'} data-slot={c.i}>{c.t}</button>)}</div></div>
+            </div>
+          </div>
+        </div>
+        <div class="bp-bar">
+          <span class="sum">Your call: <b data-when>Tue 1 December, 6:30 pm ET</b> with <span data-who-name>Daniel Reyes</span></span>
+          <button type="button" class="bp-btn" data-go="details">Continue to your details</button>
+        </div>
+      </div>
+
+      <!-- STEP 2: a few details -->
+      <div data-step="details" hidden>
+        <form class="bp-rows" data-details-form>
+          <div class="bp-row">
+            <div><h2>About you</h2><p class="help">So the partner knows who they're calling.</p></div>
+            <div class="bp-fields">
+              <label class="bp-field"><span>Full name</span><input type="text" name="name" autocomplete="name" placeholder="Priya Shah" /></label>
+              <label class="bp-field"><span>Email</span><input type="email" name="email" autocomplete="email" placeholder="you@example.com" /></label>
+              <label class="bp-field full"><span>Phone <i>(for a phone call, or if video fails)</i></span><input type="tel" name="phone" autocomplete="tel" /></label>
+            </div>
+          </div>
+          <div class="bp-row">
+            <div><h2>Your investing</h2><p class="help">Rough answers are fine. Nothing here commits you to anything.</p></div>
+            <div>
+              <fieldset class="bp-q"><legend>Are you an accredited investor?</legend><div class="bp-chips"><label class="bp-chip"><input type="radio" name="acc" />Yes, by income</label><label class="bp-chip"><input type="radio" name="acc" />Yes, by net worth</label><label class="bp-chip"><input type="radio" name="acc" />Yes, licensed professional</label><label class="bp-chip"><input type="radio" name="acc" />Not sure</label></div></fieldset>
+              <fieldset class="bp-q"><legend>Roughly how much are you considering?</legend><div class="bp-chips"><label class="bp-chip"><input type="radio" name="amt" />$50k to $100k</label><label class="bp-chip"><input type="radio" name="amt" />$100k to $250k</label><label class="bp-chip"><input type="radio" name="amt" />$250k or more</label></div></fieldset>
+              <fieldset class="bp-q"><legend>When would you like to invest?</legend><div class="bp-chips"><label class="bp-chip"><input type="radio" name="when" />Now</label><label class="bp-chip"><input type="radio" name="when" />Within 6 months</label><label class="bp-chip"><input type="radio" name="when" />Just exploring</label></div></fieldset>
+              <fieldset class="bp-q"><legend>Are you an adviser asking for a client?</legend><div class="bp-chips"><label class="bp-chip"><input type="radio" name="adv" />No, for myself</label><label class="bp-chip"><input type="radio" name="adv" />Yes, for a client</label></div></fieldset>
+            </div>
+          </div>
+          <div class="bp-row">
+            <div><h2>Anything else</h2><p class="help">Optional. It helps us prepare.</p></div>
+            <div class="bp-fields">
+              <label class="bp-field full"><span>How did you hear about us?</span><select name="source"><option>Choose one</option><option>A colleague or friend</option><option>My CPA or adviser</option><option>Search</option><option>Other</option></select></label>
+              <label class="bp-field full"><span>What should we prepare? <i>(optional)</i></span><textarea name="notes" rows="3" placeholder="For example: how distributions are taxed"></textarea></label>
+              <label class="bp-check full bp-span"><input type="checkbox" name="cpa" /> Invite my CPA or adviser to the call</label>
+            </div>
+          </div>
+        </form>
+        <div class="bp-bar">
+          <span class="sum"><button type="button" class="bp-link" data-go="time">Change the time</button> · <b data-when>Tue 1 December, 6:30 pm ET</b> with <span data-who-name>Daniel Reyes</span></span>
+          <button type="button" class="bp-btn" data-go="done">Confirm the call</button>
+        </div>
+        <p class="bp-privacy">We use your details only to prepare for this call. No newsletter unless you ask for it.</p>
+      </div>
+
+      <!-- STEP 3: confirmed -->
+      <div data-step="done" hidden>
+        <div class="bp-done" role="status">
+          <div class="bp-done-copy">
+            <h2 class="bp-done-h">You're booked. <em>Talk soon.</em></h2>
+            <p class="bp-done-p">A calendar invite with the video link is on its way to your inbox. If something comes up, reply to that email and <span data-who-first>Daniel</span> will find another time.</p>
+            <div class="bp-before">
+              <b>Before the call, if you have 10 minutes</b>
+              <ul class="bp-next"><li><a href="/#past-deals" class="tx-link tm-plain">Look through all 11 past deals, including the one that fell short</a></li><li><a href="/how-it-works" class="tx-link tm-plain">Read how investing works: fees, taxes and risks</a></li></ul>
+            </div>
+            <div class="bp-done-actions"><a href="/" class="bp-btn">Back to the home page</a><button type="button" class="bp-link" data-go="time">Reschedule</button></div>
+          </div>
+          <div class="bp-ticket">
+            <div class="bp-who"><span class="bp-av bp-av-dr" aria-hidden="true" data-who-av></span><span><b data-who-name>Daniel Reyes</b><span class="bp-who-role"><span data-who-role>Managing Partner</span> · will call you</span></span></div>
+            <ul class="bp-tk">
+              <li><span>When</span><b data-when>Tue 1 December, 6:30 pm ET</b></li>
+              <li><span>Length</span>30 minutes</li>
+              <li><span>Where</span>Video call, link in the invite</li>
+              <li><span>Reference</span><span class="ref" data-ref>LS-1226-1092</span></li>
+            </ul>
+            <div class="bp-cal"><a href="#">Add to Google Calendar</a><a href="#">Outlook</a><a href="#">Apple Calendar</a></div>
+          </div>
+        </div>
+      </div>
+    </main>
+    <SiteFooter variant="slim" />
+  </div>
+</Layout>
+
+<script>
+  type Person = { name: string; role: string; av: string; mark: string; first: string };
+  const root = document.querySelector<HTMLElement>('[data-book]');
+  if (root) {
+    const people: Person[] = JSON.parse(root.dataset.people!);
+    const days: [number, string][] = JSON.parse(root.dataset.days!);
+    const slots: string[] = JSON.parse(root.dataset.slots!);
+    const s = { step: 'time', day: 0, slot: 5, who: 0 };
+    const order = ['time', 'details', 'done'];
+
+    const pick = (sel: string, attr: string, i: number) =>
+      root.querySelectorAll<HTMLElement>(sel).forEach((b) => {
+        const on = Number(b.dataset[attr]) === i;
+        b.classList.toggle('sel', on);
+        b.setAttribute('aria-pressed', String(on));
+      });
+
+    const render = () => {
+      const idx = order.indexOf(s.step);
+      root.querySelectorAll<HTMLElement>('[data-step]').forEach((el) => (el.hidden = el.dataset.step !== s.step));
+      root.querySelectorAll<HTMLElement>('.bp-steps li').forEach((li, i) => {
+        li.className = i === idx ? 'on' : i < idx ? 'done' : '';
+        li.querySelector('button')?.setAttribute('aria-current', i === idx ? 'step' : 'false');
+      });
+      pick('[data-who]', 'who', s.who);
+      pick('[data-day]', 'day', s.day);
+      pick('[data-slot]', 'slot', s.slot);
+      const [d, w] = days[s.day];
+      const p = people[s.who];
+      const when = `${w} ${d} December, ${slots[s.slot]} ET`;
+      root.querySelectorAll('[data-when]').forEach((el) => (el.textContent = when));
+      root.querySelectorAll('[data-who-name]').forEach((el) => (el.textContent = p.name));
+      root.querySelectorAll('[data-who-role]').forEach((el) => (el.textContent = p.role));
+      root.querySelectorAll('[data-who-first]').forEach((el) => (el.textContent = p.first));
+      const av = root.querySelector<HTMLElement>('[data-who-av]')!;
+      av.className = p.av;
+      av.textContent = p.mark;
+      root.querySelector('[data-ref]')!.textContent = 'LS-1226-' + String(1000 + d * 37 + s.slot * 11).slice(-4);
+    };
+
+    root.addEventListener('click', (e) => {
+      const t = (e.target as Element).closest<HTMLElement>('[data-go],[data-who],[data-day],[data-slot]');
+      if (!t) return;
+      if (t.dataset.go) {
+        s.step = t.dataset.go;
+        render();
+        root.querySelector('.bp-top')?.scrollIntoView({ block: 'start' });
+        return;
+      }
+      if (t.dataset.who !== undefined) s.who = Number(t.dataset.who);
+      if (t.dataset.day !== undefined) s.day = Number(t.dataset.day);
+      if (t.dataset.slot !== undefined) s.slot = Number(t.dataset.slot);
+      render();
+    });
+    root.querySelector('[data-details-form]')?.addEventListener('submit', (e) => e.preventDefault());
+    render();
+  }
+</script>

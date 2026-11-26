@@ -3,15 +3,12 @@
  * Current offering: canvas board "Offering".
  * SiteNav (offering) · the numbers behind the deal · Income vs Growth table ·
  * CtaBox (documents) · SiteFooter (full).
- * Until the /book page exists, "Book an intro call" opens the booking modal here too.
  */
 import Layout from '../layouts/Layout.astro';
 import SiteNav from '../components/SiteNav.astro';
 import CtaBox from '../components/CtaBox.astro';
 import SiteFooter from '../components/SiteFooter.astro';
-import BookingModal from '../components/BookingModal.astro';
 
-const BOOK = 'booking-modal';
 
 const figures = [
   { label: 'Purchase price', value: '$31.4M', note: '($169k per unit)' },
@@ -41,7 +38,7 @@ const rows = [
   description="Cedar Row Apartments, Raleigh: every figure from the offering documents on one page, and the Income and Growth classes compared."
 >
   <div class="v3-light page">
-    <SiteNav current="offering" bookOpens={BOOK} />
+    <SiteNav current="offering" />
 
     <!-- THE NUMBERS BEHIND THE DEAL (was the investment details pop-up) -->
     <section class="oc-sec oc-first">
@@ -92,8 +89,7 @@ const rows = [
       </div>
     </section>
 
-    <CtaBox variant="documents" bookOpens={BOOK} />
-    <SiteFooter variant="full" bookOpens={BOOK} />
+    <CtaBox variant="documents" />
+    <SiteFooter variant="full" />
   </div>
-  <BookingModal id={BOOK} />
 </Layout>
