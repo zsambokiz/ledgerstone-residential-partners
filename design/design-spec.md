@@ -319,3 +319,4 @@ state; this log holds the history.
 - 27 Nov 2026 (Zoltan, canvas comment): Home: the thin line between the hero and the track record section is gone (TrackFigures home variant has no top border).
 - 27 Nov 2026 (Zoltan): the line above (hero section and photo shrinking on laptops) is undone: the photo keeps its height (808px). Back to the 13:13 state: the copy column fits the screen, the photo does not.
 - 27 Nov 2026 (Zoltan, canvas comment): Home track record on phone: the lead paragraph is left-aligned, full width; kicker and heading stay centred.
+- 27 Nov 2026 (Zoltan, canvas comment): Home track record on tablet (601–1024px): the lead paragraph is left-aligned like on phone, at most 5 columns wide (columns 1–5).

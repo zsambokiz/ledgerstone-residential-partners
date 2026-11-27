@@ -1687,3 +1687,7 @@ body{overflow-x:clip}
 @media (max-width:600px){
   .g12 .tr-lead{align-self:stretch;text-align:left;max-width:none}
 }
+/* Tablet: the track record lead paragraph left-aligned like on phone, max 5 columns wide, on columns 1-5 (Zoltan, 27 Nov) */
+@media (min-width:601px) and (max-width:1024px){
+  .g12 .tr-lead{align-self:flex-start;text-align:left;max-width:calc(5 * var(--tcol) + 4 * var(--grid-gap))}
+}
