@@ -1720,9 +1720,9 @@ body{overflow-x:clip}
   .g12 .hw-foot,.g12 .pd-foot{justify-content:center;text-align:center}
 }
 /* Phone, Cedar Row figures (Home): label, figure and note stay left-aligned as one block, and that block is centred in
-   its 2 columns (Zoltan, 27 Nov) */
+   its 2 columns (Zoltan, 27 Nov). Not the Team office figures (.of-visit): those stay left on columns 1 and 3 */
 @media (max-width:600px){
-  .g12 .of-detail .of-sm>div{display:grid;grid-template-columns:minmax(0,max-content);justify-content:center;padding-left:0;padding-right:0}
+  .g12 .of-detail:not(.of-visit) .of-sm>div{display:grid;grid-template-columns:minmax(0,max-content);justify-content:center;padding-left:0;padding-right:0}
 }
 /* Phone, page hero figures (Offering, Guide, case pages): label, figure and note stay left-aligned as one block, centred
    in its 2 columns (Zoltan, 27 Nov, as the Cedar Row figures on Home) */
