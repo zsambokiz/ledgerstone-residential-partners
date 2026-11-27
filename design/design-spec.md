@@ -341,3 +341,4 @@ state; this log holds the history.
 - 27 Nov 2026 (Zoltan, canvas comment): tablet, Team office values (Founded, Offices, Reply time) in one row, 2 columns each on columns 1-6.
 - 27 Nov 2026 (Zoltan, canvas comment): phone, Team office values: label, value and note centred in each 2-column cell.
 - 27 Nov 2026 (Zoltan, canvas comment): phone, page hero small print under the figures centred (Hawthorne, Offering, Guide).
+- 27 Nov 2026 (Zoltan, canvas comment): phone, Home Cedar Row figures: lines centred too (like the other figure rows).
