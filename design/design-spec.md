@@ -311,3 +311,4 @@ state; this log holds the history.
 - 27 Nov 2026 (Zoltan, canvas comment): Home hero on desktop: Book an intro call moves to the bottom of the copy column, 32px above the Minimum $50,000 caption, instead of right under the H1. Tablet and phone unchanged.
 - 27 Nov 2026 (Zoltan, canvas comment): Home hero on tablet (601–900px): the photo's top-left cut is 40px taller (22% + 40px), same width.
 - 27 Nov 2026 (Zoltan, canvas comments): Home on tablet: the Cedar Row photo's top-left cut is 40px taller, and the investor stories slider gets its prev/next buttons. On phone the stories become the same slider with pagination dots (was a free swipe row).
+- 27 Nov 2026 (Zoltan, canvas comment): Home hero on desktop: on a laptop screen the copy column ends 32px above the bottom of the screen (height clamp 560 to 804px), so Book an intro call and the Minimum $50,000 caption show on load. On tall screens nothing changes.

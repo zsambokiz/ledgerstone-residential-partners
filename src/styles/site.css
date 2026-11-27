@@ -1333,6 +1333,9 @@ body{overflow-x:clip}
   /* Home hero: the button sits at the bottom of the copy column, 32px above the 'Minimum $50,000 per deal' caption (Zoltan, 27 Nov) */
   .g12 .hero-actions{margin-top:auto}
   .g12 .hero-caption{height:auto;margin-top:var(--space-6)}
+  /* On a laptop the copy column ends 32px above the bottom of the screen, so the button and the caption show on load
+     (Zoltan, 27 Nov). 140px = the 68px nav + the 72px above the H1; never shorter than 560px, never taller than 804px */
+  .g12 .hero-copy{height:clamp(560px, calc(100svh - 140px - var(--space-6)), 804px)}
   .g12 .of-plan-p{height:193px}
   /* closing box: columns 2-11 */
   .g12 .cta-box{max-width:calc((100% + var(--grid-gap)) * 10 / 12 - var(--grid-gap))}
