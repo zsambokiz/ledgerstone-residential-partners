@@ -66,6 +66,7 @@ const investCurrent = current === 'offering' || current === 'how';
       };
       const setMenu = (open: boolean) => {
         bar.classList.toggle('v3-bar-open', open);
+        document.documentElement.classList.toggle('nav-locked', open);
         menuBtn?.setAttribute('aria-expanded', String(open));
         if (menuBtn) menuBtn.textContent = open ? 'Close' : 'Menu';
       };
