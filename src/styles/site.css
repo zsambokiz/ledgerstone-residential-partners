@@ -1683,3 +1683,7 @@ body{overflow-x:clip}
   .g12 .hero-copy{height:clamp(560px, calc(100svh - 140px - var(--space-6)), 804px)}
   .g12 .v3-ph-main{left:calc(2 * (var(--tcol) + var(--grid-gap)))}
 }
+/* Phone: the track record lead paragraph is left-aligned (Zoltan, 27 Nov); kicker and heading stay centred */
+@media (max-width:600px){
+  .g12 .tr-lead{align-self:stretch;text-align:left;max-width:none}
+}

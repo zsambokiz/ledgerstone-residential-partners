@@ -318,3 +318,4 @@ state; this log holds the history.
 - 27 Nov 2026 (Zoltan, canvas comment): Home hero, 901px and up: the Minimum $50,000 caption always sits at the bottom of the hero section. On a laptop the whole section (copy column and photo) shrinks to the screen (photo 564 to 808px tall); the photo's top cut stays level with the H1 bottom and the steps below it share the rest. On tall screens nothing changes.
 - 27 Nov 2026 (Zoltan, canvas comment): Home: the thin line between the hero and the track record section is gone (TrackFigures home variant has no top border).
 - 27 Nov 2026 (Zoltan): the line above (hero section and photo shrinking on laptops) is undone: the photo keeps its height (808px). Back to the 13:13 state: the copy column fits the screen, the photo does not.
+- 27 Nov 2026 (Zoltan, canvas comment): Home track record on phone: the lead paragraph is left-aligned, full width; kicker and heading stay centred.
