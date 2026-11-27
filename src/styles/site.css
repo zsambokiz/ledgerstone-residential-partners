@@ -1747,3 +1747,8 @@ body{overflow-x:clip}
 @media (max-width:600px){
   .g12 .of-big3>.oc-fig,.g12 .op-rent>.oc-fig{text-align:center}
 }
+/* Phone, Track record page figures (11 properties, 1,420 units...): each a left-aligned block centred in its 2 columns,
+   as the Home Cedar Row figures (Zoltan, 27 Nov) */
+@media (max-width:600px){
+  .g12 .tr-page-figs>.tr-fig{display:grid;grid-template-columns:minmax(0,max-content);justify-content:center;align-content:start}
+}
