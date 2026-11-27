@@ -1697,3 +1697,13 @@ body{overflow-x:clip}
 @media (min-width:1441px){
   .g12 .v3-ph-main{--bleed:calc((1440px - var(--content-max)) / 2 + var(--space-4));right:0}
 }
+/* Wider than 1440px, every photo that bleeds into the page margin (Cedar Row, past deals, team) stops on the content
+   edge instead, lined up with the headings and columns (Zoltan, 27 Nov: same rule as the hero photo). Cut sizes that
+   use the margin width keep their 1440px size (76px) */
+@media (min-width:1441px){
+  .g12{--bleed:calc((1440px - var(--content-max)) / 2 + var(--space-4))}
+  .g12 .of-photo{right:0}
+  .g12 .pd-a .pd-photo{margin-left:0}
+  .g12 .pd-b .pd-photo{margin-right:0}
+  .g12 .tm-ph{left:0;width:calc(9 * var(--col) + 8 * var(--grid-gap))}
+}
