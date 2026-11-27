@@ -337,3 +337,4 @@ state; this log holds the history.
 - 27 Nov 2026 (Zoltan, canvas comment, "home track record is the reference"): phone, page hero figures and Offering rent figures have centred lines, like the Home track record figures.
 - 27 Nov 2026 (Zoltan, canvas comment): phone, Offering rent figures two per row (columns 1-2 and 3-4, third on a second row). Figure lines in a row line up at the top.
 - 27 Nov 2026 (Zoltan, canvas comment): phone, Track record page figures: each a left-aligned block centred in its 2 columns.
+- 27 Nov 2026 (Zoltan, canvas comment): phone, Track record page figures: lines centred too, as the Investor guide hero figures.
