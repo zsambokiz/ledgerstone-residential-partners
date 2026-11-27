@@ -1673,3 +1673,12 @@ body{overflow-x:clip}
   .g12 .ts-card{flex:0 0 calc(3 * var(--pcol) + 2 * var(--space-4))}
   .g12 .of-photo{clip-path:polygon(calc(2 * (var(--pcol) + var(--space-4))) 0,100% 0,100% 100%,calc(var(--pcol) + var(--space-4)) 100%,calc(var(--pcol) + var(--space-4)) 90%,0 90%,0 30%,calc(var(--pcol) + var(--space-4)) 30%,calc(var(--pcol) + var(--space-4)) 14%,calc(2 * (var(--pcol) + var(--space-4))) 14%)}
 }
+/* Home hero, 901-1024px (iPad landscape, small laptops): as on desktop, the button sits at the bottom of the copy column,
+   32px above the caption, and both show on load (Zoltan, 27 Nov). The button and caption take columns 1-2 (8 tablet columns);
+   the photo starts on column 3 so it never runs under them */
+@media (min-width:901px) and (max-width:1024px){
+  .g12 .hero-actions{margin-top:auto}
+  .g12 .hero-caption{height:auto;margin-top:var(--space-6);width:calc(2 * var(--tcol) + var(--grid-gap))}
+  .g12 .hero-copy{height:clamp(560px, calc(100svh - 140px - var(--space-6)), 804px)}
+  .g12 .v3-ph-main{left:calc(2 * (var(--tcol) + var(--grid-gap)))}
+}
