@@ -1367,6 +1367,8 @@ body{overflow-x:clip}
   .g12 .pd-foot .cta-btn,.g12 .pd-go,.g12 .pd-sec .btn-line,.g12 .bp-done .btn,.g12 .bp-bar .btn,.g12 .dl-btn,.g12 .of-detail a[href="/offering"],.g12 .pt-text .pt-book{box-sizing:border-box;min-width:calc(3 * var(--tcol) + 2 * var(--grid-gap));text-align:center}
   /* Past deals 'Below its 11% target' flag: 2 columns, label centred */
   .g12 .pd-text>.pd-flag{box-sizing:border-box;width:calc(2 * var(--tcol) + var(--grid-gap));text-align:center}
+  /* 'Read our full story' sits closer to the partners above it: 48px instead of 144px */
+  .g12 .pt-more{margin-top:var(--space-7)}
 }
 @media (min-width:601px) and (max-width:900px){
   /* Home hero: H1 6 columns; caption max 3 columns; photo's top-left cut 3 columns + 3 gutters wide (the photo top starts on column 4) */
@@ -1634,6 +1636,8 @@ body{overflow-x:clip}
   .g12 .v3-hero .ls-caption{width:auto}
   /* Team hero heading: the full 4 columns */
   .g12 .tm-copy h1{max-width:none}
+  /* 'Read our full story' sits closer to the partners above it: 48px instead of 144px */
+  .g12 .pt-more{margin-top:var(--space-7)}
   /* Team office photo: closer to the facts above it */
   .g12 .of-office{margin-top:var(--space-4)}
   /* Photo cuts on the 4 phone columns (the photo starts at the 16px margin and bleeds into the right margin).
