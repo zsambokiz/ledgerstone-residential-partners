@@ -1250,10 +1250,10 @@ body{overflow-x:clip}
   /* Team hero (mirrored): the bottom-left notch is the page margin wide (76px at 1440), so the photo's bottom edge starts on the content edge */
   .g12 .tm-ph{clip-path:polygon(0 0,52% 0,52% 40%,94% 40%,94% 48%,100% 48%,100% 76%,96% 76%,96% 100%,var(--bleed) 100%,var(--bleed) 88%,0 88%)}
   /* TrackFigures (home), all widths in columns + the gutters between them:
-     label 2 cols, heading 6, lead 6, figures row 10 (columns 2-11); the four figures split it with 24px gutters */
+     label 2 cols, heading 6, lead 8, figures row 10 (columns 2-11); the four figures split it with 24px gutters */
   .g12 .tr-sec .kicker{width:calc(2 * var(--col) + var(--grid-gap))}
   .g12 .tr-h{width:calc(6 * var(--col) + 5 * var(--grid-gap));max-width:none}
-  .g12 .tr-lead{width:calc(6 * var(--col) + 5 * var(--grid-gap));max-width:none}
+  .g12 .tr-lead{width:calc(8 * var(--col) + 7 * var(--grid-gap));max-width:none}
   .g12 .dt-head,.g12 .pt-head,.g12 .pd-head,.g12 .of-detail,.g12 .fq-grid,.g12 .op-grid,.g12 .bp-row,.g12 .bp-done,.g12 .st-head,.g12 .pt-row,.g12 .hq,.g12 .ft-top,.g12 .gd-pages,.g12 .v3-figs{
     grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--grid-gap)}
   /* heads: heading 1-6, lead 7-12 */
