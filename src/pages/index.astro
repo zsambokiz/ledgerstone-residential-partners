@@ -92,8 +92,8 @@ const testimonials = [
               ))}
             </div>
             <div>
-              <div class="of-raised"><b>Raised so far</b><span><span class="of-raised-v">$7.9M</span> of $12.5M · 63%</span></div>
-              <div class="of-bar" role="img" aria-label="63% of the $12.5M equity raise committed"><div class="of-bar-fill"></div></div>
+              <div class="of-raised" data-raise><b>Raised so far</b><span><span class="of-raised-v" data-raise-amount>$7.9M</span> of $12.5M · <span data-raise-pct>63%</span></span></div>
+              <div class="of-bar" role="img" aria-label="63% of the $12.5M equity raise committed"><div class="of-bar-fill" data-raise-bar></div></div>
             </div>
           </div>
         </div>
@@ -239,5 +239,39 @@ const testimonials = [
         }
       }, { passive: false });
     });
+  });
+</script>
+
+<script>
+  // Raised so far (Cedar Row): when the bar scrolls into view, the bar, the dollar amount and the percent
+  // count up together from zero to $7.9M and 63% (1.6s, ease-out). The final values are in the HTML,
+  // so without JavaScript or with reduced motion the figures simply show as they are.
+  document.addEventListener('astro:page-load', () => {
+    const box = document.querySelector<HTMLElement>('[data-raise]');
+    const amount = document.querySelector<HTMLElement>('[data-raise-amount]');
+    const pct = document.querySelector<HTMLElement>('[data-raise-pct]');
+    const bar = document.querySelector<HTMLElement>('[data-raise-bar]');
+    if (!box || !amount || !pct || !bar) return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const MILLIONS = 7.9, PERCENT = 63, MS = 1600;
+    const draw = (t: number) => {
+      amount.textContent = `$${(MILLIONS * t).toFixed(1)}M`;
+      pct.textContent = `${Math.round(PERCENT * t)}%`;
+      bar.style.width = `${PERCENT * t}%`;
+    };
+    draw(0);
+    const io = new IntersectionObserver((entries) => {
+      if (!entries.some((e) => e.isIntersecting)) return;
+      io.disconnect();
+      const start = performance.now();
+      const tick = (now: number) => {
+        const k = Math.min(1, (now - start) / MS);
+        draw(1 - Math.pow(1 - k, 3)); // ease-out
+        if (k < 1) requestAnimationFrame(tick);
+      };
+      requestAnimationFrame(tick);
+    }, { threshold: 0.6 });
+    io.observe(bar.parentElement ?? box);
+    document.addEventListener('astro:before-swap', () => io.disconnect(), { once: true });
   });
 </script>

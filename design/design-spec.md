@@ -236,6 +236,7 @@ bar (no top rule) carries the chosen time and the next button. Confirmation: min
 - Page transitions between pages: 0.6s, ease-out (`cubic-bezier(0.22, 1, 0.36, 1)`).
 - Home hero: heading and button rise in, photo settles from a slight zoom (after the loader).
 - Hovers: 0.2s colour and background changes. Dropdown chevron turns in 0.2s.
+- Home "Raised so far": when the bar scrolls into view, the bar, the dollar amount and the percent count up together from zero to $7.9M and 63% (1.6s, ease-out). Reduced motion shows the final figures.
 - The loader, side labels and page transitions respect reduced motion.
 
 ### 5.7 Wordmark
@@ -305,3 +306,4 @@ state; this log holds the history.
 - 27 Nov 2026 (Zoltan reviewed the canvas Tab-* and Ph-* boards): tablet 8-column and phone 4-column grids built into the site (section 3, site.css section 7). Nav on tablet and phone: Book button and a 40px burger button that turns into an X, menu fades in and out in 0.2s. Phone Income vs Growth table becomes a two-tab switcher. Guide cover gets a property photo with a small box cut (all sizes). Desktop testimonials: cards 5 columns, one gutter apart, third card peeks in. Desktop pages otherwise pixel-identical.
 - 27 Nov 2026 (Zoltan, canvas comment): Home "Read our full story" link sits 48px (`--space-7`) under the partners on tablet and phone, instead of 144px. Desktop unchanged.
 - 27 Nov 2026 (Zoltan): Home Cedar Row facts follow the 12-column grid: level with the photo's first left step on desktop (808px − 9 button heights, the same at every width), inside the photo's top-left cut on tablet (601–900px); at 901–1024px level with the photo's first left step (37% down). Replaces the 26 Nov `.of-intro` wrapper and `--space-9` spacer, whose markup never landed. Code now matches the canvas.
+- 27 Nov 2026 (Zoltan, canvas comment): Home "Raised so far" bar, amount and percent count up from zero when they scroll into view (section 5.6).
