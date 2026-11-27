@@ -1188,17 +1188,14 @@ body{overflow-x:clip}
      button), 3, 3, 2. The H1 box is sized so the button sits exactly on the first step. */
   .g12{--btn-h:calc(var(--text-body) * 1.3 + 2 * var(--space-4))}
   .g12 .v3-hero .v3-copy h1{height:calc(808px - 9 * var(--btn-h))}
-  /* The photo can be shorter than 808px on a laptop (see the hero height below). The top cut stays level with the H1 bottom
-     (808px - 9 button heights from the top); the steps below it share what is left: --u = one button height at 808px */
-  .g12 .v3-ph-main{--u:calc((100% - 808px + 9 * var(--btn-h)) / 9)}
   .g12 .v3-ph-main{clip-path:polygon(
     calc(5 * var(--col) + 4 * var(--grid-gap)) 0, 100% 0,
-    100% calc(100% - 3 * var(--u)), calc(100% - var(--bleed)) calc(100% - 3 * var(--u)), calc(100% - var(--bleed)) 100%,
-    calc(2 * var(--col) + var(--grid-gap)) 100%, calc(2 * var(--col) + var(--grid-gap)) calc(100% - 2 * var(--u)),
-    var(--col) calc(100% - 2 * var(--u)), var(--col) calc(100% - 5 * var(--u)),
-    0 calc(100% - 5 * var(--u)), 0 calc(100% - 8 * var(--u)),
-    var(--col) calc(100% - 8 * var(--u)), var(--col) calc(100% - 9 * var(--u)),
-    calc(5 * var(--col) + 4 * var(--grid-gap)) calc(100% - 9 * var(--u)))}
+    100% calc(100% - 3 * var(--btn-h)), calc(100% - var(--bleed)) calc(100% - 3 * var(--btn-h)), calc(100% - var(--bleed)) 100%,
+    calc(2 * var(--col) + var(--grid-gap)) 100%, calc(2 * var(--col) + var(--grid-gap)) calc(100% - 2 * var(--btn-h)),
+    var(--col) calc(100% - 2 * var(--btn-h)), var(--col) calc(100% - 5 * var(--btn-h)),
+    0 calc(100% - 5 * var(--btn-h)), 0 calc(100% - 8 * var(--btn-h)),
+    var(--col) calc(100% - 8 * var(--btn-h)), var(--col) calc(100% - 9 * var(--btn-h)),
+    calc(5 * var(--col) + 4 * var(--grid-gap)) calc(100% - 9 * var(--btn-h)))}
   /* Home, Current offering (Cedar Row), same rules as the hero: heading wrapper 6 columns (the H2 has no fixed width),
      key facts 3 columns and level with the first left step, photo starts on column 3.
      Cut: across every edge is on a column line (top cut 6 columns + 5 gutters, left steps 2, 1, 2, 3, 2 columns);
@@ -1338,11 +1335,8 @@ body{overflow-x:clip}
   .g12 .hero-actions{margin-top:auto}
   .g12 .hero-caption{height:auto;margin-top:var(--space-6)}
   /* On a laptop the copy column ends 32px above the bottom of the screen, so the button and the caption show on load
-     (Zoltan, 27 Nov). 140px = the 68px nav + the 72px above the H1; never shorter than 560px, never taller than 804px.
-     The section and the photo shrink with it, so the caption always sits at the bottom of the section (Zoltan, 27 Nov) */
-  .g12 .v3-hero{--hero-h:clamp(560px, calc(100svh - 140px - var(--space-6)), 804px);height:calc(var(--hero-h) + 76px)}
-  .g12 .hero-copy{height:var(--hero-h)}
-  .g12 .v3-ph-main{height:calc(var(--hero-h) + 4px)}
+     (Zoltan, 27 Nov). 140px = the 68px nav + the 72px above the H1; never shorter than 560px, never taller than 804px */
+  .g12 .hero-copy{height:clamp(560px, calc(100svh - 140px - var(--space-6)), 804px)}
   .g12 .of-plan-p{height:193px}
   /* closing box: columns 2-11 */
   .g12 .cta-box{max-width:calc((100% + var(--grid-gap)) * 10 / 12 - var(--grid-gap))}
@@ -1686,10 +1680,6 @@ body{overflow-x:clip}
 @media (min-width:901px) and (max-width:1024px){
   .g12 .hero-actions{margin-top:auto}
   .g12 .hero-caption{height:auto;margin-top:var(--space-6);width:calc(2 * var(--tcol) + var(--grid-gap))}
-  .g12 .v3-hero{--hero-h:clamp(560px, calc(100svh - 140px - var(--space-6)), 804px);height:calc(var(--hero-h) + 76px)}
-  .g12 .hero-copy{height:var(--hero-h)}
-  .g12 .v3-ph-main{height:calc(var(--hero-h) + 4px)}
+  .g12 .hero-copy{height:clamp(560px, calc(100svh - 140px - var(--space-6)), 804px)}
   .g12 .v3-ph-main{left:calc(2 * (var(--tcol) + var(--grid-gap)))}
-  /* The photo's cut, kept level with the H1 bottom (339px down, 42% of 808px) when the photo is shorter; the steps below share the rest */
-  .g12 .v3-ph-main{clip-path:polygon(44% 0,100% 0,100% calc(339px + (100% - 339px) * .379),92% calc(339px + (100% - 339px) * .379),92% 100%,10% 100%,10% calc(339px + (100% - 339px) * .828),4% calc(339px + (100% - 339px) * .828),4% calc(339px + (100% - 339px) * .517),0 calc(339px + (100% - 339px) * .517),0 calc(339px + (100% - 339px) * .138),6% calc(339px + (100% - 339px) * .138),6% 339px,44% 339px)}
 }
