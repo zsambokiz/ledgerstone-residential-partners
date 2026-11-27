@@ -1551,9 +1551,9 @@ body{overflow-x:clip}
   .g12 .lt-readwith th{box-sizing:border-box;width:calc(2 * (var(--tcol) + var(--grid-gap)));padding-right:var(--grid-gap)}
   /* Guide: sample pages 5 columns each, one gutter apart */
   .g12 .gd-pages{grid-auto-columns:calc(5 * var(--tcol) + 4 * var(--grid-gap));column-gap:var(--grid-gap)}
-  /* Guide reader quote: photo 6 columns with 1-column square steps; quote box 7 columns (columns 2-8) */
+  /* Guide reader quote: photo 6 columns with 1-column square steps; mint box from column 1, its text starts on column 2 (Zoltan, 27 Nov) */
   .g12 .hq-photo{width:calc(6 * var(--tcol) + 5 * var(--grid-gap));clip-path:polygon(0 var(--tcol),var(--tcol) var(--tcol),var(--tcol) 0,100% 0,100% 100%,0 100%)}
-  .g12 .hq-quote{margin:calc(-1 * var(--space-8)) 0 0 calc(var(--tcol) + var(--grid-gap))}
+  .g12 .hq-quote{margin:calc(-1 * var(--space-8)) 0 0;padding-left:calc(var(--tcol) + var(--grid-gap))}
   /* Team hero: heading block first, photo second */
   .g12 .tm-hero{flex-direction:column}
   .g12 .tm-copy{padding-top:var(--space-8)}
@@ -1653,9 +1653,9 @@ body{overflow-x:clip}
   .g12 .lt-readwith th{box-sizing:border-box;width:calc(var(--pcol) + var(--space-4));padding-right:var(--space-4)}
   /* Guide: sample pages 3 columns each */
   .g12 .gd-pages{grid-auto-columns:calc(3 * var(--pcol) + 2 * var(--space-4));column-gap:var(--space-4)}
-  /* Guide reader quote: photo steps 1 column square; quote box 3 columns (columns 2-4) */
+  /* Guide reader quote: photo steps 1 column square; mint box from column 1, its text starts on column 2 (Zoltan, 27 Nov) */
   .g12 .hq-photo{clip-path:polygon(0 var(--pcol),var(--pcol) var(--pcol),var(--pcol) 0,100% 0,100% 100%,0 100%)}
-  .g12 .hq-quote{margin:calc(-1 * var(--space-6)) 0 0 calc(var(--pcol) + var(--space-4))}
+  .g12 .hq-quote{margin:calc(-1 * var(--space-6)) 0 0;padding-left:calc(var(--pcol) + var(--space-4))}
   /* Home hero caption: the full 4 columns (drops the desktop 276px width) */
   .g12 .v3-hero .ls-caption{width:auto}
   /* Team hero heading: the full 4 columns */
