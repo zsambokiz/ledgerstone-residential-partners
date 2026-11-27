@@ -554,14 +554,14 @@ See "CTA box", Guide.
 - H2: All 11 deals, *target next to result*
 - Lead: Sold deals show the final return a year (IRR). Deals we still own show the cash paid to investors a year so far, not a guess at the final return.
 
-**Sold: 4 deals** (Property · Bought · Sold · Units · Price · Target IRR · Actual IRR)
+**Sold: 4 deals** (Property · Held · Units · Price · Target IRR · Actual IRR)
 
-| Property | Bought | Sold | Units | Price | Target IRR | Actual IRR |
-|---|---|---|---|---|---|---|
-| Hawthorne Flats, Charlotte, NC | 2017 | 2022 | 212 | $18.4M | 15% | 17.8% |
-| Brookline Commons, Durham, NC | 2018 | 2023 | 264 | $26.1M | 13% | 14.1% |
-| Larkspur Court, Wilmington, NC | 2018 | 2024 | 96 | $11.8M | 13% | 15.2% |
-| Mill Creek Apartments, Greensboro, NC | 2019 | 2024 | 168 | $14.2M | 11% | 6.2% (flag: Below target) |
+| Property | Held | Units | Price | Target IRR | Actual IRR |
+|---|---|---|---|---|---|
+| Hawthorne Flats, Charlotte, NC | 2017–2022 | 212 | $18.4M | 15% | 17.8% |
+| Brookline Commons, Durham, NC | 2018–2023 | 264 | $26.1M | 13% | 14.1% |
+| Larkspur Court, Wilmington, NC | 2018–2024 | 96 | $11.8M | 13% | 15.2% |
+| Mill Creek Apartments, Greensboro, NC | 2019–2024 | 168 | $14.2M | 11% | 6.2% (flag: Below target) |
 
 **Still owned: 7 deals** (Property · Bought · Units · Price · Target IRR · Cash paid a year)
 

@@ -52,7 +52,7 @@ const {
       }
     </script>
   </head>
-  <body class={bodyClass || undefined}>
+  <body class={['g12', bodyClass].filter(Boolean).join(' ')}>
     <slot />
   </body>
 </html>

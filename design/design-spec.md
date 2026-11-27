@@ -101,6 +101,16 @@ Ten values. Every gap, padding and margin uses one of them.
 
 Layout: `--gutter` (16 → 48px page side margin), `--section-y` (72 → 144px section top and bottom),
 `--content-max` 1320px. `--page-max` 90rem (1440px): edge images stop there on wider screens; `--bleed` is the distance from the content edge to that page edge. Grid: 12 columns desktop, 8 tablet (≤1024px), 4 phone (≤600px), gutter `--space-5`.
+
+**Layout grid (desktop, 1025px and up), from 27 Nov 2026.** Every page sits on 12 columns: gutter `--grid-gap` (24px), the 1288px content box, 76px page margins at 1440 (one column = 85.33px there). `<body>` carries `.g12`; the rules are section 6 of site.css. Tablet and phone keep their own layouts.
+- Every width is whole columns plus the gutters between them: n × `--col` + (n − 1) × `--grid-gap`. Never a free px width.
+- `--btn-h` (one button height) measures vertical steps in the photo cuts; `--bleed` (the page margin) is the size of edge notches.
+- Buttons are at least 2 columns wide, label centred.
+- Two-column heads: heading 1–6, text 7–12. Text + content: 1–5, content 7–12. Halves 1–6 | 7–12. Thirds span 4, quarters span 3. Section headings and intros up to 6 columns.
+- Home hero and Cedar Row: copy 6 columns, caption and key facts 3, photo from column 3. Team hero: photo 9 columns + margin, H1 on 7–12, caption on 10–12. Office photo 9 columns + margin from column 4.
+- Track record figures: label 2, heading 6, lead 6, figures row 10 columns (2–11). Testimonial cards 4 columns with one empty column between. Past deals lead on 8–12. Partners story: 1–4, 5–8, 9–12. Quote card: photo 1–6, cuts 1 column wide. Closing box 2–11.
+- Book: head title 1–7, text 8–12; rows label 1–4, content 5–12; people cards 3 | 3 | 2; day cards 2 columns, 4 a row; fields 4 columns, full-width fields 8.
+- Tables: Amount raised Class 1–4, figures 2 columns each. Projected returns full width: labels within 1–3, Downside 7–8, Base case 9–10 (mint panel exactly those columns), Upside 11–12. Income vs Growth: labels 1–3, Income 4–7, Growth 8–11. Track record tables: six 2-column blocks (Sold deals show one "Held" column, e.g. 2017–2022).
 Proximity rule: things that belong together sit close; the next step gets a bigger gap.
 
 ## 4. Shapes
@@ -271,3 +281,4 @@ state; this log holds the history.
 - 26 Nov 2026 (Zoltan): Button, StatFigure, DataTable and SectionHeading are components now, in the code and as boards in the canvas Components column. Every page at 1440, 1024 and 390 is pixel-identical before and after. The booking steps' .bp-btn merged into .btn. Footer name now in the wordmark G name style, Ledgerstone only (Newsreader 400, -0.01em; --text-wordmark 72–262px → 64–234px to keep the width). BookingModal kept for a landing page; the canvas has a Landing board with only the nav and footer for now.
 - 26 Nov 2026 (Zoltan): side labels no longer fade in; they stay at full opacity and drift 72px instead of 48px. The Investors label on Home now moves too (its section used overflow:hidden, now overflow:clip). Section 5.2.
 - 26 Nov 2026 (Zoltan): Home Cedar Row: the heading, place line and facts (186 units · Built 1998 …) share one wrapper (`.of-intro`). The facts follow the place line after a `--space-9` top spacer instead of sitting at a fixed 380px, so on small laptops and tablet they stay with the heading and clear of the photo's step. Phone layout unchanged.
+- 27 Nov 2026 (Zoltan picked it after a side-by-side trial on the canvas): the 12-column layout grid is the standard for every page and every new design. All desktop widths are whole columns + gutters; buttons at least 2 columns; per-section spans in section 3. Track record Sold table: Bought and Sold merged into one "Held" column so every column is 2 grid columns. Pages at 390 and 1024 are unchanged.

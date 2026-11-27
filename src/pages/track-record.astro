@@ -50,10 +50,10 @@ const terms = [
         <span class="sec-label">All deals</span>
         <div class="v3-wrap">
           <SectionHeading title="All 11 deals, <em>target next to result</em>" intro="Sold deals show the final return a year (IRR). Deals we still own show the cash paid to investors a year so far, not a guess at the final return." />
-          <DataTable variant="wide" size="lt-deals" caption="Sold: 4 deals"
-            head={['Property', 'Bought', 'Sold', 'Units', 'Price', 'Target IRR', 'Actual IRR']}
-            rows={sold.map((d) => ({ h: d.name, sub: d.city, cells: [d.bought, d.sold, d.units, d.price, d.target, { v: d.actual, cls: 'num', flag: d.below ? 'Below target' : undefined }] }))} />
-          <DataTable variant="wide" size="lt-deals" caption="Still owned: 7 deals"
+          <DataTable variant="wide" size="lt-deals lt-track" caption="Sold: 4 deals"
+            head={['Property', 'Held', 'Units', 'Price', 'Target IRR', 'Actual IRR']}
+            rows={sold.map((d) => ({ h: d.name, sub: d.city, cells: [`${d.bought}–${d.sold}`, d.units, d.price, d.target, { v: d.actual, cls: 'num', flag: d.below ? 'Below target' : undefined }] }))} />
+          <DataTable variant="wide" size="lt-deals lt-track" caption="Still owned: 7 deals"
             head={['Property', 'Bought', 'Units', 'Price', 'Target IRR', 'Cash paid a year']}
             rows={owned.map((d) => ({ h: d.name, sub: d.city, cells: [d.bought, d.units, d.price, d.target, d.cash] }))}
             foot={{ h: 'All 11 deals', cells: [{ v: '' }, '1,420', '$210.0M', { v: '' }, { v: '' }] }} />
