@@ -1752,3 +1752,8 @@ body{overflow-x:clip}
 @media (max-width:600px){
   .g12 .tr-page-figs>.tr-fig{display:grid;grid-template-columns:minmax(0,max-content);justify-content:center;align-content:start;text-align:center}
 }
+/* Tablet, Team office values (Founded, Offices, Reply time): all three in one row, 2 columns each, on columns 1-6
+   (Zoltan, 27 Nov) */
+@media (min-width:601px) and (max-width:1024px){
+  .g12 .of-visit .of-sm{grid-template-columns:repeat(3,calc(2 * var(--tcol) + var(--grid-gap)))}
+}

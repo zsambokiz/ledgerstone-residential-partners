@@ -338,3 +338,4 @@ state; this log holds the history.
 - 27 Nov 2026 (Zoltan, canvas comment): phone, Offering rent figures two per row (columns 1-2 and 3-4, third on a second row). Figure lines in a row line up at the top.
 - 27 Nov 2026 (Zoltan, canvas comment): phone, Track record page figures: each a left-aligned block centred in its 2 columns.
 - 27 Nov 2026 (Zoltan, canvas comment): phone, Track record page figures: lines centred too, as the Investor guide hero figures.
+- 27 Nov 2026 (Zoltan, canvas comment): tablet, Team office values (Founded, Offices, Reply time) in one row, 2 columns each on columns 1-6.
