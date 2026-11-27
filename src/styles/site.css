@@ -1741,3 +1741,8 @@ body{overflow-x:clip}
   .g12 .op-rent>.oc-fig{display:grid;grid-template-columns:minmax(0,max-content);justify-content:center;width:calc(2 * var(--pcol) + var(--space-4))}
   .g12 .op-rent .br-ph{display:inline}
 }
+/* Phone, Offering (and other page hero) figures and the rent figures: lines centred like the Home track record figures,
+   which are the reference (Zoltan, 27 Nov) */
+@media (max-width:600px){
+  .g12 .of-big3>.oc-fig,.g12 .op-rent>.oc-fig{text-align:center}
+}
