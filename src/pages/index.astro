@@ -129,8 +129,8 @@ const testimonials = [
           ))}
         </div>
         <div class="ts-dots" role="group" aria-label="Testimonial pages">
-          {[0, 1, 2].map((i) => (
-            <button type="button" class:list={['ts-dot', { 'ts-on': i === 0 }]} aria-label={`Page ${i + 1}`} data-ts-dot={i}></button>
+          {[0, 1, 2, 3].map((i) => (
+            <button type="button" class:list={['ts-dot', { 'ts-on': i === 0, 'ts-dot-4': i === 3 }]} aria-label={`Page ${i + 1}`} data-ts-dot={i}></button>
           ))}
         </div>
       </div>
@@ -153,18 +153,19 @@ const testimonials = [
 <script>
   // Runs on every page view (page transitions swap the page without a full reload)
   document.addEventListener('astro:page-load', () => {
-    // Testimonials slider: 3 positions. Arrows, dots, left/right keys, mouse or finger drag,
+    // Testimonials slider: 3 positions (4 on tablet and phone, one card per view; the 4th dot shows only there). Arrows, dots, left/right keys, mouse or finger drag,
     // and two-finger touchpad swipes. The same slider on desktop, tablet and phone.
     document.querySelectorAll<HTMLElement>('[data-ts]').forEach((sec) => {
       const track = sec.querySelector<HTMLElement>('[data-ts-track]')!;
       const prev = sec.querySelector<HTMLButtonElement>('[data-ts-prev]')!;
       const next = sec.querySelector<HTMLButtonElement>('[data-ts-next]')!;
       const dots = [...sec.querySelectorAll<HTMLButtonElement>('[data-ts-dot]')];
-      const last = 2;
+      let last = 2;
       let i = 0;
       const go = (n: number) => {
+        last = dots.filter((d) => getComputedStyle(d).display !== 'none').length - 1;
         i = Math.max(0, Math.min(last, n));
-        track.classList.remove('ts-i1', 'ts-i2');
+        track.classList.remove('ts-i1', 'ts-i2', 'ts-i3');
         if (i) track.classList.add(`ts-i${i}`);
         prev.classList.toggle('ts-off', i === 0);
         next.classList.toggle('ts-off', i === last);
@@ -176,6 +177,8 @@ const testimonials = [
       prev.addEventListener('click', () => go(i - 1));
       next.addEventListener('click', () => go(i + 1));
       dots.forEach((d, k) => d.addEventListener('click', () => go(k)));
+      window.addEventListener('resize', () => go(i));
+      go(0);
 
       // Keyboard: left and right arrows while the slider has focus
       sec.addEventListener('keydown', (e) => {
@@ -211,7 +214,9 @@ const testimonials = [
       };
       track.addEventListener('pointerup', end);
       track.addEventListener('pointercancel', end);
-      track.addEventListener('lostpointercapture', end);
+      // A finger is captured by the card under it first; moving the capture to the track fires
+      // lostpointercapture on that card, which must not end the drag.
+      track.addEventListener('lostpointercapture', (e) => { if (e.target === track) end(); });
 
       // Two-finger sideways swipe on a touchpad
       let acc = 0, locked = false;

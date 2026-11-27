@@ -342,3 +342,4 @@ state; this log holds the history.
 - 27 Nov 2026 (Zoltan, canvas comment): phone, Team office values: label, value and note centred in each 2-column cell.
 - 27 Nov 2026 (Zoltan, canvas comment): phone, page hero small print under the figures centred (Hawthorne, Offering, Guide).
 - 27 Nov 2026 (Zoltan, canvas comment): phone, Home Cedar Row figures: lines centred too (like the other figure rows).
+- 27 Nov 2026 (Zoltan, canvas comment 'check how this slider works on mobile'): stories slider on tablet and phone gets a 4th position and dot (one card per view, so the 4th card was never fully shown); finger swipe fixed (it did nothing on touch screens). Desktop keeps 3.

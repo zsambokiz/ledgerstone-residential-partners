@@ -450,6 +450,7 @@ a{color:var(--link)}a:hover{color:var(--link-hover)}
 .ts-dots{display:flex;gap:var(--space-2);margin-top:var(--space-8)}
 .ts-dot{width:40px;height:4px;border:0;padding:0;background:var(--line-strong);cursor:pointer;transition:background .2s}
 .ts-dot.ts-on{background:var(--bg-dark)}
+.ts-dot-4{display:none}
 @media (max-width:1000px){
   .ts-head{align-items:flex-start;flex-direction:column;gap:var(--space-6)}
 }
@@ -1431,6 +1432,8 @@ body{overflow-x:clip}
   .g12 .ts-track{transform:translateX(calc(var(--ts-x, 0px) + var(--ts-drag, 0px)))!important}
   .g12 .ts-track.ts-i1{--ts-x:calc(-6 * (var(--tcol) + var(--grid-gap)))}
   .g12 .ts-track.ts-i2{--ts-x:calc(-12 * (var(--tcol) + var(--grid-gap)))}
+  .g12 .ts-track.ts-i3{--ts-x:calc(-18 * (var(--tcol) + var(--grid-gap)))}
+  .g12 .ts-dot-4{display:block}
   .g12 .ts-dots{display:flex;justify-content:center}
   /* Investor stories: prev/next buttons on tablet too, right of the heading, bottoms aligned as on desktop (Zoltan, 27 Nov) */
   .g12 .ts-head{flex-direction:row;align-items:flex-end}
@@ -1677,6 +1680,8 @@ body{overflow-x:clip}
   .g12 .ts-track{overflow-x:visible;scroll-snap-type:none;touch-action:pan-y;gap:var(--space-4);transform:translateX(calc(var(--ts-x, 0px) + var(--ts-drag, 0px)))!important}
   .g12 .ts-track.ts-i1{--ts-x:calc(-3 * (var(--pcol) + var(--space-4)))}
   .g12 .ts-track.ts-i2{--ts-x:calc(-6 * (var(--pcol) + var(--space-4)))}
+  .g12 .ts-track.ts-i3{--ts-x:calc(-9 * (var(--pcol) + var(--space-4)))}
+  .g12 .ts-dot-4{display:block}
   .g12 .ts-dots{display:flex;justify-content:center;margin-top:var(--space-7)}
   .g12 .ts-card{flex:0 0 calc(3 * var(--pcol) + 2 * var(--space-4))}
   .g12 .of-photo{clip-path:polygon(calc(2 * (var(--pcol) + var(--space-4))) 0,100% 0,100% 100%,calc(var(--pcol) + var(--space-4)) 100%,calc(var(--pcol) + var(--space-4)) 90%,0 90%,0 30%,calc(var(--pcol) + var(--space-4)) 30%,calc(var(--pcol) + var(--space-4)) 14%,calc(2 * (var(--pcol) + var(--space-4))) 14%)}
