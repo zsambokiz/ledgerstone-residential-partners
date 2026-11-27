@@ -339,3 +339,4 @@ state; this log holds the history.
 - 27 Nov 2026 (Zoltan, canvas comment): phone, Track record page figures: each a left-aligned block centred in its 2 columns.
 - 27 Nov 2026 (Zoltan, canvas comment): phone, Track record page figures: lines centred too, as the Investor guide hero figures.
 - 27 Nov 2026 (Zoltan, canvas comment): tablet, Team office values (Founded, Offices, Reply time) in one row, 2 columns each on columns 1-6.
+- 27 Nov 2026 (Zoltan, canvas comment): phone, Team office values: label, value and note centred in each 2-column cell.

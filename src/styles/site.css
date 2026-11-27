@@ -1757,3 +1757,7 @@ body{overflow-x:clip}
 @media (min-width:601px) and (max-width:1024px){
   .g12 .of-visit .of-sm{grid-template-columns:repeat(3,calc(2 * var(--tcol) + var(--grid-gap)))}
 }
+/* Phone, Team office values (Founded, Offices, Reply time): label, value and note centred in each cell (Zoltan, 27 Nov) */
+@media (max-width:600px){
+  .g12 .of-visit .of-sm>div{text-align:center;padding-left:0;padding-right:0}
+}
