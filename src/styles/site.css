@@ -1729,3 +1729,9 @@ body{overflow-x:clip}
 @media (max-width:600px){
   .g12 .of-big3>.oc-fig{display:grid;grid-template-columns:minmax(0,max-content);justify-content:center}
 }
+/* Long hero figure notes carry a phone-only line break (StatFigure), so on phone each figure block stays narrower than
+   its 2 columns and can sit centred like the others (Zoltan, 27 Nov) */
+.br-ph{display:none}
+@media (max-width:600px){
+  .g12 .of-big3 .br-ph{display:inline}
+}

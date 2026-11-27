@@ -13,9 +13,16 @@ interface Props {
   note?: string;
 }
 const { variant = 'ledger', value, label, note } = Astro.props;
+// Long notes (26+ characters) get a phone-only line break at the space nearest the middle, so on phone each
+// hero figure block stays narrower than its 2 columns and can sit centred (Zoltan, 27 Nov). Words are unchanged.
+const cut = note && note.length >= 26
+  ? [...note].reduce((best, c, i) => (c === ' ' && Math.abs(i - note.length / 2) < Math.abs(best - note.length / 2) ? i : best), -1)
+  : -1;
+const noteA = cut > 0 ? note!.slice(0, cut + 1) : note;
+const noteB = cut > 0 ? note!.slice(cut + 1) : '';
 ---
 {variant === 'ledger' && (
-  <div class="oc-fig"><b>{label}</b><span class="oc-fig-v">{value}</span>{note && <span class="oc-fig-n">{note}</span>}</div>
+  <div class="oc-fig"><b>{label}</b><span class="oc-fig-v">{value}</span>{note && <span class="oc-fig-n">{noteA}{noteB && <><br class="br-ph" />{noteB}</>}</span>}</div>
 )}
 {variant === 'track' && (
   <div class="tr-fig"><span class="tr-num">{value}</span><span class="tr-label">{label}</span></div>
