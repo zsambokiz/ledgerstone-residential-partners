@@ -2,7 +2,7 @@
 /**
  * SiteNav: the canvas component "SiteNav" (Components column).
  * Wordmark, main navigation with the "Invest" dropdown, the "Book an intro call"
- * button, and a Menu toggle under 900px. Styles: .v3-* in site.css.
+ * button, and a menu toggle under 900px (burger icon, turns into an X when open). Styles: .v3-* in site.css.
  *
  * current   which page is open: highlights Invest (offering, how) or Team.
  * bookOpens id of a <dialog> the CTA opens (the homepage booking modal).
@@ -44,7 +44,7 @@ const investCurrent = current === 'offering' || current === 'how';
       </ul>
     </nav>
     <a href="/book" class="v3-cta nav-cta" data-open={bookOpens} aria-current={current === 'book' ? 'page' : undefined}>Book an intro call</a>
-    <button class="v3-menubtn" type="button" aria-expanded="false" aria-controls="main-nav" data-menu-btn>Menu</button>
+    <button class="v3-menubtn" type="button" aria-expanded="false" aria-controls="main-nav" aria-label="Open menu" data-menu-btn><span class="v3-burger" aria-hidden="true"></span></button>
   </div>
 </header>
 
@@ -68,7 +68,7 @@ const investCurrent = current === 'offering' || current === 'how';
         bar.classList.toggle('v3-bar-open', open);
         document.documentElement.classList.toggle('nav-locked', open);
         menuBtn?.setAttribute('aria-expanded', String(open));
-        if (menuBtn) menuBtn.textContent = open ? 'Close' : 'Menu';
+        menuBtn?.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
       };
 
       ddBtn?.addEventListener('click', (e) => {

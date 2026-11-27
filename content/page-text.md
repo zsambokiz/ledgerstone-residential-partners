@@ -28,7 +28,7 @@ Last synced with the code: 26 Nov 2026 (Guide, Track record and Hawthorne Flats 
 - Track record
 - Team
 - Button: Book an intro call
-- Mobile toggle: Menu / Close
+- Menu toggle (tablet and phone): a burger icon, no visible word; screen readers hear "Open menu" / "Close menu"
 - On phones (600px and under) the Book an intro call button moves into the menu as its last item, same words.
 
 ### Footer (full)
@@ -295,6 +295,7 @@ Table: **Growth class: paid at the end**
 - Side label: Two ways to invest
 - H2: Income or Growth: same building, different timing
 - Intro: Both classes own the same share of Cedar Row. Income pays you every quarter. Growth pays nothing until the sale, then takes a larger share of the profit.
+- Phone tabs (600px and under, one class shown at a time): Class A · Income / Class B · Growth (group name for screen readers: Show a class)
 
 | | Class A · Income | Class B · Growth |
 |---|---|---|
@@ -703,3 +704,4 @@ See "CTA box", Deal summary.
 - 26 Nov 2026 (Zoltan approved the canvas): Investor guide, Track record and the Hawthorne Flats case study get their full copy (replacing the "coming soon" shells). Track record is linked from the nav, footer and Home; the Guide is not linked from any menu yet. CTA box gets a fourth version, Guide.
 - 26 Nov 2026 (Zoltan): the footer's big name stays the one word "Ledgerstone", now in the wordmark G style. A landing page is planned (canvas base frame only, no copy yet).
 - 26 Nov 2026 (Zoltan): Home, Current offering: removed "Figures as at 26 November 2026" under the Cedar Row photo.
+- 27 Nov 2026 (Zoltan, tablet and phone boards): menu button is now a burger icon ("Open menu" / "Close menu" for screen readers); phone tabs on the Income vs Growth table (Class A · Income / Class B · Growth). No other words changed.

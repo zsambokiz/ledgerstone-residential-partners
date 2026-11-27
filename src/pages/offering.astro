@@ -16,10 +16,10 @@ import DataTable from '../components/DataTable.astro';
 // Tables (DataTable). A string cell is a right-aligned figure.
 const timeline = [
   { h: 'Jan 2027', when: true, cells: [{ v: 'Close', sub: 'Buy for $31.4M with a 7-year fixed-rate loan.' }] },
-  { h: 'Months 1–30', when: true, cells: [{ v: 'Renovate', sub: '140 kitchens and bathrooms, about five a month, as leases end.' }] },
-  { h: 'Months 6–36', when: true, cells: [{ v: 'Re-let', sub: 'Renovated homes let at the street rent of about $1,690.' }] },
+  { h: 'Months 1\u2060–\u206030', when: true, cells: [{ v: 'Renovate', sub: '140 kitchens and bathrooms, about five a month, as leases end.' }] },
+  { h: 'Months 6\u2060–\u206036', when: true, cells: [{ v: 'Re-let', sub: 'Renovated homes let at the street rent of about $1,690.' }] },
   { h: 'Year 3', when: true, cells: [{ v: 'Refinance, if values allow', sub: "Return part of investors' capital early. Not counted in the projections." }] },
-  { h: 'Years 5–7', when: true, cells: [{ v: 'Sell', sub: 'Or refinance and keep paying distributions. Investors are told a year ahead.' }] },
+  { h: 'Years 5\u2060–\u20607', when: true, cells: [{ v: 'Sell', sub: 'Or refinance and keep paying distributions. Investors are told a year ahead.' }] },
 ];
 const paidFor = [
   { h: 'Bank loan', sub: 'Fannie Mae, 7 years fixed at 5.6%, 67% of the total', cells: ['$25.00M'] },
@@ -44,7 +44,7 @@ const cases = [
 ];
 const incomeClass = [
   { h: 'Preferred return', cells: ['8% a year'] },
-  { h: 'Paid', cells: ['Quarterly, from Q1 2027'] },
+  { h: 'Paid', cells: ['Quarterly, from Q1\u00a02027'] },
   { h: 'Per $100,000', cells: ['$2,000 a quarter'] },
   { h: 'Projected IRR', cells: ['10–11%'] },
 ];
@@ -110,8 +110,8 @@ const rows = [
         <SectionHeading title="What we project, <em>and what could go wrong</em>" intro="Three cases from the deal model, for the whole deal before the class split. The base case is what we underwrite to. The downside is a real risk, not a formality: it is roughly what happened at Mill Creek." />
         <DataTable variant="wide" size="lt-wide lt-cases" head={['', 'Downside', { v: 'Base case', cls: 'num base' }, 'Upside']} rows={cases} />
         <div class="op-grid">
-          <DataTable caption="Income class: cash while you wait" rows={incomeClass} />
-          <DataTable caption="Growth class: paid at the end" rows={growthClass} />
+          <DataTable caption="Income class: cash while you wait" rows={incomeClass} size="lt-class" />
+          <DataTable caption="Growth class: paid at the end" rows={growthClass} size="lt-class" />
         </div>
         <p class="oc-note">Projections from the Cedar Row deal model (Excel, in the offering documents). Projected figures are not guaranteed. Past performance does not guarantee future results.</p>
       </div>
@@ -137,7 +137,12 @@ const rows = [
       <span class="sec-label">Two ways to invest</span>
       <div class="v3-wrap">
         <SectionHeading title="Income or Growth: same building, different timing" intro="Both classes own the same share of Cedar Row. Income pays you every quarter. Growth pays nothing until the sale, then takes a larger share of the profit." />
-        <div class="oc-table-wrap">
+        <!-- Phones: a two-tab switcher shows one class at a time next to the row titles (hidden from 601px up) -->
+        <div class="cmp-tabs" role="radiogroup" aria-label="Show a class">
+          <label><input type="radio" name="cmp-class" value="a" checked /><span>Class A · Income</span></label>
+          <label><input type="radio" name="cmp-class" value="b" /><span>Class B · Growth</span></label>
+        </div>
+        <div class="oc-table-wrap cmp-wrap">
           <table class="oc-table lt-compare">
             <thead>
               <tr>

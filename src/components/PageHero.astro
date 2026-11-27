@@ -45,7 +45,7 @@ import StatFigure from './StatFigure.astro';
 <section class="oc-sec oc-first">
   <span class="sec-label">{label}</span>
   <div class="v3-wrap">
-    <div class:list={['dt-head', { 'gd-head': variant === 'guide' }]}>
+    <div class:list={['dt-head', { 'gd-head': variant === 'guide', 'dt-offering': variant === 'offering' }]}>
       {variant === 'offering' && (
         <>
           <div class="oc-headcopy">
@@ -66,6 +66,7 @@ import StatFigure from './StatFigure.astro';
           <div class="gd-cover-wrap">
             <div class="gd-cover" role="img" aria-label="Cover of the guide: How we invest, an honest guide">
               <span class="wm wm-on-dark" aria-hidden="true"><span class="n">Ledgerstone</span><span class="rule"></span><span class="stack"><span class="cap">Residential</span><span class="cap">Partners</span></span></span>
+              <span class="gd-cover-img" aria-hidden="true"></span>
               <p class="gd-cover-t">How we invest: <em>an honest guide</em></p>
               <div class="gd-cover-m"><span>Daniel Reyes and Elena Marsh</span><span>Edition 2026</span></div>
             </div>

@@ -60,7 +60,7 @@ const beforeAfter = [
         <span class="sec-label">Before and after</span>
         <div class="v3-wrap">
           <SectionHeading title="Before and after, <em>in numbers</em>" />
-          <DataTable variant="wide" size="lt-before" head={['', 'When we bought, 2017', 'When we sold, 2022', 'Change']} rows={beforeAfter.map(([t, a, b, c]) => ({ h: t, cells: [a, b, c] }))} />
+          <DataTable variant="wide" size="lt-before lt-ba" head={['', 'When we bought, 2017', 'When we sold, 2022', 'Change']} rows={beforeAfter.map(([t, a, b, c]) => ({ h: t, cells: [a, b, c] }))} />
           <div class="cs-pair">
             <figure><div class="cs-ph cs-before cs-hawthorne" role="img" aria-label="Hawthorne Flats before the renovation"></div><figcaption><b>Before</b> · 2017, at purchase</figcaption></figure>
             <figure><div class="cs-ph cs-hawthorne" role="img" aria-label="Hawthorne Flats after the renovation"></div><figcaption><b>After</b> · 2022, at sale</figcaption></figure>

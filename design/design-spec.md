@@ -102,15 +102,33 @@ Ten values. Every gap, padding and margin uses one of them.
 Layout: `--gutter` (16 → 48px page side margin), `--section-y` (72 → 144px section top and bottom),
 `--content-max` 1320px. `--page-max` 90rem (1440px): edge images stop there on wider screens; `--bleed` is the distance from the content edge to that page edge. Grid: 12 columns desktop, 8 tablet (≤1024px), 4 phone (≤600px), gutter `--space-5`.
 
-**Layout grid (desktop, 1025px and up), from 27 Nov 2026.** Every page sits on 12 columns: gutter `--grid-gap` (24px), the 1288px content box, 76px page margins at 1440 (one column = 85.33px there). `<body>` carries `.g12`; the rules are section 6 of site.css. Tablet and phone keep their own layouts.
+**Layout grid (desktop, 1025px and up), from 27 Nov 2026.** Every page sits on 12 columns: gutter `--grid-gap` (24px), the 1288px content box, 76px page margins at 1440 (one column = 85.33px there). `<body>` carries `.g12`; the rules are section 6 of site.css. Tablet and phone have their own grids (below).
 - Every width is whole columns plus the gutters between them: n × `--col` + (n − 1) × `--grid-gap`. Never a free px width.
 - `--btn-h` (one button height) measures vertical steps in the photo cuts; `--bleed` (the page margin) is the size of edge notches.
 - Buttons are at least 2 columns wide, label centred.
 - Two-column heads: heading 1–6, text 7–12. Text + content: 1–5, content 7–12. Halves 1–6 | 7–12. Thirds span 4, quarters span 3. Section headings and intros up to 6 columns.
 - Home hero and Cedar Row: copy 6 columns, caption and key facts 3, photo from column 3. Team hero: photo 9 columns + margin, H1 on 7–12, caption on 10–12. Office photo 9 columns + margin from column 4.
-- Track record figures: label 2, heading 6, lead 6, figures row 10 columns (2–11). Testimonial cards 4 columns with one empty column between. Past deals lead on 8–12. Partners story: 1–4, 5–8, 9–12. Quote card: photo 1–6, cuts 1 column wide. Closing box 2–11.
+- Track record figures: label 2, heading 6, lead 6, figures row 10 columns (2–11). Testimonial cards 5 columns, one gutter between, the third card peeks in on 11–12. Past deals lead on 8–12. Partners story: 1–4, 5–8, 9–12. Quote card: photo 1–6, cuts 1 column wide. Closing box 2–11.
 - Book: head title 1–7, text 8–12; rows label 1–4, content 5–12; people cards 3 | 3 | 2; day cards 2 columns, 4 a row; fields 4 columns, full-width fields 8.
 - Tables: Amount raised Class 1–4, figures 2 columns each. Projected returns full width: labels within 1–3, Downside 7–8, Base case 9–10 (mint panel exactly those columns), Upside 11–12. Income vs Growth: labels 1–3, Income 4–7, Growth 8–11. Track record tables: six 2-column blocks (Sold deals show one "Held" column, e.g. 2017–2022).
+
+**Tablet grid (601–1024px), from 27 Nov 2026.** 8 columns, 24px gutter (`--grid-gap`), 16px page margins (one column = 79.25px at 834). `--tcol` is one tablet column; rules are in site.css section 7. Most layouts below apply up to 900px; buttons are 2 columns minimum (3 when the label doesn't fit) up to 1024px.
+- Home hero: H1 6 columns, caption max 3; the photo starts level with the button, its top-left cut 3 columns + 3 gutters wide; bottom-left notch 1 column square, bottom-right notch 1 column + margin. Cedar Row: facts 2 columns, staircase on columns 4 and 2, plan heading and text 5 columns.
+- How it works steps: number column 1, title and text from column 2. Investor stories: cards 6 columns, the next one peeks on 7–8, dots centred.
+- Past deals: heading 1–4, lead 6–8; photos 6 columns + bleed (A 1–6, B 3–8), units box 4 columns (A 5–8, B 1–4), cuts 1 column; name and text 1–4, numbers 5–8.
+- Partners: heading 5 columns; photo 7 columns (Daniel 1–7, Elena 2–8) with a 1-column square cut at the outer top corner; text box 7 columns, offset the other way. Closing CTA box: top-right staircase on the column 7 and 8 lines, steps 1 column tall; bottom-left notch 1 column.
+- Page hero: copy 1–4, photo 5–8 with a top-left cut 1 column + gutter. Offering: photo 4–8 (5 columns), level with the lead paragraph. Guide: cover on 5–8.
+- Offering: figures 2 columns each (four a row), rent figures 2 each, section heading and intro 6 columns, timeline date 2 columns + gutter. Tables: Projected returns label and each case 2 columns; Amount raised Class 2, the four figures share 6; Income vs Growth title 2, each class 3.
+- Team: heading block first, then the photo (top-right cut 2 columns, bottom-right notch 1 column); office value cards 3 columns, two a row; legal details label 3, value 5. Book: people cards 3 | 3 | 2, days 2 columns, four a row.
+- Track record tables: Property 2, Held/Bought 2, the rest 1 column each; How we calculate heading and text 4 columns; The words we use term 2, text 6. Hawthorne before/after: 2 columns each. Guide: Good to read with label 2 columns; sample pages 5 columns each; reader quote photo 6 columns, top-left step 1 column, quote box 2–8.
+
+**Phone grid (600px and under), from 27 Nov 2026.** 4 columns, 16px gutter (`--space-4`), 16px page margins (one column = 77.5px at 390). `--pcol` is one phone column; site.css section 7.
+- Buttons 2 columns minimum with 16px side padding; labels that don't fit go 3 columns.
+- Home hero: top-left cut 2 columns + gutter, bottom-left notch 1 column, bottom-right 1 column + margin; caption full width. Cedar Row: same staircase as tablet; plan text max 4 columns. Investor stories: swipe row to the screen edge, cards 3 columns.
+- Past deals units box 3 columns (2–4). Partners: photos full width with the 1-column corner cut; facts as a list (figure left, label right). Closing CTA box: the tablet staircase at half size.
+- Offering: hero photo cut 1 column + gutter; figures 2 columns each; timeline date 1 column + gutter; Income/Growth class tables label 2, value 2; Amount raised 6 columns wide (scrolls), Class 2, figures 1. Income vs Growth: two tabs (Class A · Income, Class B · Growth) show one class next to the row titles, 2 + 2 columns.
+- Team: office value cards 2 columns each; Book: days 2 columns, two a row. Track record tables 8 columns wide, scrolling under a sticky Property column (2 columns), Held/Bought from column 3. Guide: Good to read with label 1 column + gutter; sample pages 3 columns; reader quote box 2–4, photo step 1 column.
+
 Proximity rule: things that belong together sit close; the next step gets a bigger gap.
 
 ## 4. Shapes
@@ -199,7 +217,8 @@ unsupported or with reduced motion. A section holding a label clips with `overfl
   (Income `--accent`, Growth `--panel`, what is left `--panel-quiet`) with a key below.
 - Ledger table (`.lt`, Offering page): caption above with a 2px ink rule, rows with `--line-strong` rules, figures
   right-aligned and tabular, a muted second line (`.sub`) under a row label, totals in a footer row with a 2px rule on top,
-  dates in forest. Wide tables (`.lt-wide`, 600px minimum) scroll sideways inside `.oc-table-wrap` on phones.
+  dates in forest. Wide tables (`.lt-wide`, 600px minimum) scroll sideways inside `.oc-table-wrap` on phones. Date ranges in
+  table labels never break (word joiners around the dash), and "Q1 2027" keeps a non-breaking space.
   The base case column is tinted `--panel`. Two tables side by side in `.op-grid`, one column at 1024px and under.
 - Rent figures (`.op-rent`): three ledger StatFigures in a row.
 - Every figure is the `StatFigure` component and every ledger table is `DataTable`.
@@ -283,3 +302,4 @@ state; this log holds the history.
 - 26 Nov 2026 (Zoltan): Home Cedar Row: the heading, place line and facts (186 units · Built 1998 …) share one wrapper (`.of-intro`). The facts follow the place line after a `--space-9` top spacer instead of sitting at a fixed 380px, so on small laptops and tablet they stay with the heading and clear of the photo's step. Phone layout unchanged.
 - 27 Nov 2026 (Zoltan picked it after a side-by-side trial on the canvas): the 12-column layout grid is the standard for every page and every new design. All desktop widths are whole columns + gutters; buttons at least 2 columns; per-section spans in section 3. Track record Sold table: Bought and Sold merged into one "Held" column so every column is 2 grid columns. Pages at 390 and 1024 are unchanged.
 - 27 Nov 2026 (Zoltan, from the canvas Nav boards): the tablet and phone menu opens full screen (100vh) and locks the page scroll; wordmark, Book button and Close stay on top. Invest dropdown: no top or bottom padding in the box, and its links get no underline on hover, only the fill.
+- 27 Nov 2026 (Zoltan reviewed the canvas Tab-* and Ph-* boards): tablet 8-column and phone 4-column grids built into the site (section 3, site.css section 7). Nav on tablet and phone: Book button and a 40px burger button that turns into an X, menu fades in and out in 0.2s. Phone Income vs Growth table becomes a two-tab switcher. Guide cover gets a property photo with a small box cut (all sizes). Desktop testimonials: cards 5 columns, one gutter apart, third card peeks in. Desktop pages otherwise pixel-identical.

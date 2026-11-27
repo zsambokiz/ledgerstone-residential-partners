@@ -228,12 +228,13 @@ a{color:var(--link)}a:hover{color:var(--link-hover)}
 .v3-light .v3-figs>div+div{border-left:1px solid var(--line)}
 .v3-figs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--space-5)}
 @media (max-width:900px){
-  .v3-menubtn{display:inline-block}
+  /* Tablet and phone nav buttons (27 Nov): one matched pair, 40px tall, same type; Menu is a burger icon that turns into an X */
+  .v3-cta,.v3-menubtn{box-sizing:border-box;height:calc(var(--space-6) + var(--space-2));display:inline-flex;align-items:center;justify-content:center;font-size:var(--text-label);font-weight:500;line-height:1;border-radius:var(--radius)}
+  .v3-menubtn{width:calc(var(--space-6) + var(--space-2));min-height:0;padding:0}
   .v3-cta{margin-left:auto}
-  .v3-nav{display:none;position:absolute;left:0;right:0;top:100%;background:var(--bg);padding:var(--space-2) var(--space-4) var(--space-4);box-shadow:0 16px 24px -20px color-mix(in srgb, var(--text) 45%, transparent)}
-  .v3-bar-open .v3-nav{display:block}
-  /* Open menu fills the whole screen on tablet and phone (27 Nov 2026) */
-  .v3-bar-open .v3-nav{position:fixed;inset:0;z-index:1;height:100vh;height:100dvh;overflow-y:auto;padding:calc(var(--space-8) + var(--space-3)) var(--space-4) var(--space-7);box-shadow:none;background:var(--bg) var(--grain) 0 0/240px 240px}
+  /* Menu (tablet and phone): covers the whole screen, 100vh, and fades in and out in 0.2s; the wordmark, Book button and Close stay on top */
+  .v3-nav{position:fixed;inset:0;z-index:1;height:100vh;height:100dvh;overflow-y:auto;padding:calc(var(--space-8) + var(--space-3)) var(--space-4) var(--space-7);background:var(--bg) var(--grain) 0 0/240px 240px;visibility:hidden;opacity:0;transition:opacity .2s ease,visibility 0s linear .2s}
+  .v3-bar-open .v3-nav{visibility:visible;opacity:1;transition:opacity .2s ease}
   .v3-bar-open .nav-mark,.v3-bar-open .v3-cta,.v3-bar-open .v3-menubtn{position:relative;z-index:2}
   .v3-navlist{flex-direction:column;align-items:stretch;gap:0}
   .v3-navlist>li{border-top:1px solid var(--line)}
@@ -1116,6 +1117,8 @@ body{overflow-x:clip}
 .gd-cover{position:relative;width:min(100%,24rem);aspect-ratio:3/4;box-sizing:border-box;background:var(--accent);color:var(--text-on-dark);padding:var(--space-7) var(--space-6) var(--space-6) var(--space-7);display:flex;flex-direction:column;justify-content:space-between;box-shadow:var(--space-4) var(--space-5) 0 var(--panel-quiet);transform:rotate(-2deg)}
 .gd-cover::before{content:"";position:absolute;top:0;bottom:0;left:var(--space-4);width:1px;background:color-mix(in srgb, var(--text-on-dark) 30%, transparent)}
 .gd-cover .wm{--wm:.8}
+/* Guide cover: a property photo between the wordmark and the title, with a small box cut (27 Nov) */
+.gd-cover-img{display:block;width:100%;aspect-ratio:4/3;background:url('/images/hero-facade.jpg') center 35% / cover;clip-path:polygon(0 0,calc(100% - var(--space-6)) 0,calc(100% - var(--space-6)) var(--space-4),100% var(--space-4),100% 100%,var(--space-4) 100%,var(--space-4) calc(100% - var(--space-3)),0 calc(100% - var(--space-3)))}
 .gd-cover-t{margin:0;font-family:var(--font-serif);font-weight:300;font-size:var(--text-h3);line-height:1;letter-spacing:-.02em}
 .gd-cover-t em{color:var(--accent-on-dark)}
 .gd-cover-m{display:flex;justify-content:space-between;gap:var(--space-4);border-top:1px solid color-mix(in srgb, var(--text-on-dark) 30%, transparent);padding-top:var(--space-3);font-size:var(--text-label);color:var(--text-on-dark-muted)}
@@ -1220,10 +1223,10 @@ body{overflow-x:clip}
   .g12 .hw-p{width:calc(3 * var(--col) + 2 * var(--grid-gap))}
   /* Testimonials (Happy customers): heading 6 columns */
   .g12 .ts-head>h2{width:calc(6 * var(--col) + 5 * var(--grid-gap));flex:none}
-  /* Testimonial slider: each card 4 columns, one empty column between cards (so every card starts on a column line);
-     each slide moves by one card + one column = 5 columns + 5 gutters */
-  .g12 .ts-track{gap:calc(var(--col) + 2 * var(--grid-gap))}
-  .g12 .ts-card{flex:0 0 calc(4 * var(--col) + 3 * var(--grid-gap))}
+  /* Testimonial slider: each card 5 columns, one gutter between cards, so two cards fill columns 1-10 and the third
+     peeks in on columns 11-12 and the right margin; each slide moves by one card + one gutter = 5 columns + 5 gutters */
+  .g12 .ts-track{gap:var(--grid-gap)}
+  .g12 .ts-card{flex:0 0 calc(5 * var(--col) + 4 * var(--grid-gap))}
   .g12 .ts-i1{transform:translateX(calc(-5 * (var(--col) + var(--grid-gap))))}
   .g12 .ts-dots{justify-content:center}
   .g12 .ts-i2{transform:translateX(calc(-10 * (var(--col) + var(--grid-gap))))}
@@ -1336,3 +1339,317 @@ body{overflow-x:clip}
 }
 /* Page stays put while the full-screen menu is open */
 @media (max-width:900px){html.nav-locked{overflow:hidden}}
+
+/* ==========================================================================
+   7. Tablet (8 columns) and phone (4 columns) grid, 27 Nov 2026
+   Ported from the canvas Tab-* and Ph-* boards Zoltan reviewed. Tablet: 8 columns,
+   24px gutter, 16px margins. Phone: 4 columns, 16px gutter, 16px margins.
+   ========================================================================== */
+/* Compare tabs (Offering, Two ways to invest) exist for phones only */
+@media (min-width:601px){.cmp-tabs{display:none}}
+/* Burger icon in the Menu button: three 1px lines; open, the middle one goes and the outer two turn into an X (0.2s) */
+.v3-burger{position:relative;display:block;width:var(--space-4);height:1px;background:currentColor;transition:background-color .2s}
+.v3-burger::before,.v3-burger::after{content:"";position:absolute;left:0;width:100%;height:1px;background:currentColor;transition:transform .2s ease}
+.v3-burger::before{top:calc(var(--space-1) * -1.5)}
+.v3-burger::after{top:calc(var(--space-1) * 1.5)}
+.v3-menubtn[aria-expanded="true"] .v3-burger{background-color:transparent}
+.v3-menubtn[aria-expanded="true"] .v3-burger::before{transform:translateY(calc(var(--space-1) * 1.5)) rotate(45deg)}
+.v3-menubtn[aria-expanded="true"] .v3-burger::after{transform:translateY(calc(var(--space-1) * -1.5)) rotate(-45deg)}
+@media (prefers-reduced-motion:reduce){.v3-nav,.v3-burger,.v3-burger::before,.v3-burger::after{transition:none!important}}
+
+/* Tablet grid (27 Nov 2026): 8 columns, 24px gutter, 16px margins (834 board: one column = 79.25px).
+   --tcol = one tablet column; spans: n columns = n * --tcol + (n - 1) * --grid-gap */
+@media (min-width:601px) and (max-width:1024px){
+  .g12{--tcol:calc((100vw - 2 * var(--space-4) - 7 * var(--grid-gap)) / 8)}
+  /* Buttons: at least 2 tablet columns wide, label centred */
+  .g12 .btn,.g12 .cta-btn,.g12 .btn-line,.g12 .bp-btn,.g12 .v3-cta,.g12 .btn-min,.g12 .bp-cal a{box-sizing:border-box;min-width:calc(2 * var(--tcol) + var(--grid-gap));text-align:center}
+  /* Buttons whose label does not fit 2 columns are 3 columns wide */
+  .g12 .pd-foot .cta-btn,.g12 .pd-go,.g12 .pd-sec .btn-line,.g12 .bp-done .btn,.g12 .bp-bar .btn,.g12 .dl-btn,.g12 .of-detail a[href="/offering"],.g12 .pt-text .pt-book{box-sizing:border-box;min-width:calc(3 * var(--tcol) + 2 * var(--grid-gap));text-align:center}
+  /* Past deals 'Below its 11% target' flag: 2 columns, label centred */
+  .g12 .pd-text>.pd-flag{box-sizing:border-box;width:calc(2 * var(--tcol) + var(--grid-gap));text-align:center}
+}
+@media (min-width:601px) and (max-width:900px){
+  /* Home hero: H1 6 columns; caption max 3 columns; photo's top-left cut 3 columns + 3 gutters wide (the photo top starts on column 4) */
+  .g12 .v3-hero .ls-caption{width:auto;max-width:calc(3 * var(--tcol) + 2 * var(--grid-gap))}
+  /* The photo starts level with the top of the button; button and caption sit inside the photo's top-left cut (3 columns + 3 gutters wide) */
+  .g12 .v3-hero{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto auto 1fr;align-content:start}
+  .g12 .v3-hero .v3-copy{display:contents}
+  /* The copy wrapper's 32px flex gap no longer applies once it joins the grid: 32px under the H1 and under the button */
+  .g12 .v3-hero .hero-actions,.g12 .v3-hero .ls-caption{margin-top:var(--space-6)}
+  .g12 .v3-hero .v3-copy>h1{grid-row:1;grid-column:1;margin-top:var(--space-7)!important}
+  .g12 .v3-hero .v3-copy>h1+*{grid-row:2;grid-column:1;position:relative;z-index:2;justify-self:start}
+  .g12 .v3-hero .ls-caption{grid-row:3;grid-column:1;position:relative;z-index:2;justify-self:start}
+  .g12 .v3-hero .v3-photos{grid-row:2 / span 3;grid-column:1;margin-top:var(--space-6);align-self:start}
+  .g12 .v3-hero .v3-copy h1{width:calc(6 * var(--tcol) + 5 * var(--grid-gap));max-width:none}
+  /* Bottom-right notch: 1 column + the 16px page margin wide (the photo bleeds into the margin), 30% tall.
+     Bottom-left notch: a square, 1 column wide and 1 column tall */
+  .g12 .v3-ph-main{clip-path:polygon(
+    calc(3 * (var(--tcol) + var(--grid-gap))) 0, 100% 0,
+    100% 70%, calc(100% - var(--tcol) - var(--space-4)) 70%, calc(100% - var(--tcol) - var(--space-4)) 100%,
+    var(--tcol) 100%, var(--tcol) calc(100% - var(--tcol)), 0 calc(100% - var(--tcol)),
+    0 22%, calc(3 * (var(--tcol) + var(--grid-gap))) 22%)}
+  /* Cedar Row: facts max 2 columns; photo's top-left staircase on column lines like the hero (top starts on column 4, the step on column 2) */
+  .g12 .of-facts-top{max-width:calc(2 * var(--tcol) + var(--grid-gap))}
+  /* Photo starts level with the subheading (Raleigh, North Carolina); subheading and facts sit inside its top-left cut */
+  .g12 .of-stage{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto auto 1fr;align-content:start}
+  .g12 .of-head{display:contents}
+  .g12 .of-head>h2{grid-row:1;grid-column:1}
+  .g12 .of-head>p{grid-row:2;grid-column:1;position:relative;z-index:2;justify-self:start}
+  .g12 .of-facts-top{grid-row:3;grid-column:1;position:relative;top:auto;z-index:2;justify-self:start}
+  .g12 .of-photo{grid-row:2 / span 3;grid-column:1;margin-top:var(--space-4);align-self:start}
+  /* Cedar Row "The plan, in three sentences": heading and paragraph 5 columns (the paragraph's desktop width and height are set on the board) */
+  .g12 .of-detail .of-plan-h,.g12 .of-detail .of-plan-p{width:calc(5 * var(--tcol) + 4 * var(--grid-gap))!important;max-width:none!important;height:auto!important}
+  /* How it works steps: the number takes column 1, the step title and its paragraph both start on column 2 */
+  .g12 .hw-t{gap:0}
+  .g12 .hw-n{width:calc(var(--tcol) + var(--grid-gap))}
+  .g12 .hw-p{margin-left:calc(var(--tcol) + var(--grid-gap))}
+  /* Investor stories: the desktop slider on tablet too. Cards 6 columns with one gutter between them, so the next card
+     peeks in on columns 7-8 and the margin; each slide moves one card + one gutter; dots shown and centred, swipe/drag as on desktop */
+  .g12 .ts-track{overflow-x:visible;scroll-snap-type:none;touch-action:pan-y;gap:var(--grid-gap)}
+  .g12 .ts-card{flex:0 0 calc(6 * var(--tcol) + 5 * var(--grid-gap))}
+  .g12 .ts-track.ts-i1{transform:translateX(calc(-6 * (var(--tcol) + var(--grid-gap))))!important}
+  .g12 .ts-track.ts-i2{transform:translateX(calc(-12 * (var(--tcol) + var(--grid-gap))))!important}
+  .g12 .ts-dots{display:flex;justify-content:center}
+  /* Past deals head on the 8 tablet columns: heading 4 columns (1-4), lead paragraph 3 columns (6-8), bottoms aligned */
+  .g12 .pd-head{grid-template-columns:repeat(8,minmax(0,1fr));gap:var(--grid-gap)}
+  .g12 .pd-head>h2{grid-column:1 / 5;max-width:none!important}
+  .g12 .pd-head>p.pd-lead{grid-column:6 / 9;width:auto;max-width:none}
+  /* Past deals on the 8 tablet columns. Photos 6 columns + the bleed into the page margin (deal A columns 1-6, deal B 3-8);
+     the units box 4 columns, overlapping the photo by 2 (A on 5-8, B on 1-4); below it name, place and paragraph on 1-4, numbers on 5-8 */
+  .g12 .pd-deal{grid-template-columns:repeat(8,minmax(0,1fr));column-gap:var(--grid-gap)}
+  .g12 .pd-a .pd-photo{grid-column:1 / 7}
+  .g12 .pd-b .pd-photo{grid-column:3 / 9}
+  .g12 .pd-a .pd-panel{grid-column:5 / 9}
+  .g12 .pd-b .pd-panel{grid-column:1 / 5}
+  .g12 .pd-a .pd-text,.g12 .pd-b .pd-text{grid-column:1 / 9;grid-template-columns:repeat(8,minmax(0,1fr));column-gap:var(--grid-gap)}
+  .g12 .pd-text>*{grid-column:1 / 5}
+  .g12 .pd-text>.pd-figs,.g12 .pd-text>.pd-flag,.g12 .pd-text>.pd-story,.g12 .pd-text>.pd-go{grid-column:5 / 9}
+  .g12 .pd-figs{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .g12 .pd-desc{max-width:none}
+  /* Photo cuts in column units. A: bottom-left notch = margin + 1 column wide (the bottom edge starts on column 2), 1 column tall.
+     B: top-right staircase, steps on the column 8 and column 7 lines, each 1 column tall */
+  .g12 .pd-a .pd-photo{clip-path:polygon(0 0,100% 0,100% 100%,calc(var(--space-4) + var(--tcol)) 100%,calc(var(--space-4) + var(--tcol)) calc(100% - var(--tcol)),0 calc(100% - var(--tcol)))}
+  .g12 .pd-b .pd-photo{clip-path:polygon(0 0,calc(100% - var(--space-4) - 2 * var(--tcol) - var(--grid-gap)) 0,calc(100% - var(--space-4) - 2 * var(--tcol) - var(--grid-gap)) var(--tcol),calc(100% - var(--space-4) - var(--tcol)) var(--tcol),calc(100% - var(--space-4) - var(--tcol)) calc(2 * var(--tcol)),100% calc(2 * var(--tcol)),100% 100%,0 100%)}
+  /* Two partners: heading 5 columns; photo 7 columns (Daniel 1-7, Elena 2-8); text box 7 columns, offset one column
+     the other way (Daniel 2-8, Elena 1-7); a small 1-column square cut at the top outer corner of each photo */
+  .g12 .pt-head>:nth-child(1) h2{width:calc(5 * var(--tcol) + 4 * var(--grid-gap));max-width:none!important}
+  .g12 .pt-row .pt-photo{width:calc(7 * var(--tcol) + 6 * var(--grid-gap));margin:0;justify-self:start}
+  .g12 .pt-r .pt-photo{margin-left:calc(var(--tcol) + var(--grid-gap))}
+  .g12 .pt-l .pt-text{margin:calc(-1 * var(--space-7)) 0 0 calc(var(--tcol) + var(--grid-gap))}
+  .g12 .pt-r .pt-text{margin:calc(-1 * var(--space-7)) calc(var(--tcol) + var(--grid-gap)) 0 0}
+  .g12 .pt-l .pt-photo{clip-path:polygon(0 0,calc(100% - var(--tcol)) 0,calc(100% - var(--tcol)) var(--tcol),100% var(--tcol),100% 100%,0 100%)}
+  .g12 .pt-r .pt-photo{clip-path:polygon(var(--tcol) 0,100% 0,100% 100%,0 100%,0 var(--tcol),var(--tcol) var(--tcol))}
+  /* Closing CTA box (8 columns): top-right staircase on the column lines, the top edge ends on column 7, the step on column 8,
+     each step 1 column tall; bottom-left notch 1 column square */
+  .g12 .cta-box{clip-path:polygon(0 0,calc(100% - 2 * var(--tcol) - var(--grid-gap)) 0,calc(100% - 2 * var(--tcol) - var(--grid-gap)) var(--tcol),calc(100% - var(--tcol)) var(--tcol),calc(100% - var(--tcol)) calc(2 * var(--tcol)),100% calc(2 * var(--tcol)),100% 100%,var(--tcol) 100%,var(--tcol) calc(100% - var(--tcol)),0 calc(100% - var(--tcol)))}
+  /* Page hero (Offering, etc.): copy on columns 1-4, photo 4 columns on 5-8; the photo's top-left cut is 1 column + gutter wide,
+     so its top edge starts on column 6 */
+  .g12 .dt-head{grid-template-columns:repeat(8,minmax(0,1fr));gap:var(--grid-gap)}
+  .g12 .dt-head>:nth-child(1){grid-column:1 / 5}
+  .g12 .dt-head>.dt-photo{grid-column:5 / 9;clip-path:polygon(calc(var(--tcol) + var(--grid-gap)) 0,100% 0,100% 100%,0 100%,0 38%,calc(var(--tcol) + var(--grid-gap)) 38%)}
+  /* Offering hero: the photo's top lines up with the lead paragraph ("Every figure from..."). The copy wrapper's children
+     join the 8-column grid (display:contents drops its fixed desktop height) and the photo starts on the lead's row */
+  .g12 .dt-offering{row-gap:0;align-items:start}
+  .g12 .dt-offering>.oc-headcopy{display:contents}
+  .g12 .dt-offering>.oc-headcopy>*{grid-column:1 / 5}
+  .g12 .dt-offering>.dt-photo{grid-row:3 / span 2;margin-top:var(--space-5)}
+  .g12 .dt-offering>.dt-photo{grid-column:4 / 9}
+  .g12 .dt-offering>.oc-headcopy>:nth-child(n+3){grid-column:1 / 4}
+  /* Offering figures on tablet: each figure 2 columns (four per row); the rent figures too */
+  .g12 .of-big3{grid-template-columns:repeat(4,minmax(0,1fr))!important;column-gap:var(--grid-gap)}
+  .g12 .op-rent{column-gap:var(--grid-gap)}
+  .g12 .op-rent>div{width:calc(2 * var(--tcol) + var(--grid-gap))}
+  /* Section heading and its intro: 6 columns */
+  .g12 .oc-h2,.g12 .oc-intro{width:calc(6 * var(--tcol) + 5 * var(--grid-gap));max-width:none}
+  /* Timeline: the date column is 2 columns + gutter, so the step text starts on column 3 */
+  .g12 .lt th.when{box-sizing:border-box;width:calc(2 * var(--tcol) + 2 * var(--grid-gap))}
+  /* Class A / Class B compare table: title column 2 columns, each class 3 columns (one gutter after title and Class A) */
+  .g12 .lt-compare{table-layout:fixed;width:100%!important;min-width:0!important}
+  .g12 .lt-compare th,.g12 .lt-compare td{box-sizing:border-box}
+  .g12 .lt-compare thead th:nth-child(1){width:calc(2 * (var(--tcol) + var(--grid-gap)))}
+  .g12 .lt-compare thead th:nth-child(2){width:calc(3 * (var(--tcol) + var(--grid-gap)))}
+  .g12 .lt-compare thead th:nth-child(3){width:calc(3 * var(--tcol) + 2 * var(--grid-gap))}
+  .g12 .lt-compare tr>:nth-child(1),.g12 .lt-compare tr>:nth-child(2){padding-right:var(--grid-gap)!important}
+  /* Raised table: Class column 2 columns, the four figure columns share the rest equally */
+  .g12 .lt-raised{table-layout:fixed;width:100%}
+  .g12 .lt-raised th,.g12 .lt-raised td{box-sizing:border-box}
+  .g12 .lt-raised .num{padding-right:0}
+  .g12 .lt-raised thead th:first-child{width:calc(2 * (var(--tcol) + var(--grid-gap)));padding-right:var(--grid-gap)}
+  /* Scenarios table (Downside / Base case / Upside), as on desktop: the label column 2 columns, each case 2 columns
+     (one gutter between them; the Base shading covers exactly its 2 columns) */
+  .g12 .lt-cases{table-layout:fixed}
+  .g12 .lt-cases th,.g12 .lt-cases td{box-sizing:border-box}
+  .g12 .lt-cases thead th:first-child{width:calc(2 * (var(--tcol) + var(--grid-gap)))}
+  .g12 .lt-cases thead th+th{width:calc(2 * (var(--tcol) + var(--grid-gap)))}
+  .g12 .lt-cases thead th:last-child{width:calc(2 * var(--tcol) + var(--grid-gap))}
+  .g12 .lt-cases th:first-child{padding-right:var(--grid-gap)}
+  .g12 .lt-cases .num:not(:last-child){padding-right:var(--grid-gap)}
+  .g12 .lt-cases .base:not(:last-child){background:linear-gradient(to right,var(--panel) calc(100% - var(--grid-gap)),transparent 0);padding-right:calc(var(--grid-gap) + var(--space-4))}
+  /* Office caption: breathing room under the photo */
+  .g12 .of-asat{margin-top:var(--space-4)!important}
+  /* Office value cards (Founded, Offices, Reply time): 3 columns each, two per row on columns 1-3 and 4-6 */
+  .g12 .of-sm{grid-template-columns:repeat(2,calc(3 * var(--tcol) + 2 * var(--grid-gap)));column-gap:var(--grid-gap);width:calc(6 * var(--tcol) + 5 * var(--grid-gap))}
+  .g12 .of-sm>div:nth-child(n){padding-left:0;border-left:0}
+  /* Legal details: label 3 columns, value 5 columns */
+  .g12 .ofc-legal{table-layout:fixed;width:100%}
+  .g12 .ofc-legal th{box-sizing:border-box;width:calc(3 * (var(--tcol) + var(--grid-gap)));padding-right:var(--grid-gap)}
+  /* Book: who-to-talk-to cards 3 / 3 / 2 columns, as on desktop */
+  .g12 .bp-people{grid-template-columns:repeat(8,minmax(0,1fr));column-gap:var(--grid-gap)}
+  .g12 .bp-people>:nth-child(1),.g12 .bp-people>:nth-child(2){grid-column:span 3}
+  .g12 .bp-people>:nth-child(3){grid-column:span 2}
+  /* Book: each day 2 columns, four per row */
+  .g12 .bp-days{grid-template-columns:repeat(4,minmax(0,1fr));column-gap:var(--grid-gap)}
+  /* Track record tables (Sold + Still owned) share one column grid: Property 2, Held/Bought 2, then 1 column each */
+  .g12 .lt-track{table-layout:fixed;width:100%;min-width:0!important}
+  .g12 .lt-track th,.g12 .lt-track td{box-sizing:border-box}
+  .g12 .lt-track thead th{width:calc(var(--tcol) + var(--grid-gap));white-space:normal}
+  .g12 .lt-track thead th:nth-child(-n+2){width:calc(2 * (var(--tcol) + var(--grid-gap)))}
+  .g12 .lt-track thead th:last-child{width:var(--tcol)}
+  .g12 .lt-track th:not(:last-child),.g12 .lt-track td:not(:last-child){padding-right:var(--grid-gap)}
+  .g12 .lt-track th:last-child,.g12 .lt-track td:last-child{padding-right:0}
+  /* Track record, How we calculate: heading, intro and note 4 columns wide */
+  .g12 .fq-grid:has(.lt-words) .fq-head h2,.g12 .fq-grid:has(.lt-words) .fq-head p{width:calc(4 * var(--tcol) + 3 * var(--grid-gap));max-width:none}
+  /* The words we use: term 2 columns, explanation 6 columns */
+  .g12 .lt-words{table-layout:fixed;width:100%}
+  .g12 .lt-words th{box-sizing:border-box;width:calc(2 * (var(--tcol) + var(--grid-gap)));padding-right:var(--grid-gap)}
+  /* Hawthorne before / after: row labels 3 columns, Bought 2, Sold 2, Change 1 */
+  .g12 .lt-ba{table-layout:fixed;width:100%;min-width:0!important}
+  .g12 .lt-ba th,.g12 .lt-ba td{box-sizing:border-box;padding-right:var(--grid-gap)}
+  .g12 .lt-ba thead th{white-space:normal}
+  .g12 .lt-ba thead th{width:calc(2 * (var(--tcol) + var(--grid-gap)))}
+  .g12 .lt-ba thead th:last-child{width:calc(2 * var(--tcol) + var(--grid-gap))}
+  .g12 .lt-ba tr>:last-child{padding-right:0}
+  /* Guide hero: the book cover sits on columns 5-8 */
+  .g12 .dt-head>.gd-cover-wrap{grid-column:5 / 9}
+  /* Guide: Good to read with, label column 2 columns + gutter like the Contents table */
+  .g12 .lt-readwith{table-layout:fixed;width:100%}
+  .g12 .lt-readwith th{box-sizing:border-box;width:calc(2 * (var(--tcol) + var(--grid-gap)));padding-right:var(--grid-gap)}
+  /* Guide: sample pages 5 columns each, one gutter apart */
+  .g12 .gd-pages{grid-auto-columns:calc(5 * var(--tcol) + 4 * var(--grid-gap));column-gap:var(--grid-gap)}
+  /* Guide reader quote: photo 6 columns with 1-column square steps; quote box 7 columns (columns 2-8) */
+  .g12 .hq-photo{width:calc(6 * var(--tcol) + 5 * var(--grid-gap));clip-path:polygon(0 var(--tcol),var(--tcol) var(--tcol),var(--tcol) 0,100% 0,100% 100%,0 100%)}
+  .g12 .hq-quote{margin:calc(-1 * var(--space-8)) 0 0 calc(var(--tcol) + var(--grid-gap))}
+  /* Team hero: heading block first, photo second */
+  .g12 .tm-hero{flex-direction:column}
+  .g12 .tm-copy{padding-top:var(--space-8)}
+  .g12 .tm-copy h1{width:calc(6 * var(--tcol) + 5 * var(--grid-gap));max-width:none}
+  /* Team story heading (How we started): the full 8 columns */
+  .g12 .st-h{max-width:none}
+  /* Team hero photo: top-right cut 2 columns wide and as tall (starts on column 7), bottom-right notch 1 column square (column 8) */
+  .g12 .tm-ph{clip-path:polygon(0 0,calc(100% - 2 * var(--tcol) - var(--grid-gap)) 0,calc(100% - 2 * var(--tcol) - var(--grid-gap)) calc(2 * var(--tcol) + var(--grid-gap)),100% calc(2 * var(--tcol) + var(--grid-gap)),100% calc(100% - var(--tcol)),calc(100% - var(--tcol)) calc(100% - var(--tcol)),calc(100% - var(--tcol)) 100%,0 100%)}
+  .g12 .of-photo{clip-path:polygon(calc(3 * (var(--tcol) + var(--grid-gap))) 0,100% 0,100% 100%,calc(var(--tcol) + var(--grid-gap)) 100%,calc(var(--tcol) + var(--grid-gap)) 90%,0 90%,0 30%,calc(var(--tcol) + var(--grid-gap)) 30%,calc(var(--tcol) + var(--grid-gap)) 14%,calc(3 * (var(--tcol) + var(--grid-gap))) 14%)}
+}
+
+/* Phone grid (27 Nov 2026): 4 columns, 16px gutter, 16px margins (390 board: one column = 77.5px).
+   --pcol = one phone column; spans: n columns = n * --pcol + (n - 1) * --space-4 */
+@media (max-width:600px){
+  .g12{--pcol:calc((100vw - 2 * var(--space-4) - 3 * var(--space-4)) / 4)}
+  /* Buttons: at least 2 phone columns wide, label centred */
+  .g12 .btn,.g12 .cta-btn,.g12 .btn-line,.g12 .bp-btn,.g12 .btn-min,.g12 .bp-cal a{box-sizing:border-box;min-width:calc(2 * var(--pcol) + var(--space-4));text-align:center}
+  /* 16px side padding so 'Book an intro call' fits exactly 2 columns */
+  .g12 .btn,.g12 .cta-btn,.g12 .btn-line{padding-left:var(--space-4);padding-right:var(--space-4)}
+  /* Buttons whose label does not fit 2 columns are 3 columns wide (no button sits between column lines) */
+  .g12 .pd-foot .cta-btn,.g12 .pd-go,.g12 .pd-sec .btn-line,.g12 .bp-done .btn,.g12 .of-detail a[href="/offering"],.g12 .pt-text .pt-book{box-sizing:border-box;min-width:calc(3 * var(--pcol) + 2 * var(--space-4));text-align:center;padding-left:var(--space-4)!important;padding-right:var(--space-4)!important}
+  /* Booking done: 'Reschedule' wraps under the 3-column button instead of running into the margin */
+  .g12 .bp-done-actions{flex-wrap:wrap;row-gap:var(--space-4)}
+  /* 'Contact a partner' (Team) has inline 24px side padding; 16px makes it fit 2 columns */
+  .g12 .btn-min,.g12 .bp-btn{padding-left:var(--space-4)!important;padding-right:var(--space-4)!important}
+  /* How it works steps (as on tablet): the number takes column 1, the step title and its paragraph both start on column 2 */
+  .g12 .hw-t{gap:0}
+  .g12 .hw-n{width:calc(var(--pcol) + var(--space-4))}
+  .g12 .hw-p{margin-left:calc(var(--pcol) + var(--space-4))}
+  /* Two partners (phone): photo full 4 columns, with the same small top cut as on tablet, 1 phone column square at the outer top corner (on the column 4 / column 2 line) */
+  .g12 .pt-row .pt-photo{margin:0}
+  .g12 .pt-l .pt-photo{clip-path:polygon(0 0,calc(100% - var(--pcol)) 0,calc(100% - var(--pcol)) var(--pcol),100% var(--pcol),100% 100%,0 100%)}
+  .g12 .pt-r .pt-photo{clip-path:polygon(var(--pcol) 0,100% 0,100% 100%,0 100%,0 var(--pcol),var(--pcol) var(--pcol))}
+  /* Closing CTA box (4 columns): the desktop/tablet staircase at half size (Zoltan, 27 Nov): top-right steps half of
+     (2 columns + gutter) and half a column wide, each half a column tall; bottom-left notch half a column square; top padding as before (Zoltan) */
+  .g12 .cta-box{--h:calc(var(--pcol) / 2);clip-path:polygon(0 0,calc(100% - var(--pcol) - var(--space-4) / 2) 0,calc(100% - var(--pcol) - var(--space-4) / 2) var(--h),calc(100% - var(--h)) var(--h),calc(100% - var(--h)) calc(2 * var(--h)),100% calc(2 * var(--h)),100% 100%,var(--h) 100%,var(--h) calc(100% - var(--h)),0 calc(100% - var(--h)))}
+  /* Two partners (phone): the three facts as a list instead of three cramped columns. One row each, the figure on the left,
+     its label on the right, thin rules between the rows */
+  .g12 .pt-facts{grid-template-columns:minmax(0,1fr)}
+  .g12 .pt-facts li,.g12 .pt-facts li+li{flex-direction:row;justify-content:space-between;align-items:baseline;gap:var(--space-4);padding:var(--space-3) 0;border-left:0;border-bottom:1px solid color-mix(in srgb, var(--text) 20%, transparent)}
+  .g12 .pt-facts li:last-child{border-bottom:0}
+  .g12 .pt-facts span{text-align:right}
+  /* Past deals (phone): the units box 3 columns, on columns 2-4 */
+  .g12 .pd-a .pd-panel,.g12 .pd-b .pd-panel{grid-column:1 / 13;justify-self:end;box-sizing:border-box;width:calc(3 * var(--pcol) + 2 * var(--space-4))}
+  /* Offering hero: top-left cut 1 column + gutter wide, so the photo's top edge starts on column 2 */
+  .g12 .dt-head>.dt-photo{clip-path:polygon(calc(var(--pcol) + var(--space-4)) 0,100% 0,100% 100%,0 100%,0 38%,calc(var(--pcol) + var(--space-4)) 38%)}
+  /* Hero figures 2 columns each, one gutter between */
+  .g12 .of-big3{column-gap:var(--space-4)}
+  /* Timeline: date column 1 column + gutter, step text on columns 2 to 4 */
+  .g12 .lt th.when{box-sizing:border-box;width:calc(var(--pcol) + var(--space-4));padding-right:var(--space-4);white-space:normal}
+  /* Income / Growth class tables: label on columns 1-2, value on columns 3-4 */
+  .g12 .lt-class{table-layout:fixed;width:100%}
+  .g12 .lt-class th{box-sizing:border-box;width:calc(2 * (var(--pcol) + var(--space-4)));padding-right:var(--space-4)}
+  .g12 .lt-class .num{white-space:normal}
+  /* Raised table: Class 2 columns, each figure 1 column (6 columns wide, scrolls sideways inside its wrapper) */
+  .g12 .lt-raised{table-layout:fixed;min-width:0!important;width:calc(6 * var(--pcol) + 5 * var(--space-4))}
+  .g12 .lt-raised th,.g12 .lt-raised td{box-sizing:border-box;padding-right:var(--space-4)}
+  .g12 .lt-raised thead th{width:calc(var(--pcol) + var(--space-4));white-space:normal}
+  .g12 .lt-raised thead th:first-child{width:calc(2 * (var(--pcol) + var(--space-4)))}
+  .g12 .lt-raised thead th:last-child{width:var(--pcol)}
+  .g12 .lt-raised tr>:last-child{padding-right:0}
+  /* Class A / Class B compare table: a 2-tab switcher (both tabs on screen); title 2 columns, the chosen class 2 columns */
+  .g12 .cmp-tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:var(--space-4);margin-top:var(--space-7)}
+  .g12 .cmp-tabs label{display:block;cursor:pointer}
+  .g12 .cmp-tabs input{position:absolute;opacity:0;pointer-events:none}
+  .g12 .cmp-tabs span{display:flex;align-items:center;justify-content:center;min-height:44px;padding:0 var(--space-3);border:1px solid var(--line-strong);font-size:var(--text-small);font-weight:500;color:var(--text-muted);text-align:center}
+  .g12 .cmp-tabs input:checked+span{background:var(--text);border-color:var(--text);color:var(--bg)}
+  .g12 .cmp-tabs input:focus-visible+span{outline:2px solid var(--accent);outline-offset:2px}
+  .g12 .cmp-wrap{margin-top:var(--space-5)!important;overflow:visible!important}
+  .g12 .lt-compare{table-layout:fixed;min-width:0!important;width:100%!important}
+  .g12 .lt-compare th,.g12 .lt-compare td{box-sizing:border-box}
+  .g12 .lt-compare thead th:nth-child(1){width:calc(2 * (var(--pcol) + var(--space-4)))}
+  .g12 .lt-compare tr>:nth-child(1){padding-right:var(--space-4)!important}
+  .g12 .lt-compare tr>:nth-child(2){padding-right:0!important}
+  .g12 :has(>.cmp-tabs input[value="a"]:checked) .lt-compare tr>:nth-child(3){display:none}
+  .g12 :has(>.cmp-tabs input[value="b"]:checked) .lt-compare tr>:nth-child(2){display:none}
+  /* Office caption: breathing room under the photo */
+  .g12 .of-asat{margin-top:var(--space-4)!important}
+  /* Office value cards: 2 columns each */
+  .g12 .of-sm{grid-template-columns:repeat(2,calc(2 * var(--pcol) + var(--space-4)));column-gap:var(--space-4)}
+  .g12 .of-sm>div:nth-child(n){padding-left:0;border-left:0}
+  /* Book: each day 2 columns, two per row */
+  .g12 .bp-days{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:var(--space-4)}
+  /* Track record tables: Property 2 columns and sticky on the left; Held/Bought starts on column 3 (2 columns); the rest 1 column each, scrolling sideways under Property */
+  .g12 .lt-track{table-layout:fixed;min-width:0!important;width:calc(8 * var(--pcol) + 7 * var(--space-4))}
+  .g12 .lt-track th,.g12 .lt-track td{box-sizing:border-box;padding-right:var(--space-4)}
+  .g12 .lt-track thead th{width:calc(var(--pcol) + var(--space-4));white-space:normal}
+  .g12 .lt-track thead th:nth-child(-n+2){width:calc(2 * (var(--pcol) + var(--space-4)))}
+  .g12 .lt-track thead th:last-child{width:var(--pcol)}
+  .g12 .lt-track th:last-child,.g12 .lt-track td:last-child{padding-right:0}
+  .g12 .lt-track tr>:first-child{position:sticky;left:0;z-index:1;background:var(--bg)}
+  .g12 .lt-track tr>:nth-child(2){text-align:left}
+  .g12 .lt-track caption{position:sticky;left:0;width:calc(4 * var(--pcol) + 3 * var(--space-4));box-sizing:border-box}
+  /* Guide: Good to read with, label column 1 column + gutter like the Contents chapters */
+  .g12 .lt-readwith{table-layout:fixed;width:100%}
+  .g12 .lt-readwith th{box-sizing:border-box;width:calc(var(--pcol) + var(--space-4));padding-right:var(--space-4)}
+  /* Guide: sample pages 3 columns each */
+  .g12 .gd-pages{grid-auto-columns:calc(3 * var(--pcol) + 2 * var(--space-4));column-gap:var(--space-4)}
+  /* Guide reader quote: photo steps 1 column square; quote box 3 columns (columns 2-4) */
+  .g12 .hq-photo{clip-path:polygon(0 var(--pcol),var(--pcol) var(--pcol),var(--pcol) 0,100% 0,100% 100%,0 100%)}
+  .g12 .hq-quote{margin:calc(-1 * var(--space-6)) 0 0 calc(var(--pcol) + var(--space-4))}
+  /* Home hero caption: the full 4 columns (drops the desktop 276px width) */
+  .g12 .v3-hero .ls-caption{width:auto}
+  /* Team hero heading: the full 4 columns */
+  .g12 .tm-copy h1{max-width:none}
+  /* Team office photo: closer to the facts above it */
+  .g12 .of-office{margin-top:var(--space-4)}
+  /* Photo cuts on the 4 phone columns (the photo starts at the 16px margin and bleeds into the right margin).
+     Hero: top-left cut 2 columns + gutter wide (photo top starts on column 3); bottom-left notch a square 1 column;
+     bottom-right notch 1 column + the 16px margin */
+  .g12 .v3-ph-main{clip-path:polygon(
+    calc(2 * (var(--pcol) + var(--space-4))) 0, 100% 0,
+    100% 70%, calc(100% - var(--pcol) - var(--space-4)) 70%, calc(100% - var(--pcol) - var(--space-4)) 100%,
+    var(--pcol) 100%, var(--pcol) calc(100% - var(--pcol)), 0 calc(100% - var(--pcol)),
+    0 22%, calc(2 * (var(--pcol) + var(--space-4))) 22%)}
+  /* Cedar Row: top starts on column 3, the step on column 2, bottom-left notch 1 column + gutter (as on tablet) */
+  /* Cedar Row "The plan, in three sentences": heading and paragraph at most 4 columns (the desktop width and height set on the board no longer apply) */
+  .g12 .of-detail .of-plan-h,.g12 .of-detail .of-plan-p{width:auto!important;max-width:calc(4 * var(--pcol) + 3 * var(--space-4))!important;height:auto!important}
+  /* Investor stories swipe row: runs to the screen edge instead of being cut at the 16px margin. Cards 3 columns,
+     one gutter apart, so the next card shows its first column plus the margin; the row snaps each card to the page margin */
+  .g12 .ts-track{margin-right:calc(-1 * var(--space-4));padding-right:var(--space-4);gap:var(--space-4);scroll-padding-left:0}
+  .g12 .ts-card{flex:0 0 calc(3 * var(--pcol) + 2 * var(--space-4))}
+  .g12 .of-photo{clip-path:polygon(calc(2 * (var(--pcol) + var(--space-4))) 0,100% 0,100% 100%,calc(var(--pcol) + var(--space-4)) 100%,calc(var(--pcol) + var(--space-4)) 90%,0 90%,0 30%,calc(var(--pcol) + var(--space-4)) 30%,calc(var(--pcol) + var(--space-4)) 14%,calc(2 * (var(--pcol) + var(--space-4))) 14%)}
+}
