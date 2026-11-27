@@ -1692,3 +1692,8 @@ body{overflow-x:clip}
 @media (min-width:601px) and (max-width:1024px){
   .g12 .tr-lead{align-self:flex-start;text-align:left;max-width:calc(5 * var(--tcol) + 4 * var(--grid-gap))}
 }
+/* Home hero, wider than 1440px: the photo ends on the content edge, lined up with the nav's Book an intro call button,
+   instead of bleeding to the screen edge (Zoltan, 27 Nov). The bottom-right notch keeps its 1440px width (76px) */
+@media (min-width:1441px){
+  .g12 .v3-ph-main{--bleed:calc((1440px - var(--content-max)) / 2 + var(--space-4));right:0}
+}

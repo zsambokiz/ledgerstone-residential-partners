@@ -321,3 +321,4 @@ state; this log holds the history.
 - 27 Nov 2026 (Zoltan, canvas comment): Home track record on phone: the lead paragraph is left-aligned, full width; kicker and heading stay centred.
 - 27 Nov 2026 (Zoltan, canvas comment): Home track record on tablet (601–1024px): the lead paragraph is left-aligned like on phone, at most 5 columns wide (columns 1–5).
 - 27 Nov 2026 (Zoltan, canvas comment): rotated side labels (all pages): wider than 1440px they stay 38px left of the content column, close to their heading, instead of centring in the wider margin. Up to 1440px unchanged.
+- 27 Nov 2026 (Zoltan, canvas comment): Home hero wider than 1440px: the photo's right edge stays on the content edge, lined up with the nav's Book an intro call button (no bleed to the screen edge); bottom-right notch keeps its 1440px width (76px). Up to 1440px unchanged.
