@@ -1414,9 +1414,13 @@ body{overflow-x:clip}
      peeks in on columns 7-8 and the margin; each slide moves one card + one gutter; dots shown and centred, swipe/drag as on desktop */
   .g12 .ts-track{overflow-x:visible;scroll-snap-type:none;touch-action:pan-y;gap:var(--grid-gap)}
   .g12 .ts-card{flex:0 0 calc(6 * var(--tcol) + 5 * var(--grid-gap))}
-  .g12 .ts-track.ts-i1{transform:translateX(calc(-6 * (var(--tcol) + var(--grid-gap))))!important}
-  .g12 .ts-track.ts-i2{transform:translateX(calc(-12 * (var(--tcol) + var(--grid-gap))))!important}
+  .g12 .ts-track{transform:translateX(calc(var(--ts-x, 0px) + var(--ts-drag, 0px)))!important}
+  .g12 .ts-track.ts-i1{--ts-x:calc(-6 * (var(--tcol) + var(--grid-gap)))}
+  .g12 .ts-track.ts-i2{--ts-x:calc(-12 * (var(--tcol) + var(--grid-gap)))}
   .g12 .ts-dots{display:flex;justify-content:center}
+  /* Investor stories: prev/next buttons on tablet too, right of the heading, bottoms aligned as on desktop (Zoltan, 27 Nov) */
+  .g12 .ts-head{flex-direction:row;align-items:flex-end}
+  .g12 .ts-nav{display:flex}
   /* Past deals head on the 8 tablet columns: heading 4 columns (1-4), lead paragraph 3 columns (6-8), bottoms aligned */
   .g12 .pd-head{grid-template-columns:repeat(8,minmax(0,1fr));gap:var(--grid-gap)}
   .g12 .pd-head>h2{grid-column:1 / 5;max-width:none!important}
@@ -1544,7 +1548,8 @@ body{overflow-x:clip}
   .g12 .st-h{max-width:none}
   /* Team hero photo: top-right cut 2 columns wide and as tall (starts on column 7), bottom-right notch 1 column square (column 8) */
   .g12 .tm-ph{clip-path:polygon(0 0,calc(100% - 2 * var(--tcol) - var(--grid-gap)) 0,calc(100% - 2 * var(--tcol) - var(--grid-gap)) calc(2 * var(--tcol) + var(--grid-gap)),100% calc(2 * var(--tcol) + var(--grid-gap)),100% calc(100% - var(--tcol)),calc(100% - var(--tcol)) calc(100% - var(--tcol)),calc(100% - var(--tcol)) 100%,0 100%)}
-  .g12 .of-photo{clip-path:polygon(calc(3 * (var(--tcol) + var(--grid-gap))) 0,100% 0,100% 100%,calc(var(--tcol) + var(--grid-gap)) 100%,calc(var(--tcol) + var(--grid-gap)) 90%,0 90%,0 30%,calc(var(--tcol) + var(--grid-gap)) 30%,calc(var(--tcol) + var(--grid-gap)) 14%,calc(3 * (var(--tcol) + var(--grid-gap))) 14%)}
+  /* Cedar Row photo: top-left cut 40px taller than the 14% / 30% steps (Zoltan, 27 Nov); both steps move down 40px */
+  .g12 .of-photo{clip-path:polygon(calc(3 * (var(--tcol) + var(--grid-gap))) 0,100% 0,100% 100%,calc(var(--tcol) + var(--grid-gap)) 100%,calc(var(--tcol) + var(--grid-gap)) 90%,0 90%,0 calc(30% + 40px),calc(var(--tcol) + var(--grid-gap)) calc(30% + 40px),calc(var(--tcol) + var(--grid-gap)) calc(14% + 40px),calc(3 * (var(--tcol) + var(--grid-gap))) calc(14% + 40px))}
 }
 
 /* Phone grid (27 Nov 2026): 4 columns, 16px gutter, 16px margins (390 board: one column = 77.5px).
@@ -1656,9 +1661,12 @@ body{overflow-x:clip}
   /* Cedar Row: top starts on column 3, the step on column 2, bottom-left notch 1 column + gutter (as on tablet) */
   /* Cedar Row "The plan, in three sentences": heading and paragraph at most 4 columns (the desktop width and height set on the board no longer apply) */
   .g12 .of-detail .of-plan-h,.g12 .of-detail .of-plan-p{width:auto!important;max-width:calc(4 * var(--pcol) + 3 * var(--space-4))!important;height:auto!important}
-  /* Investor stories swipe row: runs to the screen edge instead of being cut at the 16px margin. Cards 3 columns,
-     one gutter apart, so the next card shows its first column plus the margin; the row snaps each card to the page margin */
-  .g12 .ts-track{margin-right:calc(-1 * var(--space-4));padding-right:var(--space-4);gap:var(--space-4);scroll-padding-left:0}
+  /* Investor stories: the tablet slider on phone too, with the pagination dots (Zoltan, 27 Nov). Cards 3 columns, one gutter apart,
+     so the next card shows its first column; each slide moves one card + one gutter; swipe or tap a dot */
+  .g12 .ts-track{overflow-x:visible;scroll-snap-type:none;touch-action:pan-y;gap:var(--space-4);transform:translateX(calc(var(--ts-x, 0px) + var(--ts-drag, 0px)))!important}
+  .g12 .ts-track.ts-i1{--ts-x:calc(-3 * (var(--pcol) + var(--space-4)))}
+  .g12 .ts-track.ts-i2{--ts-x:calc(-6 * (var(--pcol) + var(--space-4)))}
+  .g12 .ts-dots{display:flex;justify-content:center;margin-top:var(--space-7)}
   .g12 .ts-card{flex:0 0 calc(3 * var(--pcol) + 2 * var(--space-4))}
   .g12 .of-photo{clip-path:polygon(calc(2 * (var(--pcol) + var(--space-4))) 0,100% 0,100% 100%,calc(var(--pcol) + var(--space-4)) 100%,calc(var(--pcol) + var(--space-4)) 90%,0 90%,0 30%,calc(var(--pcol) + var(--space-4)) 30%,calc(var(--pcol) + var(--space-4)) 14%,calc(2 * (var(--pcol) + var(--space-4))) 14%)}
 }

@@ -154,14 +154,12 @@ const testimonials = [
   // Runs on every page view (page transitions swap the page without a full reload)
   document.addEventListener('astro:page-load', () => {
     // Testimonials slider: 3 positions. Arrows, dots, left/right keys, mouse or finger drag,
-    // and two-finger touchpad swipes. Under 900px the track is a native scroll strip (touch works there);
-    // the keys and a mouse drag scroll it.
+    // and two-finger touchpad swipes. The same slider on desktop, tablet and phone.
     document.querySelectorAll<HTMLElement>('[data-ts]').forEach((sec) => {
       const track = sec.querySelector<HTMLElement>('[data-ts-track]')!;
       const prev = sec.querySelector<HTMLButtonElement>('[data-ts-prev]')!;
       const next = sec.querySelector<HTMLButtonElement>('[data-ts-next]')!;
       const dots = [...sec.querySelectorAll<HTMLButtonElement>('[data-ts-dot]')];
-      const narrow = window.matchMedia('(max-width: 900px)');
       const last = 2;
       let i = 0;
       const go = (n: number) => {
@@ -175,14 +173,6 @@ const testimonials = [
           d.setAttribute('aria-current', String(k === i));
         });
       };
-      const cardStep = () => {
-        const c = track.querySelector<HTMLElement>('.ts-card');
-        return c ? c.offsetWidth + parseFloat(getComputedStyle(track).columnGap || '0') : track.clientWidth;
-      };
-      const step = (dir: 1 | -1) => {
-        if (narrow.matches) track.scrollBy({ left: dir * cardStep(), behavior: 'smooth' });
-        else go(i + dir);
-      };
       prev.addEventListener('click', () => go(i - 1));
       next.addEventListener('click', () => go(i + 1));
       dots.forEach((d, k) => d.addEventListener('click', () => go(k)));
@@ -191,15 +181,14 @@ const testimonials = [
       sec.addEventListener('keydown', (e) => {
         if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
         e.preventDefault();
-        step(e.key === 'ArrowRight' ? 1 : -1);
+        go(i + (e.key === 'ArrowRight' ? 1 : -1));
       });
 
       // Drag with mouse, pen or finger
-      let startX = 0, startScroll = 0, dx = 0, down = false, id = -1;
+      let startX = 0, dx = 0, down = false, id = -1;
       track.addEventListener('pointerdown', (e) => {
         if (e.button !== 0) return;
-        if (narrow.matches && e.pointerType !== 'mouse') return; // touch scrolls natively
-        down = true; id = e.pointerId; startX = e.clientX; startScroll = track.scrollLeft; dx = 0;
+        down = true; id = e.pointerId; startX = e.clientX; dx = 0;
       });
       track.addEventListener('pointermove', (e) => {
         if (!down || e.pointerId !== id) return;
@@ -209,7 +198,6 @@ const testimonials = [
           track.setPointerCapture(id);
         }
         if (!track.classList.contains('ts-dragging')) return;
-        if (narrow.matches) { track.scrollLeft = startScroll - dx; return; }
         const atEdge = (i === 0 && dx > 0) || (i === last && dx < 0);
         track.style.setProperty('--ts-drag', `${atEdge ? dx * 0.3 : dx}px`);
       });
@@ -219,16 +207,16 @@ const testimonials = [
         const dragged = track.classList.contains('ts-dragging');
         track.classList.remove('ts-dragging');
         track.style.removeProperty('--ts-drag');
-        if (dragged && !narrow.matches && Math.abs(dx) > 60) go(i + (dx < 0 ? 1 : -1));
+        if (dragged && Math.abs(dx) > 60) go(i + (dx < 0 ? 1 : -1));
       };
       track.addEventListener('pointerup', end);
       track.addEventListener('pointercancel', end);
       track.addEventListener('lostpointercapture', end);
 
-      // Two-finger sideways swipe on a touchpad (desktop layout)
+      // Two-finger sideways swipe on a touchpad
       let acc = 0, locked = false;
       track.addEventListener('wheel', (e) => {
-        if (narrow.matches || Math.abs(e.deltaX) <= Math.abs(e.deltaY)) return;
+        if (Math.abs(e.deltaX) <= Math.abs(e.deltaY)) return;
         e.preventDefault();
         if (locked) return;
         acc += e.deltaX;
