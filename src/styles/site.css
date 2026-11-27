@@ -359,7 +359,7 @@ a{color:var(--link)}a:hover{color:var(--link-hover)}
 .pt-facts{list-style:none;margin:var(--space-6) 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:2px solid var(--text)}
 .pt-facts li{padding:var(--space-3) var(--space-3) 0 0;display:flex;flex-direction:column;font-size:var(--text-label);color:var(--text)}
 .pt-facts li+li{padding-left:var(--space-3);border-left:1px solid color-mix(in srgb, var(--text) 20%, transparent)}
-.pt-facts b{font-family:var(--font-serif);font-weight:400;font-size:var(--text-h4);color:var(--accent);line-height:1.2}
+.pt-facts b{font-family:var(--font-serif);font-weight:300;font-size:var(--text-h4);color:var(--accent);line-height:1.2}
 .dt-head{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:var(--space-7);align-items:end}
 .dt-photo{aspect-ratio:4/3;background:url('/images/offering-terraces.jpg') center / cover;clip-path:polygon(30% 0,100% 0,100% 100%,0 100%,0 38%,30% 38%)}
 .st-wrap{margin-top:var(--space-10);padding-top:var(--space-6);border-top:2px solid var(--text)}
@@ -719,7 +719,7 @@ html.modal-open{overflow:hidden}
 .tr-lead{margin:var(--space-6) 0 0;font-size:var(--text-lead);font-weight:300;line-height:1.5;color:var(--text);max-width:46ch}
 .tr-figs{width:100%;max-width:1120px;margin-top:var(--space-9)}
 .tr-fig{display:flex;flex-direction:column;gap:var(--space-2)}
-.tr-num{font-family:var(--font-serif);font-size:var(--text-h2);line-height:1;letter-spacing:-0.02em;font-variant-numeric:lining-nums;color:var(--accent)}
+.tr-num{font-family:var(--font-serif);font-weight:300;font-size:var(--text-h2);line-height:1;letter-spacing:-0.02em;font-variant-numeric:lining-nums;color:var(--accent)}
 .tr-label{font-size:var(--text-body);color:var(--text-muted)}
 .tr-note{margin:var(--space-9) 0 0;font-size:var(--text-small);color:var(--text)}
 .tr-fine{margin:var(--space-4) 0 0;font-size:var(--text-label);color:var(--text-muted)}
@@ -743,7 +743,7 @@ html.modal-open{overflow:hidden}
 .of-raised{display:flex;justify-content:space-between;align-items:baseline;gap:var(--space-4)}
 .of-raised b{font-size:var(--text-small);font-weight:500}
 .of-raised>span{font-size:var(--text-body);font-variant-numeric:tabular-nums}
-.of-raised-v{font-family:var(--font-serif);font-size:var(--text-h4);color:var(--accent)}
+.of-raised-v{font-family:var(--font-serif);font-weight:300;font-size:var(--text-h4);color:var(--accent)}
 .of-bar{height:12px;background:var(--panel-quiet);margin-top:var(--space-3)}
 .of-bar-fill{width:63%;height:12px;background:var(--panel)}
 /* Home: testimonials, past deals */

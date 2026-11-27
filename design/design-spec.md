@@ -209,7 +209,7 @@ unsupported or with reduced motion. A section holding a label clips with `overfl
 - Focus: 2px `--focus` ring, offset 2px, on every control.
 
 ### 5.4 Figures and tables
-- Key figures: Newsreader 300, `--accent`, lining numbers; label above in `.t-small` 500, note below
+- Key figures: Newsreader 300 everywhere (track record numbers, offering figures, Raised so far, partners' facts), `--accent`, lining numbers; label above in `.t-small` 500, note below
   muted. Track record figures use the h2 size, offering figures the h3 size.
 - Data table (Income vs Growth, legal details): body text, header row with a 2px ink rule, rows with
   `--line` rules, row headers left.
@@ -307,3 +307,4 @@ state; this log holds the history.
 - 27 Nov 2026 (Zoltan, canvas comment): Home "Read our full story" link sits 48px (`--space-7`) under the partners on tablet and phone, instead of 144px. Desktop unchanged.
 - 27 Nov 2026 (Zoltan): Home Cedar Row facts follow the 12-column grid: level with the photo's first left step on desktop (808px − 9 button heights, the same at every width), inside the photo's top-left cut on tablet (601–900px); at 901–1024px level with the photo's first left step (37% down). Replaces the 26 Nov `.of-intro` wrapper and `--space-9` spacer, whose markup never landed. Code now matches the canvas.
 - 27 Nov 2026 (Zoltan, canvas comment): Home "Raised so far" bar, amount and percent count up from zero when they scroll into view (section 5.6).
+- 27 Nov 2026 (Zoltan, canvas comment): every figure on the site is Newsreader 300. Track record numbers, the Raised so far amount and the partners' facts were 400 (too bold).
