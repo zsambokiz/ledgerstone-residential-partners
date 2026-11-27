@@ -1735,3 +1735,9 @@ body{overflow-x:clip}
 @media (max-width:600px){
   .g12 .of-big3 .br-ph{display:inline}
 }
+/* Phone, Offering rent figures: each sits in columns 1-2 as a left-aligned block centred in those 2 columns, like the
+   hero figures; long notes break mid-way (Zoltan, 27 Nov) */
+@media (max-width:600px){
+  .g12 .op-rent>.oc-fig{display:grid;grid-template-columns:minmax(0,max-content);justify-content:center;width:calc(2 * var(--pcol) + var(--space-4))}
+  .g12 .op-rent .br-ph{display:inline}
+}

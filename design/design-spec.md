@@ -332,3 +332,4 @@ state; this log holds the history.
 - 27 Nov 2026 (Zoltan, canvas comment): phone, Cedar Row figures on Home: label, figure and note stay left-aligned as one block, centred in its 2 columns.
 - 27 Nov 2026 (Zoltan, canvas comment): phone, page hero figures (Offering and the other page heroes): each figure stays left-aligned as one block, centred in its 2 columns. A block whose text wraps fills the 2 columns.
 - 27 Nov 2026 (Zoltan, canvas comments): phone, long page hero figure notes (26+ characters) break onto two lines at the middle space, so every hero figure block is centred in its 2 columns. Wording unchanged; tablet and desktop unchanged.
+- 27 Nov 2026 (Zoltan, canvas comments): phone, Offering rent figures sit in columns 1-2, each a left-aligned block centred in those 2 columns; long notes break mid-way (phone only).
