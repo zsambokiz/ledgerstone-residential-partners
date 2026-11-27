@@ -1713,8 +1713,9 @@ body{overflow-x:clip}
   .g12 .pd-b .pd-photo{margin-right:0}
   .g12 .tm-ph{left:0;width:calc(9 * var(--col) + 8 * var(--grid-gap))}
 }
-/* Phone: the Cedar Row "See the full investment details" button and the How it works "Book an intro call" button sit centred on the screen (Zoltan, 27 Nov) */
+/* Phone: the Cedar Row "See the full investment details" button sits centred on the screen; the How it works and
+   Past deals footers (button, link and the small text under it) are centred, button and text (Zoltan, 27 Nov) */
 @media (max-width:600px){
   .g12 .of-actions{align-self:stretch;justify-content:center}
-  .g12 .hw-foot .cta-btn{margin-left:auto;margin-right:auto}
+  .g12 .hw-foot,.g12 .pd-foot{justify-content:center;text-align:center}
 }
