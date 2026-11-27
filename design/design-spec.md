@@ -326,3 +326,4 @@ state; this log holds the history.
 - 27 Nov 2026 (Zoltan, canvas comment): primary (ink) button hover is now mint with ink text, like the light button's hover, instead of a slightly lighter forest-ink.
 - 27 Nov 2026 (Zoltan, canvas comment, 'global'): one hover for every button: mint background with ink text (as the light button). Also the slider arrows, nav Book button, partners' Book a call and the booking calendar links.
 - 27 Nov 2026 (Zoltan, canvas comment): Home track record lead ("Eleven apartment communities…") is 8 columns wide on desktop (was 6).
+- 27 Nov 2026 (Zoltan, canvas comment): tablet track record lead (max 5 columns) is centred on the screen under the heading; its text stays left-aligned.

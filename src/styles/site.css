@@ -1694,9 +1694,9 @@ body{overflow-x:clip}
 @media (max-width:600px){
   .g12 .tr-lead{align-self:stretch;text-align:left;max-width:none}
 }
-/* Tablet: the track record lead paragraph left-aligned like on phone, max 5 columns wide, on columns 1-5 (Zoltan, 27 Nov) */
+/* Tablet: the track record lead paragraph, max 5 columns wide, centred on the screen under the heading; its text stays left-aligned (Zoltan, 27 Nov) */
 @media (min-width:601px) and (max-width:1024px){
-  .g12 .tr-lead{align-self:flex-start;text-align:left;max-width:calc(5 * var(--tcol) + 4 * var(--grid-gap))}
+  .g12 .tr-lead{align-self:center;text-align:left;max-width:calc(5 * var(--tcol) + 4 * var(--grid-gap))}
 }
 /* Home hero, wider than 1440px: the photo ends on the content edge, lined up with the nav's Book an intro call button,
    instead of bleeding to the screen edge (Zoltan, 27 Nov). The bottom-right notch keeps its 1440px width (76px) */
