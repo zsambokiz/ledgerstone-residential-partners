@@ -1330,8 +1330,9 @@ body{overflow-x:clip}
   .g12 .of-asat{width:calc(2 * var(--col) + var(--grid-gap))}
   /* Display headings that had a fixed width (Cedar Row, 200 South Tryon): let the 6-column wrapper set the width */
   .g12 .of-h{width:auto;max-width:none}
-  /* Heights from Zoltan's canvas: hero caption bottom and the Cedar Row plan text (puts the button on the grid step) */
-  .g12 .hero-caption{height:412px}
+  /* Home hero: the button sits at the bottom of the copy column, 32px above the 'Minimum $50,000 per deal' caption (Zoltan, 27 Nov) */
+  .g12 .hero-actions{margin-top:auto}
+  .g12 .hero-caption{height:auto;margin-top:var(--space-6)}
   .g12 .of-plan-p{height:193px}
   /* closing box: columns 2-11 */
   .g12 .cta-box{max-width:calc((100% + var(--grid-gap)) * 10 / 12 - var(--grid-gap))}

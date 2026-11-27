@@ -107,7 +107,7 @@ Layout: `--gutter` (16 → 48px page side margin), `--section-y` (72 → 144px s
 - `--btn-h` (one button height) measures vertical steps in the photo cuts; `--bleed` (the page margin) is the size of edge notches.
 - Buttons are at least 2 columns wide, label centred.
 - Two-column heads: heading 1–6, text 7–12. Text + content: 1–5, content 7–12. Halves 1–6 | 7–12. Thirds span 4, quarters span 3. Section headings and intros up to 6 columns.
-- Home hero and Cedar Row: copy 6 columns, caption and key facts 3, photo from column 3. Team hero: photo 9 columns + margin, H1 on 7–12, caption on 10–12. Office photo 9 columns + margin from column 4.
+- Home hero and Cedar Row: copy 6 columns, caption and key facts 3, photo from column 3. Home hero button at the bottom of the copy column, 32px above the caption (desktop). Team hero: photo 9 columns + margin, H1 on 7–12, caption on 10–12. Office photo 9 columns + margin from column 4.
 - Track record figures: label 2, heading 6, lead 6, figures row 10 columns (2–11). Testimonial cards 5 columns, one gutter between, the third card peeks in on 11–12. Past deals lead on 8–12. Partners story: 1–4, 5–8, 9–12. Quote card: photo 1–6, cuts 1 column wide. Closing box 2–11.
 - Book: head title 1–7, text 8–12; rows label 1–4, content 5–12; people cards 3 | 3 | 2; day cards 2 columns, 4 a row; fields 4 columns, full-width fields 8.
 - Tables: Amount raised Class 1–4, figures 2 columns each. Projected returns full width: labels within 1–3, Downside 7–8, Base case 9–10 (mint panel exactly those columns), Upside 11–12. Income vs Growth: labels 1–3, Income 4–7, Growth 8–11. Track record tables: six 2-column blocks (Sold deals show one "Held" column, e.g. 2017–2022).
@@ -308,3 +308,4 @@ state; this log holds the history.
 - 27 Nov 2026 (Zoltan): Home Cedar Row facts follow the 12-column grid: level with the photo's first left step on desktop (808px − 9 button heights, the same at every width), inside the photo's top-left cut on tablet (601–900px); at 901–1024px level with the photo's first left step (37% down). Replaces the 26 Nov `.of-intro` wrapper and `--space-9` spacer, whose markup never landed. Code now matches the canvas.
 - 27 Nov 2026 (Zoltan, canvas comment): Home "Raised so far" bar, amount and percent count up from zero when they scroll into view (section 5.6).
 - 27 Nov 2026 (Zoltan, canvas comment): every figure on the site is Newsreader 300. Track record numbers, the Raised so far amount and the partners' facts were 400 (too bold).
+- 27 Nov 2026 (Zoltan, canvas comment): Home hero on desktop: Book an intro call moves to the bottom of the copy column, 32px above the Minimum $50,000 caption, instead of right under the H1. Tablet and phone unchanged.
