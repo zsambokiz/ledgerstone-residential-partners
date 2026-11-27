@@ -329,3 +329,4 @@ state; this log holds the history.
 - 27 Nov 2026 (Zoltan, canvas comment): tablet track record lead (max 5 columns) is centred on the screen under the heading; its text stays left-aligned.
 - 27 Nov 2026 (Zoltan, canvas comment): phone, the Cedar Row "See the full investment details" button and the How it works "Book an intro call" button are centred on the screen.
 - 27 Nov 2026 (Zoltan, canvas comments): phone, the How it works and Past deals footers are centred: button and the small text under it.
+- 27 Nov 2026 (Zoltan, canvas comment): phone, Cedar Row figures on Home: label, figure and note stay left-aligned as one block, centred in its 2 columns.

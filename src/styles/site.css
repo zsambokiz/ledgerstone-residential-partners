@@ -1719,3 +1719,8 @@ body{overflow-x:clip}
   .g12 .of-actions{align-self:stretch;justify-content:center}
   .g12 .hw-foot,.g12 .pd-foot{justify-content:center;text-align:center}
 }
+/* Phone, Cedar Row figures (Home): label, figure and note stay left-aligned as one block, and that block is centred in
+   its 2 columns (Zoltan, 27 Nov) */
+@media (max-width:600px){
+  .g12 .of-detail .of-sm>div{display:grid;grid-template-columns:minmax(0,max-content);justify-content:center;padding-left:0;padding-right:0}
+}
