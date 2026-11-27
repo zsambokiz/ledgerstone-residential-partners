@@ -320,3 +320,4 @@ state; this log holds the history.
 - 27 Nov 2026 (Zoltan): the line above (hero section and photo shrinking on laptops) is undone: the photo keeps its height (808px). Back to the 13:13 state: the copy column fits the screen, the photo does not.
 - 27 Nov 2026 (Zoltan, canvas comment): Home track record on phone: the lead paragraph is left-aligned, full width; kicker and heading stay centred.
 - 27 Nov 2026 (Zoltan, canvas comment): Home track record on tablet (601–1024px): the lead paragraph is left-aligned like on phone, at most 5 columns wide (columns 1–5).
+- 27 Nov 2026 (Zoltan, canvas comment): rotated side labels (all pages): wider than 1440px they stay 38px left of the content column, close to their heading, instead of centring in the wider margin. Up to 1440px unchanged.

@@ -62,8 +62,9 @@ html.lenis, html.lenis body { height: auto; }
 .sec-label {
   position: absolute;
   top: var(--lt, 120px);
-  /* centred in the gutter between the viewport edge and the 1320px content column */
-  left: calc((max(0px, (100% - 1320px) / 2) + 16px) / 2);
+  /* Centred in the left margin up to 1440px; wider than that it stays 38px left of the content column (its spot
+     at 1440px), close to the heading, instead of drifting to the middle of the wider margin (Zoltan, 27 Nov) */
+  left: max((max(0px, (100% - var(--content-max)) / 2) + var(--space-4)) / 2, max(0px, (100% - var(--content-max)) / 2) + var(--space-4) - 38px);
   transform: translateX(-50%) rotate(180deg);
   writing-mode: vertical-rl;
   font-family: var(--font-sans);
