@@ -1724,3 +1724,8 @@ body{overflow-x:clip}
 @media (max-width:600px){
   .g12 .of-detail .of-sm>div{display:grid;grid-template-columns:minmax(0,max-content);justify-content:center;padding-left:0;padding-right:0}
 }
+/* Phone, page hero figures (Offering, Guide, case pages): label, figure and note stay left-aligned as one block, centred
+   in its 2 columns (Zoltan, 27 Nov, as the Cedar Row figures on Home) */
+@media (max-width:600px){
+  .g12 .of-big3>.oc-fig{display:grid;grid-template-columns:minmax(0,max-content);justify-content:center}
+}
