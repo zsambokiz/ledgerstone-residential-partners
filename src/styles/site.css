@@ -251,10 +251,9 @@ a{color:var(--link)}a:hover{color:var(--link-hover)}
   .v3-figs{grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--space-7) var(--space-4)}
 }
 .of-stage{position:relative;height:960px}
-/* Heading and facts share one wrapper: the facts follow the place line with a fixed top spacer (--space-9), not a fixed 380px. */
-.of-intro{position:absolute;left:0;top:0;width:62%;z-index:2}
+.of-head{position:absolute;left:0;top:0;width:62%;z-index:2}
 .of-photo{position:absolute;left:8%;right:0;top:0;height:960px;background:url('/images/offering-terraces.jpg') center center / cover;clip-path:polygon(60% 0,100% 0,100% 100%,20% 100%,20% 93%,30% 93%,30% 87%,18% 87%,18% 72%,15% 72%,15% 62%,18% 62%,18% 56%,6% 56%,6% 43%,18% 43%,18% 37%,60% 37%)}
-.of-facts-top{margin-top:var(--space-9)}
+.of-facts-top{position:absolute;left:0;top:380px;z-index:2}
 .of-asat{position:absolute;left:0;bottom:24px;z-index:2}
 .of-detail{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:var(--space-9);align-items:start}
 .of-big{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--space-7) var(--space-7)}
@@ -376,7 +375,7 @@ a{color:var(--link)}a:hover{color:var(--link-hover)}
 .of-dl>div:not(:nth-child(3n+1)){padding-left:var(--space-5);border-left:1px solid var(--line)}
 @media (max-width:900px){
   .of-stage{height:auto;display:flex;flex-direction:column}
-  .of-intro,.of-asat{position:static;width:auto}
+  .of-head,.of-facts-top,.of-asat{position:static;width:auto}
   .of-facts-top{margin-top:var(--space-4)}
   .of-photo{position:relative;left:0;height:auto;aspect-ratio:4 / 4.6;margin-top:var(--space-6);clip-path:polygon(22% 0,100% 0,100% 100%,14% 100%,14% 90%,0 90%,0 30%,8% 30%,8% 14%,22% 14%)}
   .of-asat{margin-top:var(--space-3)}
@@ -1369,6 +1368,10 @@ body{overflow-x:clip}
   .g12 .pd-text>.pd-flag{box-sizing:border-box;width:calc(2 * var(--tcol) + var(--grid-gap));text-align:center}
   /* 'Read our full story' sits closer to the partners above it: 48px instead of 144px */
   .g12 .pt-more{margin-top:var(--space-7)}
+}
+/* Cedar Row, 901–1024px (iPad landscape): facts level with the photo's first left step (37% down in its clip-path), as the grid does on desktop */
+@media (min-width:901px) and (max-width:1024px){
+  .g12 .of-facts-top{top:37%}
 }
 @media (min-width:601px) and (max-width:900px){
   /* Home hero: H1 6 columns; caption max 3 columns; photo's top-left cut 3 columns + 3 gutters wide (the photo top starts on column 4) */
