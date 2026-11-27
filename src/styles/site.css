@@ -1761,3 +1761,7 @@ body{overflow-x:clip}
 @media (max-width:600px){
   .g12 .of-visit .of-sm>div{text-align:center;padding-left:0;padding-right:0}
 }
+/* Phone, page hero small print under the figures (Hawthorne, Offering, Guide): centred like the figures (Zoltan, 27 Nov) */
+@media (max-width:600px){
+  .g12 .oc-fine{text-align:center;margin-left:auto;margin-right:auto}
+}
