@@ -1370,6 +1370,9 @@ body{overflow-x:clip}
   .g12 .pd-foot .cta-btn,.g12 .pd-go,.g12 .pd-sec .btn-line,.g12 .bp-done .btn,.g12 .bp-bar .btn,.g12 .dl-btn,.g12 .of-detail a[href="/offering"],.g12 .pt-text .pt-book{box-sizing:border-box;min-width:calc(3 * var(--tcol) + 2 * var(--grid-gap));text-align:center}
   /* Past deals 'Below its 11% target' flag: 2 columns, label centred */
   .g12 .pd-text>.pd-flag{box-sizing:border-box;width:calc(2 * var(--tcol) + var(--grid-gap));text-align:center}
+  /* Closing CTA box (8 columns): one box cut at the top right, 1 column square (column 8) (Zoltan, 27 Nov: one cut, not a staircase);
+     bottom-left notch 1 column square */
+  .g12 .cta-box{clip-path:polygon(0 0,calc(100% - var(--tcol)) 0,calc(100% - var(--tcol)) var(--tcol),100% var(--tcol),100% 100%,var(--tcol) 100%,var(--tcol) calc(100% - var(--tcol)),0 calc(100% - var(--tcol)))}
   /* 'Read our full story' sits closer to the partners above it: 48px instead of 144px */
   .g12 .pt-more{margin-top:var(--space-7)}
 }
@@ -1453,9 +1456,6 @@ body{overflow-x:clip}
   .g12 .pt-r .pt-text{margin:calc(-1 * var(--space-7)) calc(var(--tcol) + var(--grid-gap)) 0 0}
   .g12 .pt-l .pt-photo{clip-path:polygon(0 0,calc(100% - var(--tcol)) 0,calc(100% - var(--tcol)) var(--tcol),100% var(--tcol),100% 100%,0 100%)}
   .g12 .pt-r .pt-photo{clip-path:polygon(var(--tcol) 0,100% 0,100% 100%,0 100%,0 var(--tcol),var(--tcol) var(--tcol))}
-  /* Closing CTA box (8 columns): top-right staircase on the column lines, the top edge ends on column 7, the step on column 8,
-     each step 1 column tall; bottom-left notch 1 column square */
-  .g12 .cta-box{clip-path:polygon(0 0,calc(100% - 2 * var(--tcol) - var(--grid-gap)) 0,calc(100% - 2 * var(--tcol) - var(--grid-gap)) var(--tcol),calc(100% - var(--tcol)) var(--tcol),calc(100% - var(--tcol)) calc(2 * var(--tcol)),100% calc(2 * var(--tcol)),100% 100%,var(--tcol) 100%,var(--tcol) calc(100% - var(--tcol)),0 calc(100% - var(--tcol)))}
   /* Page hero (Offering, etc.): copy on columns 1-4, photo 4 columns on 5-8; the photo's top-left cut is 1 column + gutter wide,
      so its top edge starts on column 6 */
   .g12 .dt-head{grid-template-columns:repeat(8,minmax(0,1fr));gap:var(--grid-gap)}
@@ -1577,9 +1577,9 @@ body{overflow-x:clip}
   .g12 .pt-row .pt-photo{margin:0}
   .g12 .pt-l .pt-photo{clip-path:polygon(0 0,calc(100% - var(--pcol)) 0,calc(100% - var(--pcol)) var(--pcol),100% var(--pcol),100% 100%,0 100%)}
   .g12 .pt-r .pt-photo{clip-path:polygon(var(--pcol) 0,100% 0,100% 100%,0 100%,0 var(--pcol),var(--pcol) var(--pcol))}
-  /* Closing CTA box (4 columns): the desktop/tablet staircase at half size (Zoltan, 27 Nov): top-right steps half of
-     (2 columns + gutter) and half a column wide, each half a column tall; bottom-left notch half a column square; top padding as before (Zoltan) */
-  .g12 .cta-box{--h:calc(var(--pcol) / 2);clip-path:polygon(0 0,calc(100% - var(--pcol) - var(--space-4) / 2) 0,calc(100% - var(--pcol) - var(--space-4) / 2) var(--h),calc(100% - var(--h)) var(--h),calc(100% - var(--h)) calc(2 * var(--h)),100% calc(2 * var(--h)),100% 100%,var(--h) 100%,var(--h) calc(100% - var(--h)),0 calc(100% - var(--h)))}
+  /* Closing CTA box (4 columns): one box cut at the top right, half a column square, like the bottom-left notch
+     (Zoltan, 27 Nov: one cut, not a staircase; the phone cuts stay at half size); top padding as before */
+  .g12 .cta-box{--h:calc(var(--pcol) / 2);clip-path:polygon(0 0,calc(100% - var(--h)) 0,calc(100% - var(--h)) var(--h),100% var(--h),100% 100%,var(--h) 100%,var(--h) calc(100% - var(--h)),0 calc(100% - var(--h)))}
   /* Two partners (phone): the three facts as a list instead of three cramped columns. One row each, the figure on the left,
      its label on the right, thin rules between the rows */
   .g12 .pt-facts{grid-template-columns:minmax(0,1fr)}

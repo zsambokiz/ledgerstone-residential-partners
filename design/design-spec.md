@@ -116,7 +116,7 @@ Layout: `--gutter` (16 → 48px page side margin), `--section-y` (72 → 144px s
 - Home hero: H1 6 columns, caption max 3; the photo starts level with the button, its top-left cut 3 columns + 3 gutters wide and 22% + 40px tall; bottom-left notch 1 column square, bottom-right notch 1 column + margin. Cedar Row: facts 2 columns, staircase on columns 4 and 2 (top cut 14% + 40px, step at 30% + 40px), plan heading and text 5 columns.
 - How it works steps: number column 1, title and text from column 2. Investor stories: cards 6 columns, the next one peeks on 7–8, dots centred, prev/next buttons right of the heading.
 - Past deals: heading 1–4, lead 6–8; photos 6 columns + bleed (A 1–6, B 3–8), units box 4 columns (A 5–8, B 1–4), cuts 1 column; name and text 1–4, numbers 5–8.
-- Partners: heading 5 columns; photo 7 columns (Daniel 1–7, Elena 2–8) with a 1-column square cut at the outer top corner; text box 7 columns, offset the other way. Closing CTA box: top-right staircase on the column 7 and 8 lines, steps 1 column tall; bottom-left notch 1 column.
+- Partners: heading 5 columns; photo 7 columns (Daniel 1–7, Elena 2–8) with a 1-column square cut at the outer top corner; text box 7 columns, offset the other way. Closing CTA box: one top-right box cut, 1 column square (column 8); bottom-left notch 1 column.
 - Page hero: copy 1–4, photo 5–8 with a top-left cut 1 column + gutter. Offering: photo 4–8 (5 columns), level with the lead paragraph. Guide: cover on 5–8.
 - Offering: figures 2 columns each (four a row), rent figures 2 each, section heading and intro 6 columns, timeline date 2 columns + gutter. Tables: Projected returns label and each case 2 columns; Amount raised Class 2, the four figures share 6; Income vs Growth title 2, each class 3.
 - Team: heading block first, then the photo (top-right cut 2 columns, bottom-right notch 1 column); office value cards 3 columns, two a row; legal details label 3, value 5. Book: people cards 3 | 3 | 2, days 2 columns, four a row.
@@ -125,7 +125,7 @@ Layout: `--gutter` (16 → 48px page side margin), `--section-y` (72 → 144px s
 **Phone grid (600px and under), from 27 Nov 2026.** 4 columns, 16px gutter (`--space-4`), 16px page margins (one column = 77.5px at 390). `--pcol` is one phone column; site.css section 7.
 - Buttons 2 columns minimum with 16px side padding; labels that don't fit go 3 columns.
 - Home hero: top-left cut 2 columns + gutter, bottom-left notch 1 column, bottom-right 1 column + margin; caption full width. Cedar Row: same staircase as tablet; plan text max 4 columns. Investor stories: the tablet slider, cards 3 columns, the next one peeks on column 4, pagination dots centred, swipe or tap a dot.
-- Past deals units box 3 columns (2–4). Partners: "Read our full story" 48px under the partners (tablet too; 144px on desktop); photos full width with the 1-column corner cut; facts as a list (figure left, label right). Closing CTA box: the tablet staircase at half size.
+- Past deals units box 3 columns (2–4). Partners: "Read our full story" 48px under the partners (tablet too; 144px on desktop); photos full width with the 1-column corner cut; facts as a list (figure left, label right). Closing CTA box: one top-right box cut, half a column square, like the bottom-left notch.
 - Offering: hero photo cut 1 column + gutter; figures 2 columns each; timeline date 1 column + gutter; Income/Growth class tables label 2, value 2; Amount raised 6 columns wide (scrolls), Class 2, figures 1. Income vs Growth: two tabs (Class A · Income, Class B · Growth) show one class next to the row titles, 2 + 2 columns.
 - Team: office value cards 2 columns each; Book: days 2 columns, two a row. Track record tables 8 columns wide, scrolling under a sticky Property column (2 columns), Held/Bought from column 3. Guide: Good to read with label 1 column + gutter; sample pages 3 columns; reader quote box 2–4, photo step 1 column.
 
@@ -135,6 +135,7 @@ Proximity rule: things that belong together sit close; the next step gets a bigg
 
 - `--radius` 2px: buttons, inputs, cards. `--radius-round`: round buttons (slider arrows), dots, chips. No other radii.
 - **The cut** (brand shape): a two-step staircase at top-right plus a small step at bottom-left.
+  On tablet and phone the CTA box uses a single top-right box cut instead of the staircase (all CtaBox variants).
   Used on the CTA box (step 40px, 28px on phones), the booking confirmation ticket (32px) and every
   pop-up (`--cut-step` 48px, 36px under 900px; `--cut-notch` 48 / 32 / 24px).
   Known gap: the CTA box and ticket step sizes are written in site.css, not yet tokens.
@@ -306,6 +307,7 @@ state; this log holds the history.
 - 27 Nov 2026 (Zoltan reviewed the canvas Tab-* and Ph-* boards): tablet 8-column and phone 4-column grids built into the site (section 3, site.css section 7). Nav on tablet and phone: Book button and a 40px burger button that turns into an X, menu fades in and out in 0.2s. Phone Income vs Growth table becomes a two-tab switcher. Guide cover gets a property photo with a small box cut (all sizes). Desktop testimonials: cards 5 columns, one gutter apart, third card peeks in. Desktop pages otherwise pixel-identical.
 - 27 Nov 2026 (Zoltan, canvas comment): Home "Read our full story" link sits 48px (`--space-7`) under the partners on tablet and phone, instead of 144px. Desktop unchanged.
 - 27 Nov 2026 (Zoltan): Home Cedar Row facts follow the 12-column grid: level with the photo's first left step on desktop (808px − 9 button heights, the same at every width), inside the photo's top-left cut on tablet (601–900px); at 901–1024px level with the photo's first left step (37% down). Replaces the 26 Nov `.of-intro` wrapper and `--space-9` spacer, whose markup never landed. Code now matches the canvas.
+- 27 Nov 2026 (Zoltan, canvas comment): every CtaBox variant on tablet and phone has one top-right box cut instead of the two-step staircase (tablet 1 column square, phone half a column square, the same size as the bottom-left notch). Desktop keeps the staircase. Code and canvas site.css changed together.
 - 27 Nov 2026 (Zoltan, canvas comment): Home "Raised so far" bar, amount and percent count up from zero when they scroll into view (section 5.6).
 - 27 Nov 2026 (Zoltan, canvas comment): every figure on the site is Newsreader 300. Track record numbers, the Raised so far amount and the partners' facts were 400 (too bold).
 - 27 Nov 2026 (Zoltan, canvas comment): Home hero on desktop: Book an intro call moves to the bottom of the copy column, 32px above the Minimum $50,000 caption, instead of right under the H1. Tablet and phone unchanged.
