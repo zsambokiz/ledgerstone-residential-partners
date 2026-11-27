@@ -113,7 +113,7 @@ Layout: `--gutter` (16 → 48px page side margin), `--section-y` (72 → 144px s
 - Tables: Amount raised Class 1–4, figures 2 columns each. Projected returns full width: labels within 1–3, Downside 7–8, Base case 9–10 (mint panel exactly those columns), Upside 11–12. Income vs Growth: labels 1–3, Income 4–7, Growth 8–11. Track record tables: six 2-column blocks (Sold deals show one "Held" column, e.g. 2017–2022).
 
 **Tablet grid (601–1024px), from 27 Nov 2026.** 8 columns, 24px gutter (`--grid-gap`), 16px page margins (one column = 79.25px at 834). `--tcol` is one tablet column; rules are in site.css section 7. Most layouts below apply up to 900px; buttons are 2 columns minimum (3 when the label doesn't fit) up to 1024px.
-- Home hero: H1 6 columns, caption max 3; the photo starts level with the button, its top-left cut 3 columns + 3 gutters wide; bottom-left notch 1 column square, bottom-right notch 1 column + margin. Cedar Row: facts 2 columns, staircase on columns 4 and 2, plan heading and text 5 columns.
+- Home hero: H1 6 columns, caption max 3; the photo starts level with the button, its top-left cut 3 columns + 3 gutters wide and 22% + 40px tall; bottom-left notch 1 column square, bottom-right notch 1 column + margin. Cedar Row: facts 2 columns, staircase on columns 4 and 2, plan heading and text 5 columns.
 - How it works steps: number column 1, title and text from column 2. Investor stories: cards 6 columns, the next one peeks on 7–8, dots centred.
 - Past deals: heading 1–4, lead 6–8; photos 6 columns + bleed (A 1–6, B 3–8), units box 4 columns (A 5–8, B 1–4), cuts 1 column; name and text 1–4, numbers 5–8.
 - Partners: heading 5 columns; photo 7 columns (Daniel 1–7, Elena 2–8) with a 1-column square cut at the outer top corner; text box 7 columns, offset the other way. Closing CTA box: top-right staircase on the column 7 and 8 lines, steps 1 column tall; bottom-left notch 1 column.
@@ -309,3 +309,4 @@ state; this log holds the history.
 - 27 Nov 2026 (Zoltan, canvas comment): Home "Raised so far" bar, amount and percent count up from zero when they scroll into view (section 5.6).
 - 27 Nov 2026 (Zoltan, canvas comment): every figure on the site is Newsreader 300. Track record numbers, the Raised so far amount and the partners' facts were 400 (too bold).
 - 27 Nov 2026 (Zoltan, canvas comment): Home hero on desktop: Book an intro call moves to the bottom of the copy column, 32px above the Minimum $50,000 caption, instead of right under the H1. Tablet and phone unchanged.
+- 27 Nov 2026 (Zoltan, canvas comment): Home hero on tablet (601–900px): the photo's top-left cut is 40px taller (22% + 40px), same width.

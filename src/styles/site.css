@@ -1387,13 +1387,14 @@ body{overflow-x:clip}
   .g12 .v3-hero .ls-caption{grid-row:3;grid-column:1;position:relative;z-index:2;justify-self:start}
   .g12 .v3-hero .v3-photos{grid-row:2 / span 3;grid-column:1;margin-top:var(--space-6);align-self:start}
   .g12 .v3-hero .v3-copy h1{width:calc(6 * var(--tcol) + 5 * var(--grid-gap));max-width:none}
-  /* Bottom-right notch: 1 column + the 16px page margin wide (the photo bleeds into the margin), 30% tall.
+  /* Top-left cut: 3 columns + 3 gutters wide, 22% + 40px tall (Zoltan, 27 Nov: 40px taller).
+     Bottom-right notch: 1 column + the 16px page margin wide (the photo bleeds into the margin), 30% tall.
      Bottom-left notch: a square, 1 column wide and 1 column tall */
   .g12 .v3-ph-main{clip-path:polygon(
     calc(3 * (var(--tcol) + var(--grid-gap))) 0, 100% 0,
     100% 70%, calc(100% - var(--tcol) - var(--space-4)) 70%, calc(100% - var(--tcol) - var(--space-4)) 100%,
     var(--tcol) 100%, var(--tcol) calc(100% - var(--tcol)), 0 calc(100% - var(--tcol)),
-    0 22%, calc(3 * (var(--tcol) + var(--grid-gap))) 22%)}
+    0 calc(22% + 40px), calc(3 * (var(--tcol) + var(--grid-gap))) calc(22% + 40px))}
   /* Cedar Row: facts max 2 columns; photo's top-left staircase on column lines like the hero (top starts on column 4, the step on column 2) */
   .g12 .of-facts-top{max-width:calc(2 * var(--tcol) + var(--grid-gap))}
   /* Photo starts level with the subheading (Raleigh, North Carolina); subheading and facts sit inside its top-left cut */
