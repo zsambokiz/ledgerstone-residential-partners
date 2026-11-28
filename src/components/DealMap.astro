@@ -1,0 +1,283 @@
+---
+/**
+ * DealMap: the 11 deals on a dotted map of the Carolinas (canvas component "DealMap", light | dark).
+ * One pin per city with its deal count. Hover (or tap / focus) a pin or a city in the list: the other pins and cities dim,
+ * a photo card and two data cards pop up beside the map (in a row under it on tablet and phone), and the first deal's
+ * story shows under the map. Used on Track record (dark), in place of the past-deal case studies.
+ * Photos: we only have photos of 4 projects, so they stand in for the others for now.
+ * The dots are SVG strokes (dash 0, round caps): one path per row of dots, generated once from the US states outline.
+ */
+interface Props { variant?: 'light' | 'dark' }
+const { variant = 'light' } = Astro.props;
+
+// [sold?, held (sold) or bought (owned), units, price, target IRR, result: actual IRR (sold) or cash paid a year (owned), below target?]
+const D: Record<string, [boolean, string, number, string, string, string, boolean?]> = {
+  'Hawthorne Flats': [true, '2017–2022', 212, '$18.4M', '15%', '17.8%'],
+  'Brookline Commons': [true, '2018–2023', 264, '$26.1M', '13%', '14.1%'],
+  'Larkspur Court': [true, '2018–2024', 96, '$11.8M', '13%', '15.2%'],
+  'Mill Creek Apartments': [true, '2019–2024', 168, '$14.2M', '11%', '6.2%', true],
+  'Ashby Station': [false, '2020', 124, '$19.6M', '14%', '7.4%'],
+  'Wren Hollow': [false, '2021', 88, '$13.9M', '13%', '6.9%'],
+  'Granite Mill Lofts': [false, '2021', 140, '$27.2M', '15%', '6.1%'],
+  'Sable Point': [false, '2022', 76, '$12.4M', '13%', '5.8%'],
+  'Quarry Ridge': [false, '2022', 96, '$22.1M', '14%', '6.3%'],
+  'Fenwick Row': [false, '2023', 80, '$18.9M', '14%', '5.2%'],
+  'Harbor Oaks': [false, '2024', 76, '$25.4M', '15%', '3.9%'],
+};
+const cities = [
+  {
+    "name": "Asheville",
+    "state": "NC",
+    "x": 26.54,
+    "y": 26.47,
+    "side": "",
+    "deals": [
+      "Wren Hollow"
+    ],
+    "photo": "/images/hero-facade.jpg"
+  },
+  {
+    "name": "Charlotte",
+    "state": "NC",
+    "x": 41.66,
+    "y": 33.59,
+    "side": "",
+    "deals": [
+      "Hawthorne Flats",
+      "Ashby Station"
+    ],
+    "photo": "/images/past-deal-1.jpg"
+  },
+  {
+    "name": "Greensboro",
+    "state": "NC",
+    "x": 51.01,
+    "y": 18.25,
+    "side": "dm-l",
+    "deals": [
+      "Mill Creek Apartments"
+    ],
+    "photo": "/images/past-deal-3.jpg"
+  },
+  {
+    "name": "Durham",
+    "state": "NC",
+    "x": 58.9,
+    "y": 19.6,
+    "side": "dm-t",
+    "deals": [
+      "Brookline Commons",
+      "Granite Mill Lofts"
+    ],
+    "photo": "/images/past-deal-2.jpg"
+  },
+  {
+    "name": "Raleigh",
+    "state": "NC",
+    "x": 61.23,
+    "y": 23.45,
+    "side": "dm-b",
+    "deals": [
+      "Quarry Ridge"
+    ],
+    "photo": "/images/past-deal-2.jpg"
+  },
+  {
+    "name": "Wilmington",
+    "state": "NC",
+    "x": 67.71,
+    "y": 51.54,
+    "side": "",
+    "deals": [
+      "Larkspur Court",
+      "Sable Point"
+    ],
+    "photo": "/images/hero-facade.jpg"
+  },
+  {
+    "name": "Greenville",
+    "state": "SC",
+    "x": 27.74,
+    "y": 40.04,
+    "side": "",
+    "deals": [
+      "Fenwick Row"
+    ],
+    "photo": "/images/past-deal-3.jpg"
+  },
+  {
+    "name": "Charleston",
+    "state": "SC",
+    "x": 49.81,
+    "y": 78.23,
+    "side": "",
+    "deals": [
+      "Harbor Oaks"
+    ],
+    "photo": "/images/past-deal-1.jpg"
+  }
+];
+const stories: Record<string, { where: string; text: string; link: string }> = {
+  "Hawthorne Flats": {
+    "where": "Charlotte, NC · 2017 to 2022",
+    "text": "Our first deal, bought from a family owner who had not raised rents in six years. We <strong>renovated all 212 kitchens</strong> while residents stayed, <strong>added a fitness room and a dog park</strong> on unused land, and <strong>cut water costs by a third</strong> with new fittings. Rents rose 24% in five years, and the sale returned <strong>2.1 times investors' money</strong>.",
+    "link": "/track-record/hawthorne-flats"
+  },
+  "Brookline Commons": {
+    "where": "Durham, NC · 2018 to 2023",
+    "text": "A modern mid-rise close to Duke, bought from a developer who wanted out after lease-up. We <strong>upgraded 190 interiors</strong>, turned an empty business centre into <strong>co-working space residents pay for</strong>, and <strong>refinanced in year three</strong>, returning 40% of investors' capital early. The sale came in <strong>above plan</strong>: 14.1% a year against a 13% target.",
+    "link": ""
+  },
+  "Mill Creek Apartments": {
+    "where": "Greensboro, NC · 2019 to 2024",
+    "text": "The deal that fell short. <strong>Insurance costs doubled</strong> after two storm seasons, and the roofs needed <strong>$1.1M of repairs</strong> our inspection missed. We paused distributions for three quarters, <strong>told investors first</strong>, and held on rather than sell cheaply. It returned <strong>6.2% a year against an 11% target</strong>. We now pay for a second roof survey on every deal.",
+    "link": ""
+  },
+  "Larkspur Court": {
+    "where": "Wilmington, NC · 2018 to 2024",
+    "text": "A small community near the coast, bought when its owner retired. We <strong>renovated all 96 homes</strong>, <strong>added a pool and a dog park</strong>, and sold to a national owner. It returned <strong>15.2% a year</strong> against a 13% target.",
+    "link": ""
+  },
+  "Ashby Station": {
+    "where": "Charlotte, NC · owned since 2020",
+    "text": "Bought from an owner who had left 30 homes empty. We <strong>let every empty home within a year</strong>, replaced the boilers and <strong>added covered parking</strong> residents pay for. It pays <strong>7.4% a year in cash</strong>, ahead of plan.",
+    "link": ""
+  },
+  "Wren Hollow": {
+    "where": "Asheville, NC · owned since 2021",
+    "text": "A small garden community in a city that builds very few new homes. We <strong>renovated 60 homes</strong> and <strong>insulated every roof</strong>, which cut heating bills and turnover. It pays <strong>6.9% a year</strong>, and we plan to hold it for seven years.",
+    "link": ""
+  },
+  "Granite Mill Lofts": {
+    "where": "Durham, NC · owned since 2021",
+    "text": "A converted tobacco mill near downtown Durham. We <strong>repaired the original brick and windows</strong>, added a bike room and <strong>turned 40 studios into one-bedroom homes</strong>, the size renters ask for most. It pays <strong>6.1% a year</strong> so far.",
+    "link": ""
+  },
+  "Sable Point": {
+    "where": "Wilmington, NC · owned since 2022",
+    "text": "Close to the university and the river. We <strong>flood-proofed the ground floor</strong> and moved the electrics up, which <strong>lowered the insurance bill</strong>. It pays <strong>5.8% a year</strong>.",
+    "link": ""
+  },
+  "Quarry Ridge": {
+    "where": "Raleigh, NC · owned since 2022",
+    "text": "Ten minutes from Research Triangle Park, where most residents work. We <strong>renovated 70 kitchens</strong>, added <strong>parcel lockers and car chargers</strong>, and kept rent rises below the city average to keep good residents. It pays <strong>6.3% a year</strong>.",
+    "link": ""
+  },
+  "Fenwick Row": {
+    "where": "Greenville, SC · owned since 2023",
+    "text": "Our first deal outside North Carolina, in a city where new employers keep arriving. We are <strong>renovating all 80 homes</strong> over three years, about two a month. It pays <strong>5.2% a year</strong> while the work goes on, as planned.",
+    "link": ""
+  },
+  "Harbor Oaks": {
+    "where": "Charleston, SC · owned since 2024",
+    "text": "Bought in 2024 and still being renovated, so its cash paid is low by plan. We are <strong>replacing every roof and window</strong> before the next storm season. It pays <strong>3.9% a year</strong> for now, and more once the work is done.",
+    "link": ""
+  }
+};
+const order = ["Asheville","Greenville","Charlotte","Greensboro","Durham","Raleigh","Wilmington","Charleston"];
+
+const result = (n: string) => {
+  const d = D[n];
+  return d[0]
+    ? { k: `Sold · held ${d[1]}`, f: d[5], c: `Actual return a year (IRR). Target ${d[4]}.`, m: n, below: !!d[6] }
+    : { k: `Owned since ${d[1]}`, f: d[5], c: `Cash paid a year. Target IRR ${d[4]}.`, m: n, below: false };
+};
+const facts = (n: string) => { const d = D[n]; return { k: 'The property', f: `${d[2]} homes`, c: `Bought for ${d[3]} in ${d[1].slice(0, 4)}.`, m: n, below: false }; };
+const cardsFor = (ds: string[]) => (ds.length > 1 ? [result(ds[0]), result(ds[1])] : [result(ds[0]), facts(ds[0])]);
+const idx = (n: string) => cities.findIndex((c) => c.name === n);
+---
+
+<section class:list={['dm-sec', { 'dm-dark': variant === 'dark' }]} data-dm>
+  <span class="sec-label">Where we invest</span>
+  <div class="v3-wrap">
+    <div class="dm-head">
+      <h2 class="dm-title">Eleven deals, <em>two states</em></h2>
+      <p class="dm-lead">Every property we have bought is within a four-hour drive of our offices in Charlotte and Raleigh. We know the streets, the employers and the rents.</p>
+    </div>
+    <div class="dm-map">
+      {cities.map((c, i) => [
+        <div class="dm-ph dm-ph0 dm-photo" data-dm-city={i} aria-hidden="true"><i class="dm-img" style={`background-image:url('${c.photo}')`}></i><span>{c.deals[0]}</span></div>,
+        ...cardsFor(c.deals).map((d, k) => (
+          <div class={`dm-ph dm-ph${k + 1} dm-data`} data-dm-city={i} aria-hidden="true">
+            <span class="dm-k">{d.k}</span><b class="dm-f">{d.f}</b><span class="dm-c">{d.c}</span>
+            {d.below && <em class="dm-flag">Below target</em>}
+            <span class="dm-m">{d.m}</span>
+          </div>
+        )),
+      ])}
+      <div class="dm-plot">
+        <svg viewBox="0 0 1200 720" aria-hidden="true" focusable="false">
+          <defs>
+            <radialGradient id="dm-fade" cx="52%" cy="40%" r="62%"><stop offset="55%" stop-color="white" /><stop offset="100%" stop-color="white" stop-opacity="0" /></radialGradient>
+            <mask id="dm-mask"><rect width="1200" height="720" fill="url(#dm-fade)" /></mask>
+          </defs>
+          <g class="dm-dots" style="stroke-dasharray:0 18;stroke-width:10.8px">
+            <path class="dm-near" mask="url(#dm-mask)" d="M9 9h936M981 9h0M9 27h990M9 45h1008M9 63h918M9 81h396M9 99h378M9 117h360M9 135h306M9 153h270M9 171h234M9 189h198M9 207h144M9 225h144M9 243h108M9 261h108M9 279h234M9 297h216M9 315h216M9 333h252M9 351h270M9 369h270M9 387h288M9 405h288M9 423h324M9 441h324M9 459h342M9 477h360M9 495h378M9 513h378M9 531h414M9 549h414M9 567h414M9 585h414M9 603h432M9 621h450M9 639h450M9 657h468M9 675h468M9 693h450M9 711h450" />
+            <path class="dm-core" d="M423 81h594M423 99h558M1017 99h18M405 117h576M351 135h576M999 135h0M1053 135h0M297 153h756M279 171h756M243 189h774M189 207h810M1071 207h0M171 225h792M153 243h144M495 243h450M1035 243h0M315 261h162M513 261h432M981 261h0M261 279h234M531 279h450M243 297h252M639 297h324M261 315h360M657 315h234M963 315h0M297 333h342M675 333h180M297 351h360M693 351h144M315 369h360M711 369h108M315 387h378M729 387h90M333 405h378M747 405h54M351 423h378M369 441h342M387 459h306M405 477h270M405 495h270M423 513h252M441 531h216M441 549h180M459 567h126M459 585h126M477 603h54M477 621h54M477 639h36" />
+          </g>
+        </svg>
+        {cities.map((c, i) => (
+          <button type="button" class:list={['dm-pin', c.side]} style={`left:${c.x}%;top:${c.y}%`} data-dm-pin={i} aria-label={`${c.name}: ${c.deals.join(', ')}`}>
+            <i aria-hidden="true"></i><b aria-hidden="true">{c.name} <small>{c.deals.length}</small></b>
+          </button>
+        ))}
+      </div>
+    </div>
+    <div class="dm-story" aria-live="polite">
+      <p class="dm-st-hint">Choose a city on the map or in the list to see what we bought there.</p>
+      {cities.map((c, i) => {
+        const s = stories[c.deals[0]];
+        return (
+          <div class="dm-st dm-st-off" data-dm-city={i}>
+            <h3 class="dm-st-name">{c.deals[0]}</h3>
+            <div class="dm-st-where">{s.where}</div>
+            <p class="dm-st-text" set:html={s.text} />
+            {s.link && <a href={s.link} class="cta-btn dm-st-go">Read the final report</a>}
+          </div>
+        );
+      })}
+    </div>
+    <ul class="dm-list">
+      {order.map((n) => {
+        const c = cities[idx(n)];
+        return (
+          <li data-dm-li={idx(n)}><span class="dm-city">{c.name}, {c.state}</span>{c.deals.map((d) => <span class="dm-deal">{d}</span>)}</li>
+        );
+      })}
+    </ul>
+    <p class="dm-note">North and South Carolina, with the states around them. Pins mark the city, not the street address.</p>
+  </div>
+</section>
+
+<script>
+  // Hover, focus or tap a city (pin or list entry) to show its cards and story. Leaving with the mouse clears it;
+  // a tap on the same pin again clears it too.
+  document.addEventListener('astro:page-load', () => {
+    document.querySelectorAll<HTMLElement>('[data-dm]').forEach((sec) => {
+      let cur = -1;
+      const show = (i: number) => {
+        cur = i;
+        sec.classList.toggle('dm-on', i >= 0);
+        sec.querySelectorAll<HTMLElement>('[data-dm-city]').forEach((el) => {
+          const on = Number(el.dataset.dmCity) === i;
+          if (el.classList.contains('dm-st')) el.classList.toggle('dm-st-off', !on);
+          else el.classList.toggle('dm-show', on);
+        });
+        sec.querySelector('.dm-st-hint')?.classList.toggle('dm-st-off', i >= 0);
+        sec.querySelectorAll<HTMLElement>('[data-dm-pin]').forEach((el) => el.classList.toggle('dm-hit', Number(el.dataset.dmPin) === i));
+        sec.querySelectorAll<HTMLElement>('[data-dm-li]').forEach((el) => el.classList.toggle('dm-hit', Number(el.dataset.dmLi) === i));
+      };
+      const hoverable = matchMedia('(hover: hover)').matches;
+      sec.querySelectorAll<HTMLElement>('[data-dm-pin],[data-dm-li]').forEach((el) => {
+        const i = Number(el.dataset.dmPin ?? el.dataset.dmLi);
+        if (hoverable) {
+          el.addEventListener('mouseenter', () => show(i));
+          el.addEventListener('mouseleave', () => show(-1));
+        }
+        // keyboard focus only: a tap also focuses the button, and its click below decides
+        el.addEventListener('focus', () => { if (el.matches(':focus-visible')) show(i); });
+        el.addEventListener('click', () => show(cur === i && !hoverable ? -1 : i));
+      });
+    });
+  });
+</script>

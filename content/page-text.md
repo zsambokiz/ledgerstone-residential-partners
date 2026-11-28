@@ -533,22 +533,31 @@ See "CTA box", Guide.
 - Figures: same as Home "Track record" (11 · 1,420 · $210M* · 4)
 - Note: *Total purchase price of all 11 properties. Figures as at 26 November 2026. Past performance does not guarantee future results.
 
-### Past deals (one at a time)
-- Side label: Past deals
-- H2: What we bought, *what we changed.*
-- Lead: Each of these has been sold, so every number is final. Each one has its own report, including the deal that missed its target.
-- Button on every deal: Read the final report (Hawthorne Flats opens its case study)
-- Photo alt: [deal name], exterior
-- **Bold** = the highlighted words in each story.
+### Deal map (component DealMap, dark; replaced "Past deals (one at a time)" on 28 Nov)
+- Side label: Where we invest
+- H2: Eleven deals, *two states*
+- Lead: Every property we have bought is within a four-hour drive of our offices in Charlotte and Raleigh. We know the streets, the employers and the rents.
+- Map label (screen readers, each pin): [City]: [deal names]. Pin text: [City] [number of deals]
+- Hint under the map (before a city is chosen): Choose a city on the map or in the list to see what we bought there.
+- List: one entry per city, west to east: Asheville, NC · Greenville, SC · Charlotte, NC · Greensboro, NC · Durham, NC · Raleigh, NC · Wilmington, NC · Charleston, SC, each with its deal names.
+- Note: North and South Carolina, with the states around them. Pins mark the city, not the street address.
+- Pop-up cards on hover or tap: a photo card (first deal's name on a tab), two data cards, and the first deal's story under the map. Data card for a one-deal city's second card: The property · [units] homes · Bought for [price] in [year].
+- Button on the Hawthorne Flats story only: Read the final report (opens its case study).
+- **Bold** = the highlighted words in each story. The stories for the 8 deals without a case study are new (28 Nov).
 
-| Deal | Units box | Where, when | Story |
+| Deal | Data card | Where, when | Story |
 |---|---|---|---|
-| Hawthorne Flats | 212 units ($18.4M purchase price) | Charlotte, NC · 2017 to 2022 | Our first deal, bought from a family owner who had not raised rents in six years. We **renovated all 212 kitchens** while residents stayed, **added a fitness room and a dog park** on unused land, and **cut water costs by a third** with new fittings. Rents rose 24% in five years, and the sale returned **2.1 times investors' money.** |
-| Brookline Commons | 264 units ($26.1M purchase price) | Durham, NC · 2018 to 2023 | A modern mid-rise close to Duke, bought from a developer who wanted out after lease-up. We **upgraded 190 interiors**, turned an empty business centre into **co-working space residents pay for**, and refinanced in year three, **returning 40% of investors' capital early.** The sale came in above plan: 14.1% a year against a 13% target. |
-| Mill Creek Apartments | 168 units ($14.2M purchase price) | Greensboro, NC · 2019 to 2024 | **The deal that fell short.** Insurance costs doubled after two storm seasons, and the roofs needed $1.1M of repairs our inspection missed. We **paused distributions for three quarters**, told investors first, and held on rather than sell cheaply. It returned 6.2% a year against an 11% target. **We now pay for a second roof survey on every deal.** Flag: Below its 11% target |
-
-- Button: Show the next deal · Counter: Showing 1 of 3 case studies (2 of 3, 3 of 3; the button goes away at the last one)
-- Fine print: Past performance does not guarantee future results.
+| Hawthorne Flats | Sold · held 2017–2022 · 17.8% · Actual return a year (IRR). Target 15%. | Charlotte, NC · 2017 to 2022 | Our first deal, bought from a family owner who had not raised rents in six years. We **renovated all 212 kitchens** while residents stayed, **added a fitness room and a dog park** on unused land, and **cut water costs by a third** with new fittings. Rents rose 24% in five years, and the sale returned **2.1 times investors' money**. |
+| Brookline Commons | Sold · held 2018–2023 · 14.1% · Actual return a year (IRR). Target 13%. | Durham, NC · 2018 to 2023 | A modern mid-rise close to Duke, bought from a developer who wanted out after lease-up. We **upgraded 190 interiors**, turned an empty business centre into **co-working space residents pay for**, and **refinanced in year three**, returning 40% of investors' capital early. The sale came in **above plan**: 14.1% a year against a 13% target. |
+| Mill Creek Apartments | Sold · held 2019–2024 · 6.2% · Actual return a year (IRR). Target 11%. Flag: Below target | Greensboro, NC · 2019 to 2024 | The deal that fell short. **Insurance costs doubled** after two storm seasons, and the roofs needed **$1.1M of repairs** our inspection missed. We paused distributions for three quarters, **told investors first**, and held on rather than sell cheaply. It returned **6.2% a year against an 11% target**. We now pay for a second roof survey on every deal. |
+| Larkspur Court | Sold · held 2018–2024 · 15.2% · Actual return a year (IRR). Target 13%. | Wilmington, NC · 2018 to 2024 | A small community near the coast, bought when its owner retired. We **renovated all 96 homes**, **added a pool and a dog park**, and sold to a national owner. It returned **15.2% a year** against a 13% target. |
+| Ashby Station | Owned since 2020 · 7.4% · Cash paid a year. Target IRR 14%. | Charlotte, NC · owned since 2020 | Bought from an owner who had left 30 homes empty. We **let every empty home within a year**, replaced the boilers and **added covered parking** residents pay for. It pays **7.4% a year in cash**, ahead of plan. |
+| Wren Hollow | Owned since 2021 · 6.9% · Cash paid a year. Target IRR 13%. | Asheville, NC · owned since 2021 | A small garden community in a city that builds very few new homes. We **renovated 60 homes** and **insulated every roof**, which cut heating bills and turnover. It pays **6.9% a year**, and we plan to hold it for seven years. |
+| Granite Mill Lofts | Owned since 2021 · 6.1% · Cash paid a year. Target IRR 15%. | Durham, NC · owned since 2021 | A converted tobacco mill near downtown Durham. We **repaired the original brick and windows**, added a bike room and **turned 40 studios into one-bedroom homes**, the size renters ask for most. It pays **6.1% a year** so far. |
+| Sable Point | Owned since 2022 · 5.8% · Cash paid a year. Target IRR 13%. | Wilmington, NC · owned since 2022 | Close to the university and the river. We **flood-proofed the ground floor** and moved the electrics up, which **lowered the insurance bill**. It pays **5.8% a year**. |
+| Quarry Ridge | Owned since 2022 · 6.3% · Cash paid a year. Target IRR 14%. | Raleigh, NC · owned since 2022 | Ten minutes from Research Triangle Park, where most residents work. We **renovated 70 kitchens**, added **parcel lockers and car chargers**, and kept rent rises below the city average to keep good residents. It pays **6.3% a year**. |
+| Fenwick Row | Owned since 2023 · 5.2% · Cash paid a year. Target IRR 14%. | Greenville, SC · owned since 2023 | Our first deal outside North Carolina, in a city where new employers keep arriving. We are **renovating all 80 homes** over three years, about two a month. It pays **5.2% a year** while the work goes on, as planned. |
+| Harbor Oaks | Owned since 2024 · 3.9% · Cash paid a year. Target IRR 15%. | Charleston, SC · owned since 2024 | Bought in 2024 and still being renovated, so its cash paid is low by plan. We are **replacing every roof and window** before the next storm season. It pays **3.9% a year** for now, and more once the work is done. |
 
 ### All deals
 - Side label: All deals

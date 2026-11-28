@@ -1,13 +1,13 @@
 ---
 /**
  * Track record: canvas board "TrackRecord".
- * SiteNav (track) · TrackFigures (track-record) · PastDeals (track-record: case study cards, show the next deal) ·
+ * SiteNav (track) · TrackFigures (track-record) · DealMap (dark: the 11 deals on a map, hover a city; replaced the past-deal case studies, 28 Nov) ·
  * all 11 deals as ledger tables · how we calculate · CtaBox (contact) · SiteFooter (full).
  */
 import Layout from '../layouts/Layout.astro';
 import SiteNav from '../components/SiteNav.astro';
 import TrackFigures from '../components/TrackFigures.astro';
-import PastDeals from '../components/PastDeals.astro';
+import DealMap from '../components/DealMap.astro';
 import CtaBox from '../components/CtaBox.astro';
 import SiteFooter from '../components/SiteFooter.astro';
 import SectionHeading from '../components/SectionHeading.astro';
@@ -43,7 +43,7 @@ const terms = [
     <SiteNav current="track" />
     <main>
       <TrackFigures variant="track-record" />
-      <PastDeals variant="track-record" />
+      <DealMap variant="dark" />
 
       <!-- ALL 11 DEALS -->
       <section class="oc-sec">
