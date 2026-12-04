@@ -1827,6 +1827,16 @@ body{overflow-x:clip}
 @media (max-width:1279px){.dm-sto{display:none}}
 a.dm-pin,a.dm-pin:hover,a.dm-deal,a.dm-deal:hover{color:inherit;text-decoration:none}
 button.dm-pin{cursor:default}
+/* touch: the box a tap on a pin opens (city, deals, "Check details" when the deal has a page), in the map's bottom-left corner
+   where there are no pins; never with a mouse on desktop */
+.dm-pop{position:absolute;z-index:3;left:0;bottom:0;box-sizing:border-box;width:calc(2 * var(--col) + var(--grid-gap));display:flex;flex-direction:column;align-items:flex-start;gap:var(--space-1);padding:var(--space-3) var(--space-4);background:var(--bg-raised);border:1px solid var(--line);color:var(--text)}
+.dm-pop[hidden]{display:none}
+.dm-pop-city{margin-bottom:var(--space-1);font-size:var(--text-label);font-weight:500;letter-spacing:var(--tracking-label);line-height:1;text-transform:uppercase;color:var(--accent)}
+.dm-pop-deal{font-family:var(--font-serif);font-size:var(--text-small);line-height:1.3}
+a.dm-pop-go{margin-top:var(--space-2);font-size:var(--text-small);font-weight:500;color:inherit;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.2em}
+.dm-dark .dm-pop{background:linear-gradient(var(--line-on-dark),var(--line-on-dark)),var(--bg-dark);border-color:var(--line-on-dark);color:var(--text-on-dark)}
+.dm-dark .dm-pop-city{color:var(--accent-on-dark)}
+@media (hover:hover) and (min-width:1025px){.dm-pop{display:none}}
 a.dm-deal:hover{text-decoration-line:underline;text-decoration-thickness:1px;text-underline-offset:.2em}
 .dm-list{list-style:none;margin:var(--space-8) 0 0;padding:var(--space-6) 0 0;border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--space-6) var(--grid-gap)}
 .dm-list li{display:flex;flex-direction:column;gap:var(--space-1)}
@@ -1868,6 +1878,7 @@ a.dm-deal:hover{text-decoration-line:underline;text-decoration-thickness:1px;tex
   .g12 .dm-ph{position:relative;left:auto;right:auto;top:auto;bottom:auto;grid-row:2;width:auto;margin-top:var(--space-5)}
   .g12 .dm-ph:not(.dm-show){display:none}
   .g12 .dm-list{grid-template-columns:repeat(4,calc(2 * var(--tcol) + var(--grid-gap)));column-gap:var(--grid-gap)}
+  .g12 .dm-pop{width:calc(2 * var(--tcol) + var(--grid-gap))}
 }
 /* phone: map 4 columns, smaller pins and no names on the map (the list below names them), list 2 x 2 columns */
 @media (max-width:600px){
@@ -1876,6 +1887,7 @@ a.dm-deal:hover{text-decoration-line:underline;text-decoration-thickness:1px;tex
   .g12 .dm-pin i::after{inset:3px}
   .g12 .dm-pin b{display:none}
   .g12 .dm-pin::before{left:-6px;top:-6px;width:12px;height:12px}
+  .g12 .dm-pop{width:calc(2 * var(--pcol) + var(--space-4))}
   /* phone: the photos sit in a row of three under the map instead */
   .g12 .dm-map{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:var(--space-2)}
   .g12 .dm-plot{grid-column:1/-1;grid-row:1}

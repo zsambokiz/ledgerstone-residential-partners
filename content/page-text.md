@@ -541,6 +541,7 @@ See "CTA box", Guide.
 - List: one entry per city, west to east: Asheville, NC · Greenville, SC · Charlotte, NC · Greensboro, NC · Durham, NC · Raleigh, NC · Wilmington, NC · Charleston, SC, each with its deal names.
 - Note: North and South Carolina, with the states around them. Pins mark the city, not the street address.
 - Pop-up cards on hover (mouse only; none on touch screens; the list reacts on desktop only): a photo card (first deal's name on a tab), two data cards, and (1280px and wider only) a small story card top right: the first deal's name, where and when, and its story. Data card for a one-deal city's second card: The property · [units] homes · Bought for [price] in [year].
+- Touch screens (4 Dec): a tap on a pin opens a small box in the map's corner: [City, State], the city's deal names, and a link "Check details" when the first deal has its own page (Hawthorne Flats). No link for the others.
 - No buttons in the cards (4 Dec). Only deals with their own track record page are links: the Charlotte pin and "Hawthorne Flats" in the list open its case study. The other deals are plain text until they have pages (no anchor links).
 - **Bold** = the highlighted words in each story. The stories for the 8 deals without a case study are new (28 Nov).
 

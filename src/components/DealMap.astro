@@ -5,7 +5,8 @@
  * a photo card and two data cards pop up beside the map (in a row under it on tablet and phone), and on wide screens
  * (1280 and up) a small story card of the city's first deal shows top right. Only deals with their own track record page
  * (Hawthorne Flats for now) are links, on the pin and in the list; the rest are plain text. Touch screens get no hover
- * cards at all, and the list only reacts to hover on desktop (1025 and up), so the page never jumps.
+ * cards at all, and the list only reacts to hover on desktop (1025 and up), so the page never jumps. Instead, on touch a tap
+ * on a pin marks it and opens a small box in the map's bottom-left corner (no pins there, so it never covers one): the city, its deals and, when the first deal has a page, a "Check details" link.
  * Used on Track record (dark), in place of the past-deal case studies.
  * Photos: we only have photos of 4 projects, so they stand in for the others for now.
  * The dots are SVG strokes (dash 0, round caps): one path per row of dots, generated once from the US states outline.
@@ -224,6 +225,16 @@ const idx = (n: string) => cities.findIndex((c) => c.name === n);
             </Pin>
           );
         })}
+        {cities.map((c, i) => {
+          const url = pages[c.deals[0]];
+          return (
+            <div class="dm-pop" data-dm-pop={i} hidden>
+              <span class="dm-pop-city">{c.name}, {c.state}</span>
+              {c.deals.map((d) => <span class="dm-pop-deal">{d}</span>)}
+              {url && <a class="dm-pop-go" href={url}>Check details</a>}
+            </div>
+          );
+        })}
       </div>
     </div>
     <ul class="dm-list">
@@ -240,10 +251,12 @@ const idx = (n: string) => cities.findIndex((c) => c.name === n);
 
 <script>
   // Mouse only: hover a pin (or, on desktop, a city in the list) to show its cards; leaving clears it.
-  // Touch screens get no cards. Keyboard focus shows them too. Pins and deal names with a page are plain links.
+  // Touch screens get no cards (a tap opens the pin's box instead). Keyboard focus shows them too. Pins and deal names with a page are plain links.
   document.addEventListener('astro:page-load', () => {
     const hoverable = matchMedia('(hover: hover)');
     const wide = matchMedia('(min-width: 1025px)');
+    const ac = new AbortController();
+    document.addEventListener('astro:before-swap', () => ac.abort(), { once: true });
     document.querySelectorAll<HTMLElement>('[data-dm]').forEach((sec) => {
       let cur = -1;
       const show = (i: number) => {
@@ -256,6 +269,22 @@ const idx = (n: string) => cities.findIndex((c) => c.name === n);
         sec.querySelectorAll<HTMLElement>('[data-dm-pin]').forEach((el) => el.classList.toggle('dm-hit', Number(el.dataset.dmPin) === i));
         sec.querySelectorAll<HTMLElement>('[data-dm-li]').forEach((el) => el.classList.toggle('dm-hit', Number(el.dataset.dmLi) === i));
       };
+      // touch: a tap on a pin opens its box (a second tap, or a tap anywhere else, closes it)
+      const pops = sec.querySelectorAll<HTMLElement>('[data-dm-pop]');
+      const pop = (i: number) => {
+        pops.forEach((el) => { el.hidden = Number(el.dataset.dmPop) !== i; });
+        sec.querySelectorAll<HTMLElement>('[data-dm-pin]').forEach((el) => el.classList.toggle('dm-hit', Number(el.dataset.dmPin) === i));
+      };
+      sec.querySelectorAll<HTMLElement>('[data-dm-pin]').forEach((el) => {
+        el.addEventListener('click', (e) => {
+          if (hoverable.matches) return;
+          e.preventDefault();
+          e.stopPropagation();
+          const i = Number(el.dataset.dmPin);
+          pop(sec.querySelector(`[data-dm-pop="${i}"]`)?.hidden ? i : -1);
+        });
+      });
+      document.addEventListener('click', (e) => { if (!(e.target as Element).closest?.('[data-dm-pop]')) pop(-1); }, { signal: ac.signal });
       sec.querySelectorAll<HTMLElement>('[data-dm-pin],[data-dm-li]').forEach((el) => {
         const i = Number(el.dataset.dmPin ?? el.dataset.dmLi);
         const ok = () => hoverable.matches && (el.dataset.dmPin !== undefined || wide.matches);
