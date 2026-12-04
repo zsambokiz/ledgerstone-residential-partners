@@ -534,7 +534,7 @@ See "CTA box", Guide.
 - Note: *Total purchase price of all 11 properties. Figures as at 26 November 2026. Past performance does not guarantee future results.
 
 ### Deal map (component DealMap, dark; replaced "Past deals (one at a time)" on 28 Nov)
-- Side label: Where we invest
+- Label above the title (plain horizontal text, centred; was a rotated side label until 4 Dec): Where we invest
 - H2: Eleven deals, *two states*
 - Lead: Every property we have bought is within a four-hour drive of our offices in Charlotte and Raleigh. We know the streets, the employers and the rents.
 - Map label (screen readers, each pin): [City]: open [first deal name] when that deal has its own page, else [City]: [deal names]. Pin text: [City] [number of deals]

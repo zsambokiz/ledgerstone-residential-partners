@@ -1775,6 +1775,7 @@ body{overflow-x:clip}
    Light and dark (component DealMap). On Track record (dark) in place of the past-deal case studies */
 .dm-sec{position:relative;background:var(--bg);color:var(--text);padding:var(--section-y) 0;--lt:96px}
 .dm-head{display:flex;flex-direction:column;align-items:center;text-align:center}
+.dm-label{margin:0 0 var(--space-4);font-size:var(--text-label);font-weight:500;letter-spacing:var(--tracking-label);line-height:1;text-transform:uppercase;color:var(--accent)}
 .dm-title{margin:0;font-family:var(--font-serif);font-weight:300;font-size:var(--text-h2);line-height:var(--leading-tight);letter-spacing:var(--tracking-heading);text-wrap:balance}
 .dm-title em{color:var(--accent)}
 .dm-lead{margin:var(--space-5) 0 0;font-size:var(--text-lead);font-weight:300;line-height:1.55;max-width:46ch;text-wrap:pretty}
@@ -1834,7 +1835,7 @@ a.dm-deal:hover{text-decoration-line:underline;text-decoration-thickness:1px;tex
 .dm-note{margin:var(--space-7) 0 0;font-size:var(--text-label);color:var(--text-muted);text-align:center}
 /* dark version: ink background, fog dots, mint pins with the brass ring */
 .dm-dark{background:var(--bg-dark);color:var(--text-on-dark)}
-.dm-dark .sec-label,.dm-dark .dm-title em,.dm-dark .dm-city{color:var(--accent-on-dark)}
+.dm-dark .dm-label,.dm-dark .dm-title em,.dm-dark .dm-city{color:var(--accent-on-dark)}
 .dm-dark .dm-core{stroke:var(--text-on-dark-muted);stroke-opacity:.45}
 .dm-dark .dm-near{stroke:var(--text-on-dark-muted);stroke-opacity:.14}
 .dm-dark .dm-pin i::after{background:var(--accent-on-dark)}
