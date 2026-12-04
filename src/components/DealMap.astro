@@ -2,8 +2,10 @@
 /**
  * DealMap: the 11 deals on a dotted map of the Carolinas (canvas component "DealMap", light | dark).
  * One pin per city with its deal count. Hover (or tap / focus) a pin or a city in the list: the other pins and cities dim,
- * a photo card and two data cards pop up beside the map (in a row under it on tablet and phone), and the first deal's
- * story shows under the map. Used on Track record (dark), in place of the past-deal case studies.
+ * a photo card and two data cards pop up beside the map (in a row under it on tablet and phone), and on wide screens
+ * (1280 and up) a small story card of the city's first deal shows top right. Clicking a pin opens that deal: its own page
+ * where one exists (Hawthorne Flats), otherwise its row in the "All 11 deals" table. On touch screens the first tap shows
+ * the cards and the second opens the deal. Used on Track record (dark), in place of the past-deal case studies.
  * Photos: we only have photos of 4 projects, so they stand in for the others for now.
  * The dots are SVG strokes (dash 0, round caps): one path per row of dots, generated once from the US states outline.
  */
@@ -117,63 +119,55 @@ const cities = [
     "photo": "/images/past-deal-1.jpg"
   }
 ];
-const stories: Record<string, { where: string; text: string; link: string }> = {
+const stories: Record<string, { where: string; text: string }> = {
   "Hawthorne Flats": {
     "where": "Charlotte, NC · 2017 to 2022",
-    "text": "Our first deal, bought from a family owner who had not raised rents in six years. We <strong>renovated all 212 kitchens</strong> while residents stayed, <strong>added a fitness room and a dog park</strong> on unused land, and <strong>cut water costs by a third</strong> with new fittings. Rents rose 24% in five years, and the sale returned <strong>2.1 times investors' money</strong>.",
-    "link": "/track-record/hawthorne-flats"
+    "text": "Our first deal, bought from a family owner who had not raised rents in six years. We <strong>renovated all 212 kitchens</strong> while residents stayed, <strong>added a fitness room and a dog park</strong> on unused land, and <strong>cut water costs by a third</strong> with new fittings. Rents rose 24% in five years, and the sale returned <strong>2.1 times investors' money</strong>."
   },
   "Brookline Commons": {
     "where": "Durham, NC · 2018 to 2023",
-    "text": "A modern mid-rise close to Duke, bought from a developer who wanted out after lease-up. We <strong>upgraded 190 interiors</strong>, turned an empty business centre into <strong>co-working space residents pay for</strong>, and <strong>refinanced in year three</strong>, returning 40% of investors' capital early. The sale came in <strong>above plan</strong>: 14.1% a year against a 13% target.",
-    "link": ""
+    "text": "A modern mid-rise close to Duke, bought from a developer who wanted out after lease-up. We <strong>upgraded 190 interiors</strong>, turned an empty business centre into <strong>co-working space residents pay for</strong>, and <strong>refinanced in year three</strong>, returning 40% of investors' capital early. The sale came in <strong>above plan</strong>: 14.1% a year against a 13% target."
   },
   "Mill Creek Apartments": {
     "where": "Greensboro, NC · 2019 to 2024",
-    "text": "The deal that fell short. <strong>Insurance costs doubled</strong> after two storm seasons, and the roofs needed <strong>$1.1M of repairs</strong> our inspection missed. We paused distributions for three quarters, <strong>told investors first</strong>, and held on rather than sell cheaply. It returned <strong>6.2% a year against an 11% target</strong>. We now pay for a second roof survey on every deal.",
-    "link": ""
+    "text": "The deal that fell short. <strong>Insurance costs doubled</strong> after two storm seasons, and the roofs needed <strong>$1.1M of repairs</strong> our inspection missed. We paused distributions for three quarters, <strong>told investors first</strong>, and held on rather than sell cheaply. It returned <strong>6.2% a year against an 11% target</strong>. We now pay for a second roof survey on every deal."
   },
   "Larkspur Court": {
     "where": "Wilmington, NC · 2018 to 2024",
-    "text": "A small community near the coast, bought when its owner retired. We <strong>renovated all 96 homes</strong>, <strong>added a pool and a dog park</strong>, and sold to a national owner. It returned <strong>15.2% a year</strong> against a 13% target.",
-    "link": ""
+    "text": "A small community near the coast, bought when its owner retired. We <strong>renovated all 96 homes</strong>, <strong>added a pool and a dog park</strong>, and sold to a national owner. It returned <strong>15.2% a year</strong> against a 13% target."
   },
   "Ashby Station": {
     "where": "Charlotte, NC · owned since 2020",
-    "text": "Bought from an owner who had left 30 homes empty. We <strong>let every empty home within a year</strong>, replaced the boilers and <strong>added covered parking</strong> residents pay for. It pays <strong>7.4% a year in cash</strong>, ahead of plan.",
-    "link": ""
+    "text": "Bought from an owner who had left 30 homes empty. We <strong>let every empty home within a year</strong>, replaced the boilers and <strong>added covered parking</strong> residents pay for. It pays <strong>7.4% a year in cash</strong>, ahead of plan."
   },
   "Wren Hollow": {
     "where": "Asheville, NC · owned since 2021",
-    "text": "A small garden community in a city that builds very few new homes. We <strong>renovated 60 homes</strong> and <strong>insulated every roof</strong>, which cut heating bills and turnover. It pays <strong>6.9% a year</strong>, and we plan to hold it for seven years.",
-    "link": ""
+    "text": "A small garden community in a city that builds very few new homes. We <strong>renovated 60 homes</strong> and <strong>insulated every roof</strong>, which cut heating bills and turnover. It pays <strong>6.9% a year</strong>, and we plan to hold it for seven years."
   },
   "Granite Mill Lofts": {
     "where": "Durham, NC · owned since 2021",
-    "text": "A converted tobacco mill near downtown Durham. We <strong>repaired the original brick and windows</strong>, added a bike room and <strong>turned 40 studios into one-bedroom homes</strong>, the size renters ask for most. It pays <strong>6.1% a year</strong> so far.",
-    "link": ""
+    "text": "A converted tobacco mill near downtown Durham. We <strong>repaired the original brick and windows</strong>, added a bike room and <strong>turned 40 studios into one-bedroom homes</strong>, the size renters ask for most. It pays <strong>6.1% a year</strong> so far."
   },
   "Sable Point": {
     "where": "Wilmington, NC · owned since 2022",
-    "text": "Close to the university and the river. We <strong>flood-proofed the ground floor</strong> and moved the electrics up, which <strong>lowered the insurance bill</strong>. It pays <strong>5.8% a year</strong>.",
-    "link": ""
+    "text": "Close to the university and the river. We <strong>flood-proofed the ground floor</strong> and moved the electrics up, which <strong>lowered the insurance bill</strong>. It pays <strong>5.8% a year</strong>."
   },
   "Quarry Ridge": {
     "where": "Raleigh, NC · owned since 2022",
-    "text": "Ten minutes from Research Triangle Park, where most residents work. We <strong>renovated 70 kitchens</strong>, added <strong>parcel lockers and car chargers</strong>, and kept rent rises below the city average to keep good residents. It pays <strong>6.3% a year</strong>.",
-    "link": ""
+    "text": "Ten minutes from Research Triangle Park, where most residents work. We <strong>renovated 70 kitchens</strong>, added <strong>parcel lockers and car chargers</strong>, and kept rent rises below the city average to keep good residents. It pays <strong>6.3% a year</strong>."
   },
   "Fenwick Row": {
     "where": "Greenville, SC · owned since 2023",
-    "text": "Our first deal outside North Carolina, in a city where new employers keep arriving. We are <strong>renovating all 80 homes</strong> over three years, about two a month. It pays <strong>5.2% a year</strong> while the work goes on, as planned.",
-    "link": ""
+    "text": "Our first deal outside North Carolina, in a city where new employers keep arriving. We are <strong>renovating all 80 homes</strong> over three years, about two a month. It pays <strong>5.2% a year</strong> while the work goes on, as planned."
   },
   "Harbor Oaks": {
     "where": "Charleston, SC · owned since 2024",
-    "text": "Bought in 2024 and still being renovated, so its cash paid is low by plan. We are <strong>replacing every roof and window</strong> before the next storm season. It pays <strong>3.9% a year</strong> for now, and more once the work is done.",
-    "link": ""
+    "text": "Bought in 2024 and still being renovated, so its cash paid is low by plan. We are <strong>replacing every roof and window</strong> before the next storm season. It pays <strong>3.9% a year</strong> for now, and more once the work is done."
   }
 };
+// where a deal opens: its own page if it has one, else its row in the Track record table (rows carry id="deal-<slug>")
+const pages: Record<string, string> = { 'Hawthorne Flats': '/track-record/hawthorne-flats' };
+const href = (n: string) => pages[n] ?? `/track-record#deal-${n.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`;
 const order = ["Asheville","Greenville","Charlotte","Greensboro","Durham","Raleigh","Wilmington","Charleston"];
 
 const result = (n: string) => {
@@ -204,6 +198,11 @@ const idx = (n: string) => cities.findIndex((c) => c.name === n);
             <span class="dm-m">{d.m}</span>
           </div>
         )),
+        <div class="dm-ph dm-ph3 dm-sto" data-dm-city={i} aria-hidden="true">
+          <h3 class="dm-st-name">{c.deals[0]}</h3>
+          <div class="dm-st-where">{stories[c.deals[0]].where}</div>
+          <p class="dm-st-text" set:html={stories[c.deals[0]].text} />
+        </div>,
       ])}
       <div class="dm-plot">
         <svg viewBox="0 0 1200 720" aria-hidden="true" focusable="false">
@@ -217,31 +216,17 @@ const idx = (n: string) => cities.findIndex((c) => c.name === n);
           </g>
         </svg>
         {cities.map((c, i) => (
-          <button type="button" class:list={['dm-pin', c.side]} style={`left:${c.x}%;top:${c.y}%`} data-dm-pin={i} aria-label={`${c.name}: ${c.deals.join(', ')}`}>
+          <a class:list={['dm-pin', c.side]} href={href(c.deals[0])} style={`left:${c.x}%;top:${c.y}%`} data-dm-pin={i} aria-label={`${c.name}: open ${c.deals[0]}`}>
             <i aria-hidden="true"></i><b aria-hidden="true">{c.name} <small>{c.deals.length}</small></b>
-          </button>
+          </a>
         ))}
       </div>
-    </div>
-    <div class="dm-story" aria-live="polite">
-      <p class="dm-st-hint">Choose a city on the map or in the list to see what we bought there.</p>
-      {cities.map((c, i) => {
-        const s = stories[c.deals[0]];
-        return (
-          <div class="dm-st dm-st-off" data-dm-city={i}>
-            <h3 class="dm-st-name">{c.deals[0]}</h3>
-            <div class="dm-st-where">{s.where}</div>
-            <p class="dm-st-text" set:html={s.text} />
-            {s.link && <a href={s.link} class="cta-btn dm-st-go">Read the final report</a>}
-          </div>
-        );
-      })}
     </div>
     <ul class="dm-list">
       {order.map((n) => {
         const c = cities[idx(n)];
         return (
-          <li data-dm-li={idx(n)}><span class="dm-city">{c.name}, {c.state}</span>{c.deals.map((d) => <span class="dm-deal">{d}</span>)}</li>
+          <li data-dm-li={idx(n)}><span class="dm-city">{c.name}, {c.state}</span>{c.deals.map((d) => <a class="dm-deal" href={href(d)}>{d}</a>)}</li>
         );
       })}
     </ul>
@@ -250,8 +235,8 @@ const idx = (n: string) => cities.findIndex((c) => c.name === n);
 </section>
 
 <script>
-  // Hover, focus or tap a city (pin or list entry) to show its cards and story. Leaving with the mouse clears it;
-  // a tap on the same pin again clears it too.
+  // Hover, focus or tap a city (pin or list entry) to show its cards. Leaving with the mouse clears it.
+  // A pin is a link to its deal: with a mouse a click opens it; on touch the first tap shows the cards, the second opens it.
   document.addEventListener('astro:page-load', () => {
     document.querySelectorAll<HTMLElement>('[data-dm]').forEach((sec) => {
       let cur = -1;
@@ -260,10 +245,8 @@ const idx = (n: string) => cities.findIndex((c) => c.name === n);
         sec.classList.toggle('dm-on', i >= 0);
         sec.querySelectorAll<HTMLElement>('[data-dm-city]').forEach((el) => {
           const on = Number(el.dataset.dmCity) === i;
-          if (el.classList.contains('dm-st')) el.classList.toggle('dm-st-off', !on);
-          else el.classList.toggle('dm-show', on);
+          el.classList.toggle('dm-show', on);
         });
-        sec.querySelector('.dm-st-hint')?.classList.toggle('dm-st-off', i >= 0);
         sec.querySelectorAll<HTMLElement>('[data-dm-pin]').forEach((el) => el.classList.toggle('dm-hit', Number(el.dataset.dmPin) === i));
         sec.querySelectorAll<HTMLElement>('[data-dm-li]').forEach((el) => el.classList.toggle('dm-hit', Number(el.dataset.dmLi) === i));
       };
@@ -276,7 +259,10 @@ const idx = (n: string) => cities.findIndex((c) => c.name === n);
         }
         // keyboard focus only: a tap also focuses the button, and its click below decides
         el.addEventListener('focus', () => { if (el.matches(':focus-visible')) show(i); });
-        el.addEventListener('click', () => show(cur === i && !hoverable ? -1 : i));
+        el.addEventListener('click', (e) => {
+          if (hoverable || (e.target as HTMLElement).closest('.dm-deal')) return;
+          if (cur !== i || el.dataset.dmLi) { if (el.dataset.dmPin) e.preventDefault(); show(cur === i ? -1 : i); }
+        });
       });
     });
   });

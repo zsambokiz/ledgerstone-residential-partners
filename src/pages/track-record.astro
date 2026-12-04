@@ -29,6 +29,8 @@ const owned = [
   { name: 'Fenwick Row', city: 'Greenville, SC', bought: '2023', units: '80', price: '$18.9M', target: '14%', cash: '5.2%' },
   { name: 'Harbor Oaks', city: 'Charleston, SC', bought: '2024', units: '76', price: '$25.4M', target: '15%', cash: '3.9%' },
 ];
+// row anchors: the deal map's pins and list link here (deals without their own page yet)
+const rowId = (n: string) => `deal-${n.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`;
 const terms = [
   ['Actual IRR', 'sold deals', 'The return a year investors actually got, after all fees, counting every distribution and the sale.'],
   ['Target IRR', '', 'The return a year we projected in the offering documents, before buying. We never change it afterwards.'],
@@ -52,10 +54,10 @@ const terms = [
           <SectionHeading title="All 11 deals, <em>target next to result</em>" intro="Sold deals show the final return a year (IRR). Deals we still own show the cash paid to investors a year so far, not a guess at the final return." />
           <DataTable variant="wide" size="lt-deals lt-track" caption="Sold: 4 deals"
             head={['Property', 'Held', 'Units', 'Price', 'Target IRR', 'Actual IRR']}
-            rows={sold.map((d) => ({ h: d.name, sub: d.city, cells: [`${d.bought}–${d.sold}`, d.units, d.price, d.target, { v: d.actual, cls: 'num', flag: d.below ? 'Below target' : undefined }] }))} />
+            rows={sold.map((d) => ({ id: rowId(d.name), h: d.name, sub: d.city, cells: [`${d.bought}–${d.sold}`, d.units, d.price, d.target, { v: d.actual, cls: 'num', flag: d.below ? 'Below target' : undefined }] }))} />
           <DataTable variant="wide" size="lt-deals lt-track" caption="Still owned: 7 deals"
             head={['Property', 'Bought', 'Units', 'Price', 'Target IRR', 'Cash paid a year']}
-            rows={owned.map((d) => ({ h: d.name, sub: d.city, cells: [d.bought, d.units, d.price, d.target, d.cash] }))}
+            rows={owned.map((d) => ({ id: rowId(d.name), h: d.name, sub: d.city, cells: [d.bought, d.units, d.price, d.target, d.cash] }))}
             foot={{ h: 'All 11 deals', cells: [{ v: '' }, '1,420', '$210.0M', { v: '' }, { v: '' }] }} />
           <p class="oc-note">Harbor Oaks was bought in 2024 and is still being renovated, so its cash paid is low by plan. Every deal sends a quarterly report to its investors.</p>
         </div>

@@ -5,11 +5,11 @@
  *   wide    many columns; scrolls sideways on phones inside .oc-table-wrap
  * Cells: a string is a right-aligned number (class "num"). An object can carry
  * { v, sub, cls, flag }: sub = small grey line under, flag = rust "Below target" tag.
- * Row label: { h, sub, when } (when = the narrow date column of a timeline).
+ * Row label: { h, sub, when, id } (when = the narrow date column of a timeline; id = anchor for links to that row).
  * size: extra min-width class for wide tables (lt-wide, lt-deals, lt-before).
  */
 type Cell = string | { v: string; sub?: string; cls?: string; flag?: string; html?: boolean };
-interface Row { h: string; sub?: string; when?: boolean; html?: boolean; cells: Cell[] }
+interface Row { h: string; sub?: string; when?: boolean; html?: boolean; id?: string; cells: Cell[] }
 interface Props {
   variant?: 'ledger' | 'wide';
   caption?: string;
@@ -30,7 +30,7 @@ const wrapAttrs = isWide ? { class: 'oc-table-wrap' } : {};
     {caption && <caption>{caption}</caption>}
     {head && <thead><tr>{head.map((h, i) => { const o = typeof h === 'string' ? { v: h, cls: i ? 'num' : undefined } : h; return <th class={o.cls}>{o.v}</th>; })}</tr></thead>}
     <tbody>
-      {rows.map((r) => (<tr><th scope="row" class={r.when ? 'when' : undefined}>{r.html ? <Fragment set:html={r.h} /> : r.h}{r.sub && <span class="sub">{r.sub}</span>}</th>{r.cells.map((c) => { const o = cell(c); return <td class={o.cls}>{o.html ? <Fragment set:html={o.v} /> : o.v}{o.sub && <span class="sub">{o.sub}</span>}{o.flag && <span class="pd-flag">{o.flag}</span>}</td>; })}</tr>))}
+      {rows.map((r) => (<tr id={r.id}><th scope="row" class={r.when ? 'when' : undefined}>{r.html ? <Fragment set:html={r.h} /> : r.h}{r.sub && <span class="sub">{r.sub}</span>}</th>{r.cells.map((c) => { const o = cell(c); return <td class={o.cls}>{o.html ? <Fragment set:html={o.v} /> : o.v}{o.sub && <span class="sub">{o.sub}</span>}{o.flag && <span class="pd-flag">{o.flag}</span>}</td>; })}</tr>))}
     </tbody>
     {foot && <tfoot><tr><th scope="row">{foot.h}</th>{foot.cells.map((c) => { const o = cell(c); return <td class={o.cls}>{o.v}</td>; })}</tr></tfoot>}
   </table>

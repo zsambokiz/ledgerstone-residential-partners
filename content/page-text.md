@@ -537,12 +537,11 @@ See "CTA box", Guide.
 - Side label: Where we invest
 - H2: Eleven deals, *two states*
 - Lead: Every property we have bought is within a four-hour drive of our offices in Charlotte and Raleigh. We know the streets, the employers and the rents.
-- Map label (screen readers, each pin): [City]: [deal names]. Pin text: [City] [number of deals]
-- Hint under the map (before a city is chosen): Choose a city on the map or in the list to see what we bought there.
+- Map label (screen readers, each pin): [City]: open [first deal name]. Pin text: [City] [number of deals]
 - List: one entry per city, west to east: Asheville, NC · Greenville, SC · Charlotte, NC · Greensboro, NC · Durham, NC · Raleigh, NC · Wilmington, NC · Charleston, SC, each with its deal names.
 - Note: North and South Carolina, with the states around them. Pins mark the city, not the street address.
-- Pop-up cards on hover or tap: a photo card (first deal's name on a tab), two data cards, and the first deal's story under the map. Data card for a one-deal city's second card: The property · [units] homes · Bought for [price] in [year].
-- Button on the Hawthorne Flats story only: Read the final report (opens its case study).
+- Pop-up cards on hover or tap: a photo card (first deal's name on a tab), two data cards, and (1280px and wider only) a small story card top right: the first deal's name, where and when, and its story. Data card for a one-deal city's second card: The property · [units] homes · Bought for [price] in [year].
+- No buttons in the cards (4 Dec): a pin opens its city's first deal, and each deal name in the list opens that deal. Hawthorne Flats opens its case study; the other deals open their row in "All 11 deals" until they have pages.
 - **Bold** = the highlighted words in each story. The stories for the 8 deals without a case study are new (28 Nov).
 
 | Deal | Data card | Where, when | Story |
