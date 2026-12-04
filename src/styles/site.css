@@ -1824,9 +1824,8 @@ body{overflow-x:clip}
 .dm-st-text{margin:var(--space-3) 0 0;font-size:var(--text-small);line-height:1.5}
 .dm-st-text strong{font-weight:500}
 @media (max-width:1279px){.dm-sto{display:none}}
-.lt tr[id]{scroll-margin-top:var(--space-9)}
-.lt tr:target>*{background:var(--panel)}
 a.dm-pin,a.dm-pin:hover,a.dm-deal,a.dm-deal:hover{color:inherit;text-decoration:none}
+button.dm-pin{cursor:default}
 a.dm-deal:hover{text-decoration-line:underline;text-decoration-thickness:1px;text-underline-offset:.2em}
 .dm-list{list-style:none;margin:var(--space-8) 0 0;padding:var(--space-6) 0 0;border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--space-6) var(--grid-gap)}
 .dm-list li{display:flex;flex-direction:column;gap:var(--space-1)}

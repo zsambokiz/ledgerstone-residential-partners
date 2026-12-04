@@ -3,9 +3,10 @@
  * DealMap: the 11 deals on a dotted map of the Carolinas (canvas component "DealMap", light | dark).
  * One pin per city with its deal count. Hover (or tap / focus) a pin or a city in the list: the other pins and cities dim,
  * a photo card and two data cards pop up beside the map (in a row under it on tablet and phone), and on wide screens
- * (1280 and up) a small story card of the city's first deal shows top right. Clicking a pin opens that deal: its own page
- * where one exists (Hawthorne Flats), otherwise its row in the "All 11 deals" table. On touch screens the first tap shows
- * the cards and the second opens the deal. Used on Track record (dark), in place of the past-deal case studies.
+ * (1280 and up) a small story card of the city's first deal shows top right. Only deals with their own track record page
+ * (Hawthorne Flats for now) are links, on the pin and in the list; the rest are plain text. Touch screens get no hover
+ * cards at all, and the list only reacts to hover on desktop (1025 and up), so the page never jumps.
+ * Used on Track record (dark), in place of the past-deal case studies.
  * Photos: we only have photos of 4 projects, so they stand in for the others for now.
  * The dots are SVG strokes (dash 0, round caps): one path per row of dots, generated once from the US states outline.
  */
@@ -165,9 +166,8 @@ const stories: Record<string, { where: string; text: string }> = {
     "text": "Bought in 2024 and still being renovated, so its cash paid is low by plan. We are <strong>replacing every roof and window</strong> before the next storm season. It pays <strong>3.9% a year</strong> for now, and more once the work is done."
   }
 };
-// where a deal opens: its own page if it has one, else its row in the Track record table (rows carry id="deal-<slug>")
+// deals with their own track record page: only these are links (pin and list); add a deal here when its page exists
 const pages: Record<string, string> = { 'Hawthorne Flats': '/track-record/hawthorne-flats' };
-const href = (n: string) => pages[n] ?? `/track-record#deal-${n.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`;
 const order = ["Asheville","Greenville","Charlotte","Greensboro","Durham","Raleigh","Wilmington","Charleston"];
 
 const result = (n: string) => {
@@ -215,18 +215,22 @@ const idx = (n: string) => cities.findIndex((c) => c.name === n);
             <path class="dm-core" d="M423 81h594M423 99h558M1017 99h18M405 117h576M351 135h576M999 135h0M1053 135h0M297 153h756M279 171h756M243 189h774M189 207h810M1071 207h0M171 225h792M153 243h144M495 243h450M1035 243h0M315 261h162M513 261h432M981 261h0M261 279h234M531 279h450M243 297h252M639 297h324M261 315h360M657 315h234M963 315h0M297 333h342M675 333h180M297 351h360M693 351h144M315 369h360M711 369h108M315 387h378M729 387h90M333 405h378M747 405h54M351 423h378M369 441h342M387 459h306M405 477h270M405 495h270M423 513h252M441 531h216M441 549h180M459 567h126M459 585h126M477 603h54M477 621h54M477 639h36" />
           </g>
         </svg>
-        {cities.map((c, i) => (
-          <a class:list={['dm-pin', c.side]} href={href(c.deals[0])} style={`left:${c.x}%;top:${c.y}%`} data-dm-pin={i} aria-label={`${c.name}: open ${c.deals[0]}`}>
-            <i aria-hidden="true"></i><b aria-hidden="true">{c.name} <small>{c.deals.length}</small></b>
-          </a>
-        ))}
+        {cities.map((c, i) => {
+          const url = pages[c.deals[0]];
+          const Pin = url ? 'a' : 'button';
+          return (
+            <Pin class:list={['dm-pin', c.side]} href={url} type={url ? undefined : 'button'} style={`left:${c.x}%;top:${c.y}%`} data-dm-pin={i} aria-label={url ? `${c.name}: open ${c.deals[0]}` : `${c.name}: ${c.deals.join(', ')}`}>
+              <i aria-hidden="true"></i><b aria-hidden="true">{c.name} <small>{c.deals.length}</small></b>
+            </Pin>
+          );
+        })}
       </div>
     </div>
     <ul class="dm-list">
       {order.map((n) => {
         const c = cities[idx(n)];
         return (
-          <li data-dm-li={idx(n)}><span class="dm-city">{c.name}, {c.state}</span>{c.deals.map((d) => <a class="dm-deal" href={href(d)}>{d}</a>)}</li>
+          <li data-dm-li={idx(n)}><span class="dm-city">{c.name}, {c.state}</span>{c.deals.map((d) => (pages[d] ? <a class="dm-deal" href={pages[d]}>{d}</a> : <span class="dm-deal">{d}</span>))}</li>
         );
       })}
     </ul>
@@ -235,9 +239,11 @@ const idx = (n: string) => cities.findIndex((c) => c.name === n);
 </section>
 
 <script>
-  // Hover, focus or tap a city (pin or list entry) to show its cards. Leaving with the mouse clears it.
-  // A pin is a link to its deal: with a mouse a click opens it; on touch the first tap shows the cards, the second opens it.
+  // Mouse only: hover a pin (or, on desktop, a city in the list) to show its cards; leaving clears it.
+  // Touch screens get no cards. Keyboard focus shows them too. Pins and deal names with a page are plain links.
   document.addEventListener('astro:page-load', () => {
+    const hoverable = matchMedia('(hover: hover)');
+    const wide = matchMedia('(min-width: 1025px)');
     document.querySelectorAll<HTMLElement>('[data-dm]').forEach((sec) => {
       let cur = -1;
       const show = (i: number) => {
@@ -250,19 +256,13 @@ const idx = (n: string) => cities.findIndex((c) => c.name === n);
         sec.querySelectorAll<HTMLElement>('[data-dm-pin]').forEach((el) => el.classList.toggle('dm-hit', Number(el.dataset.dmPin) === i));
         sec.querySelectorAll<HTMLElement>('[data-dm-li]').forEach((el) => el.classList.toggle('dm-hit', Number(el.dataset.dmLi) === i));
       };
-      const hoverable = matchMedia('(hover: hover)').matches;
       sec.querySelectorAll<HTMLElement>('[data-dm-pin],[data-dm-li]').forEach((el) => {
         const i = Number(el.dataset.dmPin ?? el.dataset.dmLi);
-        if (hoverable) {
-          el.addEventListener('mouseenter', () => show(i));
-          el.addEventListener('mouseleave', () => show(-1));
-        }
-        // keyboard focus only: a tap also focuses the button, and its click below decides
+        const ok = () => hoverable.matches && (el.dataset.dmPin !== undefined || wide.matches);
+        el.addEventListener('mouseenter', () => { if (ok()) show(i); });
+        el.addEventListener('mouseleave', () => { if (cur === i) show(-1); });
         el.addEventListener('focus', () => { if (el.matches(':focus-visible')) show(i); });
-        el.addEventListener('click', (e) => {
-          if (hoverable || (e.target as HTMLElement).closest('.dm-deal')) return;
-          if (cur !== i || el.dataset.dmLi) { if (el.dataset.dmPin) e.preventDefault(); show(cur === i ? -1 : i); }
-        });
+        el.addEventListener('blur', () => { if (cur === i) show(-1); });
       });
     });
   });
