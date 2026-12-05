@@ -5,7 +5,7 @@
  * a photo card and two data cards pop up beside the map (in a row under it on tablet and phone), and on wide screens
  * (1280 and up) a small story card of the city's first deal shows top right. Only deals with their own track record page
  * (Hawthorne Flats for now) are links, on the pin and in the list; the rest are plain text. Touch screens get no hover
- * cards at all, and the list only reacts to hover on desktop (1025 and up), so the page never jumps. Instead, on touch a tap
+ * cards at all, and the list only reacts to hover on desktop (1025 and up), so the page never jumps. Instead, on touch Charlotte's box is open on page load, and a tap
  * on a pin marks it and opens a small box in the map's bottom-left corner (no pins there, so it never covers one): the city, its deals and, when the first deal has a page, a "Check details" link.
  * Used on Track record (dark), in place of the past-deal case studies.
  * Photos: we only have photos of 4 projects, so they stand in for the others for now.
@@ -228,7 +228,7 @@ const idx = (n: string) => cities.findIndex((c) => c.name === n);
         {cities.map((c, i) => {
           const url = pages[c.deals[0]];
           return (
-            <div class="dm-pop" data-dm-pop={i} hidden>
+            <div class="dm-pop" data-dm-pop={i} data-dm-city-name={c.name} hidden>
               <span class="dm-pop-city">{c.name}, {c.state}</span>
               {c.deals.map((d) => <span class="dm-pop-deal">{d}</span>)}
               {url && <a class="dm-pop-go" href={url}>Check details</a>}
@@ -258,6 +258,7 @@ const idx = (n: string) => cities.findIndex((c) => c.name === n);
     const ac = new AbortController();
     document.addEventListener('astro:before-swap', () => ac.abort(), { once: true });
     document.querySelectorAll<HTMLElement>('[data-dm]').forEach((sec) => {
+      const cities = Array.from(sec.querySelectorAll<HTMLElement>('[data-dm-pop]'), (el) => el.dataset.dmCityName ?? '');
       let cur = -1;
       const show = (i: number) => {
         cur = i;
@@ -285,6 +286,8 @@ const idx = (n: string) => cities.findIndex((c) => c.name === n);
         });
       });
       document.addEventListener('click', (e) => { if (!(e.target as Element).closest?.('[data-dm-pop]')) pop(-1); }, { signal: ac.signal });
+      // touch: Charlotte's box (the deal with its own page) is open on page load
+      if (!hoverable.matches) pop(cities.indexOf('Charlotte'));
       sec.querySelectorAll<HTMLElement>('[data-dm-pin],[data-dm-li]').forEach((el) => {
         const i = Number(el.dataset.dmPin ?? el.dataset.dmLi);
         const ok = () => hoverable.matches && (el.dataset.dmPin !== undefined || wide.matches);
