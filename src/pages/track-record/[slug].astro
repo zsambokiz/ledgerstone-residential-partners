@@ -49,8 +49,8 @@ const now = sold ? `When we sold, ${deal.to}` : 'Now, September 2026';
           <SectionHeading title={sold ? 'Before and after, <em>in numbers</em>' : 'Before and now, <em>in numbers</em>'} />
           <DataTable variant="wide" size="lt-before lt-ba" head={['', `When we bought, ${deal.from}`, now, 'Change']} rows={deal.ba.map(([t, a, b, c]) => ({ h: t, cells: [a, b, c] }))} />
           <div class="cs-pair">
-            <figure><div class={`cs-ph cs-before ph-${deal.photo}`} role="img" aria-label={`${deal.name} before the renovation`}></div><figcaption><b>Before</b> · {deal.from}, at purchase</figcaption></figure>
-            <figure><div class={`cs-ph ph-${deal.photo}`} role="img" aria-label={sold ? `${deal.name} after the renovation` : `${deal.name} today`}></div><figcaption>{sold ? <><b>After</b> · {deal.to}, at sale</> : <><b>Now</b> · 2026</>}</figcaption></figure>
+            <figure><div class={`cs-ph ph-${deal.slug}-before`} role="img" aria-label={`${deal.name} before the renovation`}></div><figcaption><b>Before</b> · {deal.from}, at purchase</figcaption></figure>
+            <figure><div class={`cs-ph ph-${deal.slug}`} role="img" aria-label={sold ? `${deal.name} after the renovation` : `${deal.name} today`}></div><figcaption>{sold ? <><b>After</b> · {deal.to}, at sale</> : <><b>Now</b> · 2026</>}</figcaption></figure>
           </div>
         </div>
       </section>

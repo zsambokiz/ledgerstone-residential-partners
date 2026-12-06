@@ -1146,7 +1146,6 @@ body{overflow-x:clip}
 .cs-pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--space-5);margin-top:var(--space-7)}
 .cs-pair figure{margin:0}
 .cs-ph{aspect-ratio:4/3;background-size:cover;background-position:center;background-color:var(--panel-quiet)}
-.cs-before{filter:grayscale(1) contrast(.9)}
 .cs-pair figcaption{margin-top:var(--space-3);font-size:var(--text-small);color:var(--text-muted)}
 .cs-pair figcaption b{font-weight:500;color:var(--text)}
 @media (max-width:600px){.cs-pair{grid-template-columns:minmax(0,1fr)}}
@@ -1155,11 +1154,30 @@ body{overflow-x:clip}
 /* "Below target" flag in a deal page's crumb line (Mill Creek) */
 .oc-crumb .pd-flag{display:inline-block;margin-left:var(--space-3);vertical-align:middle;font-family:var(--font-sans);font-style:normal}
 /* deal photos (deal pages: hero and before/after). We have 4 photos; they stand in for the 11 deals for now */
-.dt-photo.ph-pd1,.cs-ph.ph-pd1{background-image:url('/images/past-deal-1.jpg')}
-.dt-photo.ph-pd2,.cs-ph.ph-pd2{background-image:url('/images/past-deal-2.jpg')}
-.dt-photo.ph-pd3,.cs-ph.ph-pd3{background-image:url('/images/past-deal-3.jpg')}
-.dt-photo.ph-facade,.cs-ph.ph-facade{background-image:url('/images/hero-facade.jpg')}
-.dt-photo.ph-pd1{background-position:30% 50%}
+/* deal photos (Pexels): hero/after = ph-<slug>, before = ph-<slug>-before */
+.ph-hawthorne-flats{background-image:url('/images/deals/hawthorne-flats.jpg')}
+.ph-hawthorne-flats-before{background-image:url('/images/deals/hawthorne-flats-before.jpg')}
+.ph-brookline-commons{background-image:url('/images/deals/brookline-commons.jpg')}
+.ph-brookline-commons-before{background-image:url('/images/deals/brookline-commons-before.jpg')}
+.ph-larkspur-court{background-image:url('/images/deals/larkspur-court.jpg')}
+.ph-larkspur-court-before{background-image:url('/images/deals/larkspur-court-before.jpg')}
+.ph-mill-creek-apartments{background-image:url('/images/deals/mill-creek-apartments.jpg')}
+.ph-mill-creek-apartments-before{background-image:url('/images/deals/mill-creek-apartments-before.jpg')}
+.ph-ashby-station{background-image:url('/images/deals/ashby-station.jpg')}
+.ph-ashby-station-before{background-image:url('/images/deals/ashby-station-before.jpg')}
+.ph-wren-hollow{background-image:url('/images/deals/wren-hollow.jpg')}
+.ph-wren-hollow-before{background-image:url('/images/deals/wren-hollow-before.jpg')}
+.ph-granite-mill-lofts{background-image:url('/images/deals/granite-mill-lofts.jpg')}
+.ph-granite-mill-lofts-before{background-image:url('/images/deals/granite-mill-lofts-before.jpg')}
+.ph-sable-point{background-image:url('/images/deals/sable-point.jpg')}
+.ph-sable-point-before{background-image:url('/images/deals/sable-point-before.jpg')}
+.ph-quarry-ridge{background-image:url('/images/deals/quarry-ridge.jpg')}
+.ph-quarry-ridge-before{background-image:url('/images/deals/quarry-ridge-before.jpg')}
+.ph-fenwick-row{background-image:url('/images/deals/fenwick-row.jpg')}
+.ph-fenwick-row-before{background-image:url('/images/deals/fenwick-row-before.jpg')}
+.ph-harbor-oaks{background-image:url('/images/deals/harbor-oaks.jpg')}
+.ph-harbor-oaks-before{background-image:url('/images/deals/harbor-oaks-before.jpg')}
+.ph-harbor-oaks-hero{background-image:url('/images/deals/harbor-oaks-hero.jpg')}
 .hq-helen{background-image:url('/images/investor-3.jpg');background-position:92% 30%}
 .hq-priya{background-image:url('/images/investor-1.jpg');background-position:50% 22%}
 .hq-marcus{background-image:url('/images/investor-2.jpg');background-position:50% 30%}
