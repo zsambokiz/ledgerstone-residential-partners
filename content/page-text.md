@@ -185,7 +185,7 @@ See "How it works (HowSteps)", simple version.
 | Brookline Commons | 264 units ($26.1M purchase price) | Durham, NC · 2018 to 2023 | A modern mid-rise close to Duke. Interior upgrades on 190 units, and a refinance in year three that returned 40% of capital early. | 14.1% | 5 yrs | 126 | |
 | Mill Creek Apartments | 168 units ($14.2M purchase price) | Greensboro, NC · 2019 to 2024 | Insurance and repair costs ran well over plan. It came in below target, and the final report explains why. | 6.2% | 5 yrs | 61 | Below its 11% target |
 
-- Links: the Hawthorne Flats arrow opens its case study (/track-record/hawthorne-flats); the other two arrows have no page yet.
+- Links: each arrow opens that deal's page (/track-record/hawthorne-flats, /brookline-commons, /mill-creek-apartments).
 - Button: See all previous results (goes to /track-record)
 - Fine print: Past performance does not guarantee future results.
 
@@ -541,8 +541,8 @@ See "CTA box", Guide.
 - List: one entry per city, west to east: Asheville, NC · Greenville, SC · Charlotte, NC · Greensboro, NC · Durham, NC · Raleigh, NC · Wilmington, NC · Charleston, SC, each with its deal names.
 - Note: North and South Carolina, with the states around them. Pins mark the city, not the street address.
 - Pop-up cards on hover (mouse only; none on touch screens; the list reacts on desktop only): a photo card (first deal's name on a tab), two data cards, and (1280px and wider only) a small story card top right: the first deal's name, where and when, and its story. Data card for a one-deal city's second card: The property · [units] homes · Bought for [price] in [year].
-- Touch screens (4 Dec): a tap on a pin opens a small box in the map's corner: [City, State], the city's deal names, and a link "Check details" when the first deal has its own page (Hawthorne Flats). No link for the others.
-- No buttons in the cards (4 Dec). Only deals with their own track record page are links: the Charlotte pin and "Hawthorne Flats" in the list open its case study. The other deals are plain text until they have pages (no anchor links).
+- Touch screens (4 Dec): a tap on a pin opens a small box in the map's corner: [City, State], and each of the city's deals with a link "Check details" under it (6 Dec: every deal has a page).
+- No buttons in the cards. Every deal has its own page (6 Dec): a pin opens its city's first deal, each deal name in the list opens that deal, and each property name in the "All 11 deals" tables links to its page.
 - **Bold** = the highlighted words in each story. The stories for the 8 deals without a case study are new (28 Nov).
 
 | Deal | Data card | Where, when | Story |
@@ -605,72 +605,157 @@ See "CTA box", Contact.
 
 ---
 
-## Hawthorne Flats case study `/track-record/hawthorne-flats`
+## Deal pages `/track-record/[deal]`
 
-- Browser title: Hawthorne Flats, our first deal · Ledgerstone Residential
+One page per deal, 11 pages, all built from one template (src/data/deals.json holds the same words; change both).
+Hawthorne Flats is the approved copy (26 Nov). **The other 10 deals are new copy (6 Dec), for Zoltan to review.** The figures agree with the Track record table (units, price, years, target, result).
+
+### Words on every deal page
+- Browser title: [Deal], [accent] · Ledgerstone Residential
+- Hero side label: Case study · Above the H1: link "Track record" · *Sold in [year]* (sold) or *Ongoing since [year]* (still owned). A deal below its target also gets the rust flag: Below target
+- Subheading: [City, State] · [year] to [year] (sold) or · since [year] (owned)
+- Alt (photo): [Deal], exterior
+- Fine print, sold: All figures after fees, from the final report (audited). Past performance does not guarantee future results.
+- Fine print, still owned: Deal still owned: figures so far, after fees, from the quarterly report of 30 September 2026. The final return is only known when we sell. Past performance does not guarantee future results.
+- The plan: side label The plan · H2 What we bought, *what we changed* · table captions What we bought (foot: Total cost) and What we changed
+- Numbers section, sold: side label Before and after · H2 Before and after, *in numbers* · columns When we bought, [year] | When we sold, [year] | Change · captions **Before** · [year], at purchase | **After** · [year], at sale
+- Numbers section, still owned: side label Before and now · H2 Before and now, *in numbers* · columns When we bought, [year] | Now, September 2026 | Change · captions **Before** · [year], at purchase | **Now** · 2026
+- Alt: [Deal] before the renovation · [Deal] after the renovation (sold) or [Deal] today (owned)
+- Investor quote: side label An investor. CTA: see "CTA box", Deal summary.
+- Photos: we have 4; they stand in for all 11 deals until each has its own.
+
+### Hawthorne Flats `/track-record/hawthorne-flats`
 - Meta description: Hawthorne Flats, Charlotte: 212 apartments bought in 2017, renovated while residents stayed, sold in 2022 at 17.8% a year against a 15% target.
-
-### Hero
-- Side label: Case study
-- Above the H1: link "Track record" · *Sold in 2022*
 - H1: Hawthorne Flats, *our first deal*
 - Subheading: Charlotte, North Carolina · 2017 to 2022
 - Lead: 212 apartments near South End, bought from a family owner, renovated while residents stayed, and sold after five years above its target.
-- Alt (photo): Hawthorne Flats, exterior
 - Figures: Actual return 17.8% (IRR a year, target was 15%) | Equity multiple 2.1× ($100,000 became $210,000) | Held 5 yrs (bought 2017, sold 2022) | Bought for $18.4M ($87k per unit) | Sold for $29.6M (to a regional owner) | Investors 84 (including the two partners)
-- Fine print: All figures after fees, from the final report (audited). Past performance does not guarantee future results.
+- Plan lead: A well-built 1998 community with dated interiors and rents six years behind the street. The plan was simple and it mostly went to schedule.
+- What we bought: Property (three-storey garden buildings, built 1998) 212 units · Purchase price $18.40M · Renovation budget (about $14,000 per unit) $2.97M · Closing costs, fee and reserves $1.13M · Bank loan (7 years fixed at 4.4%) $15.70M · Investors' equity $6.80M · Total cost $22.50M
+- What we changed: 2017: Bought and took over management. New on-site manager, rents reset as leases ended. · 2018–2020: Renovated all 212 kitchens. About six a month, residents stayed in their homes. · 2019: Fitness room and dog park. Built on unused land by the leasing office. · 2020: New water fittings. Water costs per unit down by a third. · 2022: Sold. To a regional owner, a year ahead of the plan's year six.
+- Numbers (bought → sold): Average rent a month $1,020 → $1,265 (+24%) · Occupancy 89% → 96% (+7 pts) · Operating income a year $1.34M → $2.02M (+51%) · Water cost per unit a month $62 → $41 (−34%) · Value $18.4M → $29.6M (+61%)
+- Quote: Priya S., Orthopedic surgeon, Charlotte · kicker $100,000 in Hawthorne Flats · “The quarterly reports told me when the renovation slipped two months, before I would ever have noticed. That is why I invested again.” · Alt: Portrait of Priya S., orthopedic surgeon
 
-### The plan
-- Side label: The plan
-- H2: What we bought, *what we changed*
-- Lead: A well-built 1998 community with dated interiors and rents six years behind the street. The plan was simple and it mostly went to schedule.
+### Brookline Commons `/track-record/brookline-commons` (new copy, 6 Dec)
+- Meta description: Brookline Commons, Durham: 264 apartments bought in 2018, 40% of capital returned early in year three, sold in 2023 at 14.1% a year against a 13% target.
+- H1: Brookline Commons, *capital back early*
+- Subheading: Durham, North Carolina · 2018 to 2023
+- Lead: 264 apartments in a modern mid-rise close to Duke, bought from the developer after lease-up. A refinance in year three gave investors 40% of their money back early.
+- Figures: Actual return 14.1% (IRR a year, target was 13%) | Equity multiple 1.8× ($100,000 became $180,000) | Held 5 yrs (bought 2018, sold 2023) | Bought for $26.1M ($99k per unit) | Sold for $36.9M (to a pension fund buyer) | Investors 126 (40% of their capital back in 2021)
+- Plan lead: A 2015 mid-rise that was well built but run by a developer who wanted to move on. We kept what worked, upgraded the interiors that were already tired and found income in empty space.
+- What we bought: Property (five-storey mid-rise, built 2015) 264 units · Purchase price $26.10M · Renovation budget (about $12,600 per unit, 190 units) $2.40M · Closing costs, fee and reserves $1.30M · Bank loan (7 years fixed at 4.1%) $19.60M · Investors' equity $10.20M · Total cost $29.80M
+- What we changed: 2018: Bought and took over management. From the developer's lease-up team, with the same site staff. · 2018–2021: Upgraded 190 interiors. New floors, lighting and appliances as leases ended. · 2019: Co-working space. The empty business centre became 36 desks residents rent. · 2021: Refinanced. A new loan at a higher value returned 40% of investors' capital. · 2023: Sold. To a pension fund buyer, on the plan's year five.
+- Numbers (bought → sold): Average rent a month $1,310 → $1,545 (+18%) · Occupancy 92% → 95% (+3 pts) · Operating income a year $1.71M → $2.27M (+33%) · Co-working income a year $0 → $96k (new) · Value $26.1M → $36.9M (+41%)
+- Quote: Marcus T., Corporate attorney, Raleigh · kicker $150,000 in Brookline Commons · “Getting 40% of my money back in year three, with a letter that showed exactly how, told me more than any pitch deck.” · Alt: Portrait of Marcus T., corporate attorney
 
-**What we bought**
+### Larkspur Court `/track-record/larkspur-court` (new copy, 6 Dec)
+- Meta description: Larkspur Court, Wilmington: 96 homes bought in 2018, all renovated, sold in 2024 at 15.2% a year against a 13% target.
+- H1: Larkspur Court, *a small deal, done well*
+- Subheading: Wilmington, North Carolina · 2018 to 2024
+- Lead: 96 homes near the coast, bought when the owner retired. We renovated every one, added a pool and a dog park, and sold to a national owner after six years.
+- Figures: Actual return 15.2% (IRR a year, target was 13%) | Equity multiple 2.2× ($100,000 became $220,000) | Held 6 yrs (bought 2018, sold 2024) | Bought for $11.8M ($123k per unit) | Sold for $19.9M (to a national owner) | Investors 52 (our smallest group of investors)
+- Plan lead: A tidy 1986 community whose owner had looked after the buildings but never the interiors. Small enough to renovate every home, close enough to the coast to need it.
+- What we bought: Property (two-storey garden buildings, built 1986) 96 units · Purchase price $11.80M · Renovation budget (about $20,000 per unit) $1.92M · Closing costs, fee and reserves $0.58M · Bank loan (7 years fixed at 4.3%) $9.40M · Investors' equity $4.90M · Total cost $14.30M
+- What we changed: 2018: Bought from the retiring owner. He stayed on for three months to hand over to our manager. · 2018–2021: Renovated all 96 homes. Kitchens, bathrooms and floors, two or three a month. · 2020: Pool and dog park. On the lawn behind the leasing office. · 2022: New roofs on four buildings. Paid from reserves, ahead of the insurance renewal. · 2024: Sold. To a national owner, on the plan's year six.
+- Numbers (bought → sold): Average rent a month $1,140 → $1,480 (+30%) · Occupancy 90% → 97% (+7 pts) · Operating income a year $0.74M → $1.17M (+58%) · Value $11.8M → $19.9M (+69%)
+- Quote: David K., Dentist and practice owner, Greensboro · kicker $50,000 in Larkspur Court · “It was my first deal with them, and a small one. The final report ran to twelve pages, and every number tied back to the offering.” · Alt: Portrait of David K., dentist
 
-| Line | Note | Amount |
-|---|---|---|
-| Property | three-storey garden buildings, built 1998 | 212 units |
-| Purchase price | | $18.40M |
-| Renovation budget | about $14,000 per unit | $2.97M |
-| Closing costs, fee and reserves | | $1.13M |
-| Bank loan | 7 years fixed at 4.4% | $15.70M |
-| Investors' equity | | $6.80M |
-| Total cost | | $22.50M |
+### Mill Creek Apartments `/track-record/mill-creek-apartments` (new copy, 6 Dec)
+- Meta description: Mill Creek Apartments, Greensboro: 168 apartments bought in 2019 and sold in 2024 at 6.2% a year, below its 11% target. What went wrong and what we changed.
+- H1: Mill Creek Apartments, *the deal that fell short*
+- Subheading: Greensboro, North Carolina · 2019 to 2024 · flag: Below target
+- Lead: 168 apartments bought in 2019. Insurance costs doubled and the roofs needed repairs our inspection missed. It returned 6.2% a year against an 11% target, and this page explains why.
+- Figures: Actual return 6.2% (IRR a year, target was 11%) | Equity multiple 1.3× ($100,000 became $130,000) | Held 5 yrs (bought 2019, sold 2024) | Bought for $14.2M ($85k per unit) | Sold for $17.6M (to a local owner) | Investors 61 (told of every problem first)
+- Plan lead: A 1984 community with good rents for the area and a light renovation plan. The plan was fine. What we missed was underneath it: the roofs, and how fast insurance would rise.
+- What we bought: Property (two-storey garden buildings, built 1984) 168 units · Purchase price $14.20M · Renovation budget (about $10,700 per unit) $1.80M · Closing costs, fee and reserves $0.70M · Bank loan (7 years fixed at 4.2%) $11.00M · Investors' equity $5.70M · Total cost $16.70M
+- What we changed: 2019: Bought and took over management. Light renovation planned: kitchens and outside paint. · 2020: Roof damage found. $1.1M of repairs our inspection missed, paid from reserves. · 2021–2022: Insurance doubled. After two storm seasons. Distributions paused for three quarters. · 2022: Told investors first. A letter and a call from Elena before the quarterly report. · 2024: Sold. To a local owner. We held on rather than sell cheaply in 2022.
+- Note under the tables: What we changed afterwards: every deal now gets a second, independent roof survey, and we plan insurance at twice today's cost.
+- Numbers (bought → sold): Average rent a month $905 → $1,040 (+15%) · Occupancy 91% → 94% (+3 pts) · Insurance per unit a year $380 → $790 (+108%) · Operating income a year $0.98M → $1.12M (+14%) · Value $14.2M → $17.6M (+24%)
+- Quote: Helen R., Anesthesiologist, Durham · kicker $75,000 in Mill Creek Apartments · “Elena called me before the report came out and walked me through the roof bills line by line. I invested again the next year.” · Alt: Portrait of Helen R., anesthesiologist
 
-**What we changed**
+### Ashby Station `/track-record/ashby-station` (new copy, 6 Dec)
+- Meta description: Ashby Station, Charlotte: 124 apartments owned since 2020. Occupancy up from 76% to 96%, paying 7.4% a year in cash so far against a 14% target IRR.
+- H1: Ashby Station, *thirty empty homes*
+- Subheading: Charlotte, North Carolina · since 2020
+- Lead: 124 apartments bought in 2020 from an owner who had left 30 of them empty. We let every empty home within a year, and it now pays investors ahead of plan.
+- Figures: Cash paid a year 7.4% (so far, target IRR 14%) | Owned since 2020 (6 years so far) | Bought for $19.6M ($158k per unit) | Homes 124 (built 2003) | Occupancy now 96% (76% when we bought) | Investors 96 (paid every quarter since 2021)
+- Plan lead: A sound 2003 community with a quarter of its homes empty, because the owner had stopped fixing them. The plan: fix the empty homes first, then the boilers.
+- What we bought: Property (three-storey buildings, built 2003) 124 units · Purchase price $19.60M · Renovation budget (about $13,000 per unit) $1.60M · Closing costs, fee and reserves $0.90M · Bank loan (10 years fixed at 3.6%) $14.40M · Investors' equity $7.70M · Total cost $22.10M
+- What we changed: 2020: Bought, 30 homes empty. Most needed only new floors and appliances. · 2020–2021: Let every empty home. All 30 within eleven months. · 2022: Replaced the boilers. Fewer repair calls, lower gas bills. · 2023: Covered parking. 48 spaces residents pay for each month. · 2026: Still owned. We plan to sell in 2027, on the plan's year seven.
+- Numbers (bought → now): Average rent a month $1,390 → $1,610 (+16%) · Occupancy 76% → 96% (+20 pts) · Operating income a year $0.95M → $1.47M (+55%) · Parking income a year $0 → $58k (new)
+- Quote: Priya S., Orthopedic surgeon, Charlotte · kicker $100,000 in Ashby Station · “After Hawthorne I knew how they report. Ashby was an easy decision: the same quarterly letters, the same plain numbers.” · Alt: Portrait of Priya S., orthopedic surgeon
 
-| When | What | Line |
-|---|---|---|
-| 2017 | Bought and took over management | New on-site manager, rents reset as leases ended. |
-| 2018–2020 | Renovated all 212 kitchens | About six a month, residents stayed in their homes. |
-| 2019 | Fitness room and dog park | Built on unused land by the leasing office. |
-| 2020 | New water fittings | Water costs per unit down by a third. |
-| 2022 | Sold | To a regional owner, a year ahead of the plan's year six. |
+### Wren Hollow `/track-record/wren-hollow` (new copy, 6 Dec)
+- Meta description: Wren Hollow, Asheville: 88 garden homes owned since 2021, 60 renovated and every roof insulated, paying 6.9% a year in cash so far against a 13% target IRR.
+- H1: Wren Hollow, *a long hold in the mountains*
+- Subheading: Asheville, North Carolina · since 2021
+- Lead: 88 garden homes in a city that builds very few new ones. We renovated 60 homes and insulated every roof, and we plan to own it for seven years.
+- Figures: Cash paid a year 6.9% (so far, target IRR 13%) | Owned since 2021 (5 years so far) | Bought for $13.9M ($158k per unit) | Homes 88 (built 1979) | Occupancy now 97% (93% when we bought) | Investors 61 (plan: sell in 2028)
+- Plan lead: An older garden community in a mountain city where new homes are scarce. Cold winters and thin roofs meant high bills and residents who moved on. That was the problem to fix.
+- What we bought: Property (one and two-storey garden homes, built 1979) 88 units · Purchase price $13.90M · Renovation budget (60 homes and every roof) $1.30M · Closing costs, fee and reserves $0.60M · Bank loan (10 years fixed at 3.9%) $10.20M · Investors' equity $5.60M · Total cost $15.80M
+- What we changed: 2021: Bought and took over management. Kept the long-serving maintenance man. · 2021–2022: Insulated every roof. Heating bills down by about a quarter. · 2022–2025: Renovated 60 homes. As residents moved out, never before. · 2024: Storm repairs. Hurricane damage to trees and fences, covered by insurance. · 2026: Still owned. We plan to sell in 2028, on the plan's year seven.
+- Numbers (bought → now): Average rent a month $1,350 → $1,560 (+16%) · Occupancy 93% → 97% (+4 pts) · Residents moving out a year 48% → 31% (−17 pts) · Operating income a year $0.79M → $1.02M (+29%)
+- Quote: David K., Dentist and practice owner, Greensboro · kicker $50,000 in Wren Hollow · “They told us up front this one is a seven-year hold. I like knowing the plan before I send the money.” · Alt: Portrait of David K., dentist
 
-### Before and after
-- Side label: Before and after
-- H2: Before and after, *in numbers*
+### Granite Mill Lofts `/track-record/granite-mill-lofts` (new copy, 6 Dec)
+- Meta description: Granite Mill Lofts, Durham: 140 loft homes in a converted tobacco mill, owned since 2021, paying 6.1% a year in cash so far against a 15% target IRR.
+- H1: Granite Mill Lofts, *a tobacco mill, lived in*
+- Subheading: Durham, North Carolina · since 2021
+- Lead: 140 loft homes in a converted tobacco mill near downtown Durham. We repaired the brick and windows and turned 40 studios into the one-bedroom homes renters ask for.
+- Figures: Cash paid a year 6.1% (so far, target IRR 15%) | Owned since 2021 (5 years so far) | Bought for $27.2M ($194k per unit) | Homes 140 (mill built 1911, homes 2006) | Occupancy now 95% (90% when we bought) | Investors 134 (our largest group of investors)
+- Plan lead: A 1911 tobacco mill converted to lofts in 2006. Beautiful, but with too many studios for a city where young professionals now want a separate bedroom, and a facade that needed care.
+- What we bought: Property (converted mill, five floors) 140 units · Purchase price $27.20M · Renovation budget (brick, windows and 40 conversions) $3.40M · Closing costs, fee and reserves $1.20M · Bank loan (10 years fixed at 4.0%) $20.40M · Investors' equity $11.40M · Total cost $31.80M
+- What we changed: 2021: Bought and took over management. 62 of the 140 homes were studios. · 2022: Repaired the brick and windows. With a historic-building contractor, as the city requires. · 2022: Bike room. In the old boiler house, 90 spaces. · 2022–2025: 40 studios became one-bedroom homes. Using unused corridor space, as studios came empty. · 2026: Still owned. We plan to sell in 2027 or 2028.
+- Numbers (bought → now): Average rent a month $1,420 → $1,690 (+19%) · Occupancy 90% → 95% (+5 pts) · Studios 62 → 22 (−40) · Operating income a year $1.50M → $2.02M (+35%)
+- Quote: Helen R., Anesthesiologist, Durham · kicker $75,000 in Granite Mill Lofts · “I live ten minutes from the mill. I can drive past and see the brickwork the quarterly reports describe.” · Alt: Portrait of Helen R., anesthesiologist
 
-| | When we bought, 2017 | When we sold, 2022 | Change |
-|---|---|---|---|
-| Average rent a month | $1,020 | $1,265 | +24% |
-| Occupancy | 89% | 96% | +7 pts |
-| Operating income a year | $1.34M | $2.02M | +51% |
-| Water cost per unit a month | $62 | $41 | −34% |
-| Value | $18.4M | $29.6M | +61% |
+### Sable Point `/track-record/sable-point` (new copy, 6 Dec)
+- Meta description: Sable Point, Wilmington: 76 apartments owned since 2022, flood-proofed, insurance down by a third, paying 5.8% a year in cash so far against a 13% target IRR.
+- H1: Sable Point, *ready for the next flood*
+- Subheading: Wilmington, North Carolina · since 2022
+- Lead: 76 apartments close to the university and the river. We flood-proofed the ground floor and moved the electrics up, which lowered the insurance bill by a third.
+- Figures: Cash paid a year 5.8% (so far, target IRR 13%) | Owned since 2022 (4 years so far) | Bought for $12.4M ($163k per unit) | Homes 76 (built 1997) | Occupancy now 96% (92% when we bought) | Investors 49 (plan: sell in 2029)
+- Plan lead: A well-located 1997 community with one real risk: water. We bought it knowing the flood work would come first and the rent rises second.
+- What we bought: Property (three-storey buildings, built 1997) 76 units · Purchase price $12.40M · Renovation budget (mostly flood protection) $0.90M · Closing costs, fee and reserves $0.50M · Bank loan (7 years fixed at 5.1%) $8.60M · Investors' equity $5.20M · Total cost $13.80M
+- What we changed: 2022: Bought and took over management. Flood survey done before we signed. · 2022–2023: Flood-proofed the ground floor. Flood barriers, raised thresholds, water-resistant walls. · 2023: Moved the electrics up. Meters and panels one floor higher. · 2024: Insurance renewal. Premium down by a third after the work. · 2026: Still owned. Interior upgrades as leases end. Sale planned for 2029.
+- Numbers (bought → now): Average rent a month $1,280 → $1,430 (+12%) · Occupancy 92% → 96% (+4 pts) · Insurance per unit a year $1,150 → $760 (−34%) · Operating income a year $0.70M → $0.84M (+20%)
+- Quote: Marcus T., Corporate attorney, Raleigh · kicker $100,000 in Sable Point · “I asked about flood risk on the first call. They had already priced the flood-proofing into the plan.” · Alt: Portrait of Marcus T., corporate attorney
 
-- Photo captions: **Before** · 2017, at purchase | **After** · 2022, at sale
-- Alt: Hawthorne Flats before the renovation · Hawthorne Flats after the renovation
+### Quarry Ridge `/track-record/quarry-ridge` (new copy, 6 Dec)
+- Meta description: Quarry Ridge, Raleigh: 96 apartments owned since 2022, 70 kitchens renovated, paying 6.3% a year in cash so far against a 14% target IRR.
+- H1: Quarry Ridge, *homes for the Triangle*
+- Subheading: Raleigh, North Carolina · since 2022
+- Lead: 96 apartments ten minutes from Research Triangle Park, where most residents work. We renovated 70 kitchens and kept rent rises below the city average to keep good residents.
+- Figures: Cash paid a year 6.3% (so far, target IRR 14%) | Owned since 2022 (4 years so far) | Bought for $22.1M ($230k per unit) | Homes 96 (built 2008) | Occupancy now 97% (93% when we bought) | Investors 88 (plan: sell in 2029)
+- Plan lead: A 2008 community full of engineers and researchers who stay if they are treated well. The plan was to earn more from each home without pushing good residents out.
+- What we bought: Property (three-storey buildings, built 2008) 96 units · Purchase price $22.10M · Renovation budget (70 kitchens, lockers and chargers) $1.50M · Closing costs, fee and reserves $0.90M · Bank loan (7 years fixed at 5.3%) $15.30M · Investors' equity $9.20M · Total cost $24.50M
+- What we changed: 2022: Bought and took over management. Rent rises capped below the city average. · 2022–2025: Renovated 70 kitchens. Mostly between leases, a few with residents in place. · 2023: Parcel lockers. No more parcels stacked in the hallways. · 2024: Car chargers. 12 chargers, paid for per use. · 2026: Still owned. We plan to sell in 2029, on the plan's year seven.
+- Numbers (bought → now): Average rent a month $1,690 → $1,880 (+11%) · Occupancy 93% → 97% (+4 pts) · Residents renewing 52% → 64% (+12 pts) · Operating income a year $1.24M → $1.47M (+19%)
+- Quote: Marcus T., Corporate attorney, Raleigh · kicker $150,000 in Quarry Ridge · “Keeping rents below the city average sounded soft to me. The renewal numbers in the reports changed my mind.” · Alt: Portrait of Marcus T., corporate attorney
 
-### Investor quote
-- Side label: An investor
-- Kicker: $100,000 in Hawthorne Flats
-- Quote: "The quarterly reports told me when the renovation slipped two months, before I would ever have noticed. That is why I invested again."
-- Name: Priya S. · Orthopedic surgeon, Charlotte
-- Alt (photo): Portrait of Priya S., orthopedic surgeon
+### Fenwick Row `/track-record/fenwick-row` (new copy, 6 Dec)
+- Meta description: Fenwick Row, Greenville SC: 80 townhomes owned since 2023, being renovated two a month, paying 5.2% a year in cash so far against a 14% target IRR.
+- H1: Fenwick Row, *our first deal in South Carolina*
+- Subheading: Greenville, South Carolina · since 2023
+- Lead: 80 townhomes in a city where new employers keep arriving. We are renovating every home over three years, about two a month, and it pays investors while the work goes on.
+- Figures: Cash paid a year 5.2% (so far, target IRR 14%) | Owned since 2023 (3 years so far) | Bought for $18.9M ($236k per unit) | Homes 80 (townhomes, built 1999) | Renovated so far 64 (of 80, two a month) | Investors 79 (plan: sell in 2030)
+- Plan lead: Our first property outside North Carolina, in a city with fast job growth. The townhomes were sound but unchanged since 1999, so the plan is a steady renovation, home by home.
+- What we bought: Property (two-storey townhomes, built 1999) 80 units · Purchase price $18.90M · Renovation budget (about $22,500 per unit) $1.80M · Closing costs, fee and reserves $0.80M · Bank loan (7 years fixed at 6.0%) $13.20M · Investors' equity $8.30M · Total cost $21.50M
+- What we changed: 2023: Bought and took over management. Hired a local manager who knows Greenville. · 2023–2026: Renovating all 80 homes. About two a month, as residents move out. · 2024: New playground and paths. For the families who make up most residents. · 2026: 64 of 80 homes done. The last 16 by the end of 2027. · 2030: Planned sale. On the plan's year seven.
+- Numbers (bought → now): Average rent a month $1,520 → $1,690 (+11%) · Occupancy 94% → 95% (+1 pt) · Homes renovated 0 → 64 (of 80) · Operating income a year $1.06M → $1.21M (+14%)
+- Quote: Priya S., Orthopedic surgeon, Charlotte · kicker $100,000 in Fenwick Row · “Every quarterly report counts the homes finished so far. I can watch the plan happen, two homes a month.” · Alt: Portrait of Priya S., orthopedic surgeon
 
-### CTA
-See "CTA box", Deal summary.
+### Harbor Oaks `/track-record/harbor-oaks` (new copy, 6 Dec)
+- Meta description: Harbor Oaks, Charleston: 76 apartments owned since 2024, every roof and window being replaced, paying 3.9% a year in cash so far against a 15% target IRR.
+- H1: Harbor Oaks, *still being renovated*
+- Subheading: Charleston, South Carolina · since 2024
+- Lead: 76 apartments bought in 2024. We are replacing every roof and window before the next storm season, so the cash it pays is low for now, as the plan said it would be.
+- Figures: Cash paid a year 3.9% (so far, low by plan, target IRR 15%) | Owned since 2024 (2 years so far) | Bought for $25.4M ($334k per unit) | Homes 76 (built 2001) | Buildings done 6 (of 9, new roofs and windows) | Investors 102 (plan: sell in 2031)
+- Plan lead: A well-located 2001 community near the harbour with tired roofs and single-glazed windows. We bought it to do that work first, and to raise rents only once it is done.
+- What we bought: Property (nine three-storey buildings, built 2001) 76 units · Purchase price $25.40M · Renovation budget (every roof and window, then interiors) $2.60M · Closing costs, fee and reserves $1.00M · Bank loan (7 years fixed at 6.2%) $17.80M · Investors' equity $11.20M · Total cost $29.00M
+- What we changed: 2024: Bought and took over management. Roof and window survey done before we signed. · 2024–2026: New roofs and windows. Six of nine buildings done, the rest before June 2027. · 2025: Insurance renewal. Lower premium on the finished buildings. · 2027: Interiors next. Once the outside work is done. · 2031: Planned sale. On the plan's year seven.
+- Numbers (bought → now): Average rent a month $2,080 → $2,210 (+6%) · Occupancy 91% → 93% (+2 pts) · Buildings with new roofs and windows 0 → 6 (of 9) · Operating income a year $1.38M → $1.49M (+8%)
+- Quote: Helen R., Anesthesiologist, Durham · kicker $50,000 in Harbor Oaks · “The cash paid is low for now, and they said so before I invested. No surprises is what I pay them for.” · Alt: Portrait of Helen R., anesthesiologist
 
 ---
 
@@ -714,3 +799,4 @@ See "CTA box", Deal summary.
 - 26 Nov 2026 (Zoltan): the footer's big name stays the one word "Ledgerstone", now in the wordmark G style. A landing page is planned (canvas base frame only, no copy yet).
 - 26 Nov 2026 (Zoltan): Home, Current offering: removed "Figures as at 26 November 2026" under the Cedar Row photo.
 - 27 Nov 2026 (Zoltan, tablet and phone boards): menu button is now a burger icon ("Open menu" / "Close menu" for screen readers); phone tabs on the Income vs Growth table (Class A · Income / Class B · Growth). No other words changed.
+- 6 Dec 2026 (Zoltan): every deal has its own page with the same sections as Hawthorne Flats; the 10 new deal pages are new copy for him to review ("Deal pages"). The "Owned since" crumb reads "Ongoing since [year]"; owned deals show no value estimate, only figures so far.

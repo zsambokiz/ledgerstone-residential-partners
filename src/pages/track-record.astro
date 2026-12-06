@@ -12,6 +12,7 @@ import CtaBox from '../components/CtaBox.astro';
 import SiteFooter from '../components/SiteFooter.astro';
 import SectionHeading from '../components/SectionHeading.astro';
 import DataTable from '../components/DataTable.astro';
+import { dealHref } from '../data/deals';
 
 // The 11 deals. Totals must stay 1,420 units and $210.0M (see "Figures that repeat" in content/page-text.md).
 const sold = [
@@ -52,10 +53,10 @@ const terms = [
           <SectionHeading title="All 11 deals, <em>target next to result</em>" intro="Sold deals show the final return a year (IRR). Deals we still own show the cash paid to investors a year so far, not a guess at the final return." />
           <DataTable variant="wide" size="lt-deals lt-track" caption="Sold: 4 deals"
             head={['Property', 'Held', 'Units', 'Price', 'Target IRR', 'Actual IRR']}
-            rows={sold.map((d) => ({ h: d.name, sub: d.city, cells: [`${d.bought}–${d.sold}`, d.units, d.price, d.target, { v: d.actual, cls: 'num', flag: d.below ? 'Below target' : undefined }] }))} />
+            rows={sold.map((d) => ({ h: d.name, href: dealHref(d.name), sub: d.city, cells: [`${d.bought}–${d.sold}`, d.units, d.price, d.target, { v: d.actual, cls: 'num', flag: d.below ? 'Below target' : undefined }] }))} />
           <DataTable variant="wide" size="lt-deals lt-track" caption="Still owned: 7 deals"
             head={['Property', 'Bought', 'Units', 'Price', 'Target IRR', 'Cash paid a year']}
-            rows={owned.map((d) => ({ h: d.name, sub: d.city, cells: [d.bought, d.units, d.price, d.target, d.cash] }))}
+            rows={owned.map((d) => ({ h: d.name, href: dealHref(d.name), sub: d.city, cells: [d.bought, d.units, d.price, d.target, d.cash] }))}
             foot={{ h: 'All 11 deals', cells: [{ v: '' }, '1,420', '$210.0M', { v: '' }, { v: '' }] }} />
           <p class="oc-note">Harbor Oaks was bought in 2024 and is still being renovated, so its cash paid is low by plan. Every deal sends a quarterly report to its investors.</p>
         </div>

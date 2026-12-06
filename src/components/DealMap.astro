@@ -3,8 +3,8 @@
  * DealMap: the 11 deals on a dotted map of the Carolinas (canvas component "DealMap", light | dark).
  * One pin per city with its deal count. Hover (or tap / focus) a pin or a city in the list: the other pins and cities dim,
  * a photo card and two data cards pop up beside the map (in a row under it on tablet and phone), and on wide screens
- * (1280 and up) a small story card of the city's first deal shows top right. Only deals with their own track record page
- * (Hawthorne Flats for now) are links, on the pin and in the list; the rest are plain text. Touch screens get no hover
+ * (1280 and up) a small story card of the city's first deal shows top right. Every deal has its own page:
+ * a pin opens its city's first deal, and each deal name in the list opens that deal. Touch screens get no hover
  * cards at all, and the list only reacts to hover on desktop (1025 and up), so the page never jumps. Instead, on touch Charlotte's box is open on page load, and a tap
  * on a pin marks it and opens a small box in the map's bottom-left corner (no pins there, so it never covers one): the city, its deals and, when the first deal has a page, a "Check details" link.
  * Used on Track record (dark), in place of the past-deal case studies.
@@ -168,7 +168,8 @@ const stories: Record<string, { where: string; text: string }> = {
   }
 };
 // deals with their own track record page: only these are links (pin and list); add a deal here when its page exists
-const pages: Record<string, string> = { 'Hawthorne Flats': '/track-record/hawthorne-flats' };
+// every deal has its own page now (src/data/deals.json); a pin opens its city's first deal
+const pages: Record<string, string> = Object.fromEntries(dealList.map((d) => [d.name, `/track-record/${d.slug}`]));
 const order = ["Asheville","Greenville","Charlotte","Greensboro","Durham","Raleigh","Wilmington","Charleston"];
 
 const result = (n: string) => {
@@ -180,6 +181,7 @@ const result = (n: string) => {
 const facts = (n: string) => { const d = D[n]; return { k: 'The property', f: `${d[2]} homes`, c: `Bought for ${d[3]} in ${d[1].slice(0, 4)}.`, m: n, below: false }; };
 const cardsFor = (ds: string[]) => (ds.length > 1 ? [result(ds[0]), result(ds[1])] : [result(ds[0]), facts(ds[0])]);
 const idx = (n: string) => cities.findIndex((c) => c.name === n);
+import { deals as dealList } from '../data/deals';
 ---
 
 <section class:list={['dm-sec', { 'dm-dark': variant === 'dark' }]} data-dm>
@@ -230,8 +232,7 @@ const idx = (n: string) => cities.findIndex((c) => c.name === n);
           return (
             <div class="dm-pop" data-dm-pop={i} data-dm-city-name={c.name} hidden>
               <span class="dm-pop-city">{c.name}, {c.state}</span>
-              {c.deals.map((d) => <span class="dm-pop-deal">{d}</span>)}
-              {url && <a class="dm-pop-go" href={url}>Check details</a>}
+              {c.deals.map((d) => <span class="dm-pop-deal">{d}{pages[d] && <a class="dm-pop-go" href={pages[d]} aria-label={`Check details: ${d}`}>Check details</a>}</span>)}
             </div>
           );
         })}

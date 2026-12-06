@@ -1152,10 +1152,18 @@ body{overflow-x:clip}
 @media (max-width:600px){.cs-pair{grid-template-columns:minmax(0,1fr)}}
 
 /* Page photos and small helpers for the pages above (no inline styles in the pages) */
-.dt-photo.dt-hawthorne{background-image:url('/images/past-deal-1.jpg');background-position:30% 50%}
-.cs-hawthorne{background-image:url('/images/past-deal-1.jpg')}
+/* "Below target" flag in a deal page's crumb line (Mill Creek) */
+.oc-crumb .pd-flag{display:inline-block;margin-left:var(--space-3);vertical-align:middle;font-family:var(--font-sans);font-style:normal}
+/* deal photos (deal pages: hero and before/after). We have 4 photos; they stand in for the 11 deals for now */
+.dt-photo.ph-pd1,.cs-ph.ph-pd1{background-image:url('/images/past-deal-1.jpg')}
+.dt-photo.ph-pd2,.cs-ph.ph-pd2{background-image:url('/images/past-deal-2.jpg')}
+.dt-photo.ph-pd3,.cs-ph.ph-pd3{background-image:url('/images/past-deal-3.jpg')}
+.dt-photo.ph-facade,.cs-ph.ph-facade{background-image:url('/images/hero-facade.jpg')}
+.dt-photo.ph-pd1{background-position:30% 50%}
 .hq-helen{background-image:url('/images/investor-3.jpg');background-position:92% 30%}
 .hq-priya{background-image:url('/images/investor-1.jpg');background-position:50% 22%}
+.hq-marcus{background-image:url('/images/investor-2.jpg');background-position:50% 30%}
+.hq-david{background-image:url('/images/investor-4.jpg');background-position:50% 35%}
 .lt-deals{min-width:760px}
 .lt-before{min-width:560px}
 .lt .pd-flag{display:table;margin:var(--space-2) 0 0 auto}
@@ -1832,8 +1840,9 @@ button.dm-pin{cursor:default}
 .dm-pop{position:absolute;z-index:3;left:0;bottom:0;box-sizing:border-box;width:calc(2 * var(--col) + var(--grid-gap));display:flex;flex-direction:column;align-items:flex-start;gap:var(--space-1);padding:var(--space-3) var(--space-4);background:var(--bg-raised);border:1px solid var(--line);color:var(--text)}
 .dm-pop[hidden]{display:none}
 .dm-pop-city{margin-bottom:var(--space-1);font-size:var(--text-label);font-weight:500;letter-spacing:var(--tracking-label);line-height:1;text-transform:uppercase;color:var(--accent)}
-.dm-pop-deal{font-family:var(--font-serif);font-size:var(--text-small);line-height:1.3}
-a.dm-pop-go{margin-top:var(--space-2);font-size:var(--text-small);font-weight:500;color:inherit;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.2em}
+.dm-pop-deal{display:flex;flex-direction:column;align-items:flex-start;font-family:var(--font-serif);font-size:var(--text-small);line-height:1.3}
+.dm-pop-deal+.dm-pop-deal{margin-top:var(--space-2)}
+a.dm-pop-go{margin-top:var(--space-1);font-family:var(--font-sans);font-size:var(--text-small);font-weight:500;color:inherit;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.2em}
 .dm-dark .dm-pop{background:linear-gradient(var(--line-on-dark),var(--line-on-dark)),var(--bg-dark);border-color:var(--line-on-dark);color:var(--text-on-dark)}
 .dm-dark .dm-pop-city{color:var(--accent-on-dark)}
 @media (hover:hover) and (min-width:1025px){.dm-pop{display:none}}

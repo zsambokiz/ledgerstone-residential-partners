@@ -1,0 +1,63 @@
+---
+/**
+ * Deal page, one per deal (canvas boards "DealHawthorne" and "Deal pages"): every deal has the same sections.
+ * SiteNav (track) · PageHero (case-study) · what we bought, what we changed · before and after (sold) or
+ * before and now (still owned), table + 2 photos · QuoteCard (case-study) · CtaBox (deal-summary) · SiteFooter (full).
+ * Content: src/data/deals.json (words also in content/page-text.md, "Deal pages").
+ */
+import Layout from '../../layouts/Layout.astro';
+import SiteNav from '../../components/SiteNav.astro';
+import PageHero from '../../components/PageHero.astro';
+import QuoteCard from '../../components/QuoteCard.astro';
+import CtaBox from '../../components/CtaBox.astro';
+import SiteFooter from '../../components/SiteFooter.astro';
+import SectionHeading from '../../components/SectionHeading.astro';
+import DataTable from '../../components/DataTable.astro';
+import { deals, type Deal } from '../../data/deals';
+
+export function getStaticPaths() {
+  return deals.map((deal) => ({ params: { slug: deal.slug }, props: { deal } }));
+}
+const { deal } = Astro.props as { deal: Deal };
+const sold = deal.sold;
+const now = sold ? `When we sold, ${deal.to}` : 'Now, September 2026';
+---
+
+<Layout title={`${deal.name}, ${deal.accent} · Ledgerstone Residential`} description={deal.meta}>
+  <div class="v3-light page">
+    <SiteNav current="track" />
+    <main>
+      <PageHero variant="case-study" deal={deal} />
+
+      <!-- WHAT WE BOUGHT, WHAT WE CHANGED -->
+      <section class="oc-sec">
+        <span class="sec-label">The plan</span>
+        <div class="v3-wrap">
+          <SectionHeading title="What we bought, <em>what we changed</em>" intro={deal.intro} />
+          <div class="op-grid">
+            <DataTable caption="What we bought" rows={deal.bought.map(([t, s, v]) => ({ h: t, sub: s || undefined, cells: [v] }))} foot={{ h: 'Total cost', cells: [deal.total] }} />
+            <DataTable caption="What we changed" rows={deal.changed.map(([w, t, s]) => ({ h: w, when: true, cells: [{ v: t, sub: s }] }))} />
+          </div>
+          {deal.lesson && <p class="oc-note">{deal.lesson}</p>}
+        </div>
+      </section>
+
+      <!-- BEFORE AND AFTER (sold) / BEFORE AND NOW (still owned) -->
+      <section class="oc-sec">
+        <span class="sec-label">{sold ? 'Before and after' : 'Before and now'}</span>
+        <div class="v3-wrap">
+          <SectionHeading title={sold ? 'Before and after, <em>in numbers</em>' : 'Before and now, <em>in numbers</em>'} />
+          <DataTable variant="wide" size="lt-before lt-ba" head={['', `When we bought, ${deal.from}`, now, 'Change']} rows={deal.ba.map(([t, a, b, c]) => ({ h: t, cells: [a, b, c] }))} />
+          <div class="cs-pair">
+            <figure><div class={`cs-ph cs-before ph-${deal.photo}`} role="img" aria-label={`${deal.name} before the renovation`}></div><figcaption><b>Before</b> · {deal.from}, at purchase</figcaption></figure>
+            <figure><div class={`cs-ph ph-${deal.photo}`} role="img" aria-label={sold ? `${deal.name} after the renovation` : `${deal.name} today`}></div><figcaption>{sold ? <><b>After</b> · {deal.to}, at sale</> : <><b>Now</b> · 2026</>}</figcaption></figure>
+          </div>
+        </div>
+      </section>
+
+      <QuoteCard variant="case-study" quote={deal.quote} />
+      <CtaBox variant="deal-summary" />
+    </main>
+    <SiteFooter variant="full" />
+  </div>
+</Layout>

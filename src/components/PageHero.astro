@@ -4,10 +4,12 @@
  * stepped photo (or the guide cover) on the right, a row of figures, then fine print.
  * variant "offering":   The numbers behind the deal (Cedar Row)
  * variant "guide":      How we invest: an honest guide, with the book cover
- * variant "case-study": Hawthorne Flats, our first deal, with its key facts
+ * variant "case-study": one deal's page (pass `deal`, an entry of src/data/deals.json), with its key facts.
+ *   Sold deals say "Sold in [year]" and the audited final report; deals we still own say "figures so far".
  */
-interface Props { variant?: 'offering' | 'guide' | 'case-study' }
-const { variant = 'offering' } = Astro.props;
+import type { Deal } from '../data/deals';
+interface Props { variant?: 'offering' | 'guide' | 'case-study'; deal?: Deal }
+const { variant = 'offering', deal } = Astro.props;
 
 const figs = {
   offering: [
@@ -23,20 +25,15 @@ const figs = {
     { label: 'Format', value: 'PDF', note: '(prints well, easy to forward)' },
     { label: 'Price', value: 'Free', note: '(no call needed to get it)' },
   ],
-  'case-study': [
-    { label: 'Actual return', value: '17.8%', note: '(IRR a year, target was 15%)' },
-    { label: 'Equity multiple', value: '2.1×', note: '($100,000 became $210,000)' },
-    { label: 'Held', value: '5 yrs', note: '(bought 2017, sold 2022)' },
-    { label: 'Bought for', value: '$18.4M', note: '($87k per unit)' },
-    { label: 'Sold for', value: '$29.6M', note: '(to a regional owner)' },
-    { label: 'Investors', value: '84', note: '(including the two partners)' },
-  ],
+  'case-study': (deal?.figs ?? []).map(([label, value, note]) => ({ label, value, note })),
 }[variant];
 const label = { offering: 'Current offering', guide: 'Investor guide', 'case-study': 'Case study' }[variant];
 const fine = {
   offering: 'Figures as at 26 November 2026. Projected figures are not guaranteed. Past performance does not guarantee future results.',
   guide: 'Edition of November 2026. General information only, not tax, legal or investment advice.',
-  'case-study': 'All figures after fees, from the final report (audited). Past performance does not guarantee future results.',
+  'case-study': deal?.sold
+    ? 'All figures after fees, from the final report (audited). Past performance does not guarantee future results.'
+    : 'Deal still owned: figures so far, after fees, from the quarterly report of 30 September 2026. The final return is only known when we sell. Past performance does not guarantee future results.',
 }[variant];
 import Button from './Button.astro';
 import StatFigure from './StatFigure.astro';
@@ -73,15 +70,15 @@ import StatFigure from './StatFigure.astro';
           </div>
         </>
       )}
-      {variant === 'case-study' && (
+      {variant === 'case-study' && deal && (
         <>
           <div class="oc-headcopy">
-            <p class="oc-place oc-crumb"><a href="/track-record" class="tx-link">Track record</a> · Sold in 2022</p>
-            <h1 class="oc-h1">Hawthorne Flats, <em>our first deal</em></h1>
-            <p class="oc-place oc-place-under">Charlotte, North Carolina · 2017 to 2022</p>
-            <p class="oc-lead">212 apartments near South End, bought from a family owner, renovated while residents stayed, and sold after five years above its target.</p>
+            <p class="oc-place oc-crumb"><a href="/track-record" class="tx-link">Track record</a> · {deal.sold ? `Sold in ${deal.to}` : `Ongoing since ${deal.from}`}{deal.below && <span class="pd-flag">Below target</span>}</p>
+            <h1 class="oc-h1">{deal.name}, <em>{deal.accent}</em></h1>
+            <p class="oc-place oc-place-under">{deal.place} · {deal.sold ? `${deal.from} to ${deal.to}` : `since ${deal.from}`}</p>
+            <p class="oc-lead">{deal.lead}</p>
           </div>
-          <div class="dt-photo dt-hawthorne" role="img" aria-label="Hawthorne Flats, exterior"></div>
+          <div class={`dt-photo ph-${deal.photo}`} role="img" aria-label={`${deal.name}, exterior`}></div>
         </>
       )}
     </div>

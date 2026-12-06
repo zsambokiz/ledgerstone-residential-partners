@@ -3,15 +3,16 @@
  * QuoteCard: the canvas component "QuoteCard". One quote, photo left and quote right
  * (the horizontal version of the Home investor quote card).
  * variant "guide":      Helen R., a reader of the guide
- * variant "case-study": Priya S., an investor in Hawthorne Flats
+ * variant "case-study": an investor in the deal (pass `quote`, from src/data/deals.json)
  */
-interface Props { variant?: 'guide' | 'case-study' }
-const { variant = 'guide' } = Astro.props;
+import { people, type Deal } from '../data/deals';
+interface Props { variant?: 'guide' | 'case-study'; quote?: Deal['quote'] }
+const { variant = 'guide', quote } = Astro.props;
+const who = quote ? people[quote.who] : undefined;
 const q = {
   guide: { label: 'A reader', ph: 'hq-helen', alt: 'Portrait of Helen R., anesthesiologist', kicker: 'Why I read it',
     quote: '“My CPA and I read chapter four together. It was the first time a sponsor showed me the fees in dollars instead of percentages.”', name: 'Helen R.', role: 'Anesthesiologist, Durham' },
-  'case-study': { label: 'An investor', ph: 'hq-priya', alt: 'Portrait of Priya S., orthopedic surgeon', kicker: '$100,000 in Hawthorne Flats',
-    quote: '“The quarterly reports told me when the renovation slipped two months, before I would ever have noticed. That is why I invested again.”', name: 'Priya S.', role: 'Orthopedic surgeon, Charlotte' },
+  'case-study': { label: 'An investor', ph: who?.ph ?? '', alt: who?.alt ?? '', kicker: quote?.kicker ?? '', quote: quote?.text ?? '', name: who?.name ?? '', role: who?.role ?? '' },
 }[variant];
 ---
 
