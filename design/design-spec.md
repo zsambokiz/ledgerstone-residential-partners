@@ -356,3 +356,4 @@ state; this log holds the history.
 - 6 Dec 2026 (Zoltan): Home PastDeals, Mill Creek uses its deal page photo (images/deals/mill-creek-apartments.jpg) instead of past-deal-3.jpg.
 - 6 Dec 2026 (Zoltan): Larkspur Court uses his own real before/after pair of the same pool courtyard (larkspur-court-before.jpg, larkspur-court.jpg; the after is also the hero and the Wilmington map photo).
 - 6 Dec 2026 (Zoltan): Sable Point uses his own real before/after pair of the same building (sable-point-before.jpg, sable-point.jpg; the after is also the hero and the photo in its map card).
+- 6 Dec 2026 (Zoltan): Hawthorne Flats before photo = his own image of the same courtyard as the after photo (hawthorne-flats-before.jpg); after/hero unchanged.
