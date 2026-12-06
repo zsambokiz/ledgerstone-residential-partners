@@ -272,7 +272,7 @@ a{color:var(--link)}a:hover{color:var(--link-hover)}
 .ft-phone:hover{color:var(--accent-on-dark)}
 .pd-ph1{background-image:url('/images/past-deal-1.jpg');background-position:30% 50%}
 .pd-ph2{background-image:url('/images/past-deal-2.jpg');background-position:50% 50%}
-.pd-ph3{background-image:url('/images/past-deal-3.jpg');background-position:40% 50%}
+.pd-ph3{background-image:url('/images/deals/mill-creek-apartments.jpg');background-position:center}
 .pd-sec{position:relative;background:var(--bg-dark);color:var(--text-on-dark);padding:var(--space-10) 0 var(--space-10);--lt:140px}
 .pd-sec .sec-label{color:var(--accent-on-dark)}
 .pd-head{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:var(--space-7);align-items:end}
