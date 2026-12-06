@@ -128,7 +128,7 @@
       "quote": { "who": "priya", "kicker": "$100,000 in Fenwick Row", "text": "“Every quarterly report counts the homes finished so far. I can watch the plan happen, two homes a month.”" }
     },
     {
-      "slug": "harbor-oaks", "name": "Harbor Oaks", "accent": "still being renovated", "place": "Charleston, South Carolina", "sold": false, "from": "2024", "photo": "harbor-oaks-hero",
+      "slug": "harbor-oaks", "name": "Harbor Oaks", "accent": "still being renovated", "place": "Charleston, South Carolina", "sold": false, "from": "2024", "photo": "harbor-oaks",
       "lead": "76 apartments bought in 2024. We are replacing every roof and window before the next storm season, so the cash it pays is low for now, as the plan said it would be.",
       "meta": "Harbor Oaks, Charleston: 76 apartments owned since 2024, every roof and window being replaced, paying 3.9% a year in cash so far against a 15% target IRR.",
       "figs": [["Cash paid a year", "3.9%", "(so far, low by plan, target IRR 15%)"], ["Owned since", "2024", "(2 years so far)"], ["Bought for", "$25.4M", "($334k per unit)"], ["Homes", "76", "(built 2001)"], ["Buildings done", "6", "(of 9, new roofs and windows)"], ["Investors", "102", "(plan: sell in 2031)"]],
