@@ -870,12 +870,6 @@ html.modal-open{overflow:hidden}
 .oc-first{--lt:calc(var(--space-8) + var(--space-3))}
 .oc-first .dt-head{align-items:start}
 
-/* Project page (/project): the challenge info page with the brief links */
-.pj-main{display:flex;min-height:100vh;align-items:center;justify-content:center;padding:var(--space-9) var(--space-5);text-align:center}
-.pj-h1{font-family:var(--font-serif);font-weight:700;font-size:var(--text-display);line-height:0.95;letter-spacing:-0.05em}
-.pj-sub{margin-top:var(--space-5);font-size:var(--text-lead)}
-.pj-links{margin-top:var(--space-7);display:flex;flex-direction:column;align-items:center;gap:var(--space-3);font-size:var(--text-body)}
-@media (min-width:768px){.pj-links{flex-direction:row;justify-content:center;gap:var(--space-6)}}
 
 /* ---------- 5. Page loader (PageLoader.astro, first visit per session) ---------- */
 .ld-veil {

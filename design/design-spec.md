@@ -359,3 +359,4 @@ state; this log holds the history.
 - 6 Dec 2026 (Zoltan): Hawthorne Flats before photo = his own image of the same courtyard as the after photo (hawthorne-flats-before.jpg); after/hero unchanged.
 - 6 Dec 2026 (Zoltan): Harbor Oaks uses his own real before/now pair of the same building (harbor-oaks-before.jpg, harbor-oaks.jpg); the now photo is also the hero and the Charleston map photo, so the separate harbor-oaks-hero.jpg is removed.
 - 6 Dec 2026 (Zoltan): Quarry Ridge uses his own real before/now pair of the same building (quarry-ridge-before.jpg, quarry-ridge.jpg; the now photo is also the hero and the Raleigh map photo).
+- 7 Dec 2026 (Zoltan): designer credit in SiteFooter, both variants: "Designed and built by Zoltan Zsamboki" linking to zoltanzsamboki.dev, in the existing small footer link style (full: after Privacy; slim: after the ©). The URL lives in one const in SiteFooter.astro. The /project page and its .pj-* styles are removed.

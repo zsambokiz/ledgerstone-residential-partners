@@ -36,12 +36,12 @@ Last synced with the code: 26 Nov 2026 (Guide, Track record and Hawthorne Flats 
 - **Firm:** Track record · Team · Book an intro call
 - **Office:** Ledgerstone Residential Partners / 200 South Tryon Street / Suite 1400 / Charlotte, NC 28202
 - Legal: Concept site for a fictional company, made for a design challenge. Figures are invented and nothing here is an offer to sell or a solicitation to buy securities. Offerings are made only to accredited investors through the offering documents.
-- © 2026 Ledgerstone Residential Partners LLC · Disclosures · Privacy
+- © 2026 Ledgerstone Residential Partners LLC · Disclosures · Privacy · Designed and built by [Zoltan Zsamboki](https://zoltanzsamboki.dev) (opens in a new tab; the link may move to a new domain later)
 - Big cropped name: Ledgerstone (the name only, in the wordmark G style)
 
 ### Footer (slim, Book page)
 - Concept site for a fictional company, made for a design challenge. Figures are invented and nothing here is an offer to sell or a solicitation to buy securities.
-- © 2026 Ledgerstone Residential Partners LLC
+- © 2026 Ledgerstone Residential Partners LLC · Designed and built by [Zoltan Zsamboki](https://zoltanzsamboki.dev)
 
 ### How it works (HowSteps)
 - Side label: How it works
@@ -800,3 +800,4 @@ Hawthorne Flats is the approved copy (26 Nov). **The other 10 deals are new copy
 - 26 Nov 2026 (Zoltan): Home, Current offering: removed "Figures as at 26 November 2026" under the Cedar Row photo.
 - 27 Nov 2026 (Zoltan, tablet and phone boards): menu button is now a burger icon ("Open menu" / "Close menu" for screen readers); phone tabs on the Income vs Growth table (Class A · Income / Class B · Growth). No other words changed.
 - 6 Dec 2026 (Zoltan): every deal has its own page with the same sections as Hawthorne Flats; the 10 new deal pages are new copy for him to review ("Deal pages"). The "Owned since" crumb reads "Ongoing since [year]"; owned deals show no value estimate, only figures so far.
+- 7 Dec 2026 (Zoltan): both footers end with "Designed and built by Zoltan Zsamboki", linking to zoltanzsamboki.dev (he may move it to a new domain). The /project page (challenge brief links) is deleted.
