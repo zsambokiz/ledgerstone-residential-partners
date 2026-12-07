@@ -1,0 +1,70 @@
+---
+/**
+ * Disclosures: canvas board "Disclosures". SiteNav · LegalPage (hero + rich text) · SiteFooter (full).
+ * Copy: content/page-text.md, "Disclosures".
+ */
+import Layout from '../layouts/Layout.astro';
+import SiteNav from '../components/SiteNav.astro';
+import LegalPage from '../components/LegalPage.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+---
+
+<Layout title="Disclosures · Ledgerstone Residential" description="How Ledgerstone calculates its figures, the risks of investing in apartments, our fees and conflicts, and who can invest.">
+  <div class="v3-light page">
+    <SiteNav />
+    <main>
+      <LegalPage
+        label="Disclosures"
+        title="The fine print, <em>in plain words</em>"
+        lead="What our figures mean, what can go wrong, and what we are paid. Please read it before you invest with us, or with anyone else."
+        updated="Last updated 7 December 2026."
+        notice="<p><strong>A concept site.</strong> Ledgerstone Residential Partners is a fictional company, made for a design challenge. The firm, its people, its deals and every figure on this site are invented. Nothing here is an offer to sell, or a solicitation of an offer to buy, any security, and nothing here is investment, tax or legal advice.</p>"
+      >
+        <h2>1. No offer of securities</h2>
+        <p>This website gives general information about Ledgerstone Residential Partners LLC and the apartment communities we have bought. It is not an offer to sell, or a solicitation of an offer to buy, an interest in any fund or property. An offer is made only through a deal's private placement memorandum, operating agreement and subscription documents (together, the offering documents), and only to investors who qualify. If anything on this site differs from the offering documents, the offering documents are right.</p>
+
+        <h2>2. Accredited investors only</h2>
+        <p>Our offerings are made under Rule 506(c) of Regulation D and are open only to accredited investors, as defined by the U.S. Securities and Exchange Commission. Before you invest, we must verify that you qualify, usually through a letter from your CPA, attorney or financial adviser, or through a third-party verification service. The interests are not registered under the Securities Act of 1933 or any state securities law, and no regulator has approved them or checked this website.</p>
+
+        <h2>3. Projections are not promises</h2>
+        <p>Target returns, projected returns, hold periods, rent growth and sale prices are estimates. We make them in good faith from our own research, but they depend on things we do not control: interest rates, insurance costs, local jobs, new supply and the market at the time of sale. Actual results will differ, sometimes by a lot. Words like "target", "projected", "plan" and "expect" mark a forward-looking statement.</p>
+
+        <h2>4. Past performance</h2>
+        <p>Past performance does not guarantee future results. Our track record covers 11 deals since 2017. Four have been sold; seven are still owned, so their final returns are not yet known. One sold deal, Mill Creek Apartments, returned 6.2% a year against an 11% target. We show every deal, including that one.</p>
+
+        <h2>5. How we calculate our figures</h2>
+        <ul>
+          <li><strong>Actual IRR</strong> (sold deals): the return a year investors actually received, after all fees and expenses, from the day their money was invested to the day the last distribution was paid.</li>
+          <li><strong>Cash paid a year</strong> (deals we still own): distributions paid so far as a share of the money invested, averaged per year. It is not a return and does not include any gain or loss on sale.</li>
+          <li><strong>Target IRR</strong>: the return a year projected in each deal's offering documents before we bought it. We never change a target afterwards.</li>
+          <li><strong>Acquired</strong>: the total purchase price of all 11 properties ($210M), not what they are worth today.</li>
+          <li>An independent CPA firm reviews our investor reports every year. Figures on this site are as at 26 November 2026 unless a page says otherwise.</li>
+        </ul>
+
+        <h2>6. The main risks</h2>
+        <p>Investing in private real estate is not right for everyone. You could lose some or all of the money you invest. The main risks are:</p>
+        <ul>
+          <li><strong>Your money is tied up.</strong> Interests cannot be sold or redeemed when you like; plan to hold for the full 5 to 7 years, or longer.</li>
+          <li><strong>Debt makes losses larger.</strong> Each property is financed with a mortgage. If income falls or rates rise when the loan is refinanced, investors are paid last.</li>
+          <li><strong>Distributions can stop.</strong> Quarterly distributions depend on the property's cash flow and may be cut or paused, as they were at Mill Creek for three quarters.</li>
+          <li><strong>Our deals are close together.</strong> Every property is in North or South Carolina, so a regional downturn, a storm season or a change in local law would affect all of them.</li>
+          <li><strong>Costs can rise faster than rents.</strong> Insurance, property taxes and repairs have all risen sharply in recent years.</li>
+          <li><strong>You depend on us.</strong> Investors do not manage the property; decisions are made by Ledgerstone as manager.</li>
+        </ul>
+
+        <h2>7. Fees and conflicts of interest</h2>
+        <p>We are paid an acquisition fee of 1.5% of the purchase price and an asset management fee of 1% a year of the money invested. In some deals we also share in profits above a set return. Every fee is listed in the offering documents and in each quarterly report. Our partners invest their own money in every deal, on the same terms as investors. Because we are paid when we buy, we have a reason to buy; because we invest alongside you, we also have a reason to buy well. You should weigh both.</p>
+
+        <h2>8. Taxes</h2>
+        <p>Real estate investments can bring tax benefits, such as depreciation, and tax costs, such as state filings in North or South Carolina. Each investor receives a Schedule K-1 every year, usually by the end of March. Your situation is your own: please speak to your CPA before investing.</p>
+
+        <h2>9. Photos and outside information</h2>
+        <p>Photos on this site are from Pexels and stand in for the properties described. Market data comes from public sources we believe to be reliable, but we have not checked all of it independently.</p>
+
+        <h2>10. Questions</h2>
+        <p>If anything here is unclear, ask us. Write to Ledgerstone Residential Partners, 200 South Tryon Street, Suite 1400, Charlotte, NC 28202, or <a href="/book" class="tx-link">book an intro call</a>.</p>
+      </LegalPage>
+    </main>
+    <SiteFooter variant="full" />
+  </div>
+</Layout>

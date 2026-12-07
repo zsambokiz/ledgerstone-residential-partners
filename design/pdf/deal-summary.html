@@ -1,0 +1,239 @@
+<!doctype html>
+<!--
+  Cedar Row deal summary: the three-page PDF (US Letter). Copy: content/page-text.md "Deal summary PDF".
+  Export: npm run build:pdf  ->  public/docs/cedar-row-deal-summary.pdf (+ one .png per page for the pop-up viewer; ?page=2 shows page 2 alone).
+  Values come from src/styles/tokens.css only (sizes are fixed at the PDF width, 816px = 8.5in).
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Cedar Row Apartments · Deal summary · Ledgerstone Residential Partners</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;1,6..72,300;1,6..72,400&family=IBM+Plex+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../src/styles/tokens.css">
+<style>
+  @page { size: letter; margin: 0; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; }
+  body {
+    width: 8.5in; background: var(--bg); color: var(--text);
+    font-family: var(--font-sans); font-size: var(--text-small); line-height: var(--leading-small);
+    -webkit-print-color-adjust: exact; print-color-adjust: exact;
+  }
+  .sheet { width: 8.5in; height: 11in; overflow: hidden; padding: var(--space-6) var(--space-7) var(--space-8); display: flex; flex-direction: column; gap: var(--space-6); break-after: page; }
+  .sheet:last-child { break-after: auto; }
+  .sheet > * { flex: none; }
+  .sheet-3 { gap: var(--space-5); }
+  .ret tbody tr:last-child th, .ret tbody tr:last-child td { font-weight: 500; }
+  body.one .sheet:not(.show) { display: none; }
+  em { font-style: italic; color: var(--accent); }
+
+  /* top bar and page foot */
+  .top { display: flex; justify-content: space-between; align-items: center; padding-bottom: var(--space-3); border-bottom: 1px solid var(--text); }
+  .wm { display: inline-flex; align-items: center; gap: var(--space-3); font-family: var(--font-serif); line-height: 1; }
+  .wm .n { font-size: var(--text-mark-name); font-weight: 400; letter-spacing: -0.01em; }
+  .wm .rule { width: 1px; align-self: stretch; background: var(--detail); }
+  .wm .stack { display: flex; flex-direction: column; gap: var(--space-1); font-family: var(--font-sans); font-size: var(--text-mark-cap); font-weight: 500; letter-spacing: 0.22em; text-transform: uppercase; color: var(--accent); }
+  .top-meta { text-align: right; font-size: var(--text-label); color: var(--text-muted); line-height: var(--leading-small); }
+  .top-meta b { display: block; font-weight: 500; letter-spacing: var(--tracking-label); text-transform: uppercase; color: var(--accent); }
+  .foot { margin-top: auto; display: flex; justify-content: space-between; padding-top: var(--space-3); border-top: 1px solid var(--line); font-size: var(--text-label); color: var(--text-muted); }
+
+  /* page 1: title, photo, figures */
+  h1 { margin: 0; font-family: var(--font-serif); font-weight: 300; font-size: var(--text-h2); line-height: var(--leading-tight); letter-spacing: var(--tracking-heading); }
+  .place { margin: var(--space-3) 0 0; font-size: var(--text-small); color: var(--text-muted); }
+  .head { display: grid; grid-template-columns: 1.2fr 1fr; gap: var(--space-7); align-items: end; }
+  .lead { margin: 0; font-size: var(--text-small); line-height: var(--leading-body); }
+  .photo {
+    flex: none; height: 4.2in; background: url('../../public/images/cedar-row.jpg') center 40% / cover;
+    clip-path: polygon(0 0, calc(100% - var(--space-9)) 0, calc(100% - var(--space-9)) var(--space-6), calc(100% - var(--space-6)) var(--space-6), calc(100% - var(--space-6)) var(--space-8), 100% var(--space-8), 100% 100%, var(--space-6) 100%, var(--space-6) calc(100% - var(--space-6)), 0 calc(100% - var(--space-6)));
+  }
+  .figs { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid var(--line-strong); }
+  .fig { padding: var(--space-4) var(--space-4) var(--space-4) 0; border-bottom: 1px solid var(--line); }
+  .fig:not(:nth-child(3n+1)) { padding-left: var(--space-5); border-left: 1px solid var(--line); }
+  .k { display: block; font-size: var(--text-label); font-weight: 500; letter-spacing: var(--tracking-label); text-transform: uppercase; color: var(--text-muted); line-height: var(--leading-tight); }
+  .f { display: block; margin: var(--space-2) 0 var(--space-1); font-family: var(--font-serif); font-weight: 300; font-size: var(--text-h3); line-height: var(--leading-tight); font-variant-numeric: lining-nums tabular-nums; }
+  .c { display: block; font-size: var(--text-label); color: var(--text-muted); line-height: var(--leading-small); }
+
+  h2 { margin: 0 0 var(--space-4); padding-bottom: var(--space-2); border-bottom: 1px solid var(--text); font-family: var(--font-serif); font-weight: 400; font-size: var(--text-h4); line-height: var(--leading-heading); }
+  .steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, 1fr); gap: var(--space-4); }
+  .steps li { padding-top: var(--space-3); border-top: 2px solid var(--line-strong); }
+  .steps li:first-child { border-top-color: var(--accent); }
+  .steps b { display: block; margin: var(--space-2) 0 var(--space-1); font-family: var(--font-serif); font-weight: 400; font-size: var(--text-lead); line-height: var(--leading-heading); }
+  .rents { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--space-4); }
+  .rent { padding: var(--space-4); background: var(--bg-raised); border-top: 2px solid var(--line-strong); }
+  .rent.up { background: var(--panel); border-top-color: var(--accent); }
+  .intro { margin: 0 0 var(--space-4); max-width: 62ch; line-height: var(--leading-body); }
+
+  /* page 2: tables */
+  .two { display: grid; grid-template-columns: 1.15fr 1fr; gap: var(--space-6); }
+  .two table { font-size: var(--text-label); }
+  .two th { white-space: nowrap; }
+  table { width: 100%; border-collapse: collapse; font-size: var(--text-small); line-height: var(--leading-small); }
+  th, td { text-align: left; vertical-align: top; padding: var(--space-2) 0; border-bottom: 1px solid var(--line); }
+  th { font-weight: 500; padding-right: var(--space-4); }
+  thead th { font-size: var(--text-label); letter-spacing: var(--tracking-label); text-transform: uppercase; color: var(--accent); border-bottom-color: var(--line-strong); }
+  td + td, th + td { padding-left: var(--space-3); }
+  .num { font-variant-numeric: tabular-nums; white-space: nowrap; }
+  tfoot th, tfoot td { font-weight: 500; border-bottom: 0; border-top: 1px solid var(--text); }
+  .ret th, .ret td { padding-left: var(--space-3); }
+  .ret th:first-child { padding-left: 0; }
+  .ret .base { background: var(--panel); }
+  .ret tbody tr:last-child th, .ret tbody tr:last-child td { font-weight: 500; }
+  .note { margin: var(--space-3) 0 0; font-size: var(--text-label); color: var(--text-muted); line-height: var(--leading-small); }
+
+  /* CTA band */
+  .cta {
+    display: block;
+    padding: var(--space-5) var(--space-7); background: var(--bg-dark); color: var(--text-on-dark);
+    clip-path: polygon(0 0, calc(100% - var(--space-8)) 0, calc(100% - var(--space-8)) var(--space-5), 100% var(--space-5), 100% 100%, var(--space-5) 100%, var(--space-5) calc(100% - var(--space-5)), 0 calc(100% - var(--space-5)));
+  }
+  .cta h2 { border: 0; padding: 0; margin: 0 0 var(--space-3); font-weight: 300; font-size: var(--text-h4); line-height: var(--leading-tight); }
+  .cta h2 em { color: var(--accent-on-dark); }
+  .cta p { margin: 0; color: var(--text-on-dark-muted); font-size: var(--text-small); line-height: var(--leading-small); }
+  .cta-url { display: block; margin-top: var(--space-3); font-size: var(--text-small); font-weight: 500; color: var(--accent-on-dark); }
+  .fine { margin: 0; font-size: var(--text-label); line-height: var(--leading-small); color: var(--text-muted); }
+</style>
+</head>
+<body>
+<script>
+  // ?page=2 shows that page alone (for the page pictures the pop-up uses)
+  const n = new URLSearchParams(location.search).get('page');
+  if (n) document.addEventListener('DOMContentLoaded', () => { document.body.classList.add('one'); document.querySelectorAll('.sheet')[n - 1]?.classList.add('show'); });
+</script>
+
+<!-- PAGE 1 · THE DEAL -->
+<div class="sheet">
+  <header class="top">
+    <span class="wm"><span class="n">Ledgerstone</span><span class="rule"></span><span class="stack"><span>Residential</span><span>Partners</span></span></span>
+    <span class="top-meta"><b>Deal summary · Current offering</b>Figures as at 26 November 2026</span>
+  </header>
+
+  <section class="head">
+    <div>
+      <h1>Cedar Row <em>Apartments</em></h1>
+      <p class="place">186 homes in Raleigh, North Carolina · Built 1998<br>Open to investors until 15 January 2027</p>
+    </div>
+    <p class="lead">A well-let community whose kitchens and bathrooms are from 1998. We buy it, renovate 140 homes while residents stay, bring rents up to the street rate and sell in 5 to 7 years.</p>
+  </section>
+
+  <div class="photo" role="img" aria-label="Cedar Row Apartments, stepped apartment blocks in warm daylight"></div>
+
+  <section class="figs">
+    <div class="fig"><span class="k">Purchase price</span><b class="f">$31.4M</b><span class="c">$169k per unit</span></div>
+    <div class="fig"><span class="k">Projected return</span><b class="f">14–16%</b><span class="c">IRR a year, not guaranteed</span></div>
+    <div class="fig"><span class="k">Units</span><b class="f">186</b><span class="c">Built 1998, 140 to renovate</span></div>
+    <div class="fig"><span class="k">Minimum</span><b class="f">$50k</b><span class="c">Income or Growth class</span></div>
+    <div class="fig"><span class="k">Hold</span><b class="f">5–7 yrs</b><span class="c">Quarterly distributions</span></div>
+    <div class="fig"><span class="k">Closes</span><b class="f">15 Jan</b><span class="c">2027, or when fully raised</span></div>
+  </section>
+
+  <footer class="foot"><span>Cedar Row Apartments · Deal summary · The deal</span><span>Page 1 of 3</span></footer>
+</div>
+
+<!-- PAGE 2 · THE PLAN -->
+<div class="sheet">
+  <header class="top">
+    <span class="wm"><span class="n">Ledgerstone</span><span class="rule"></span><span class="stack"><span>Residential</span><span>Partners</span></span></span>
+    <span class="top-meta"><b>Deal summary · Current offering</b>Figures as at 26 November 2026</span>
+  </header>
+
+  <section>
+    <h2>Why it works</h2>
+    <p class="intro">Cedar Row is 94% let, but its kitchens and bathrooms are from 1998. Renovated homes on the same street rent for about $240 more a month. The plan closes that gap, one home at a time, while residents stay.</p>
+    <div class="rents">
+      <div class="rent"><span class="k">Average rent today</span><b class="f">$1,450</b><span class="c">per month, 186 homes</span></div>
+      <div class="rent up"><span class="k">After renovation</span><b class="f">$1,690</b><span class="c">per month, 140 renovated homes</span></div>
+      <div class="rent"><span class="k">Occupancy</span><b class="f">94%</b><span class="c">today; plan assumes 93% during works</span></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>The plan</h2>
+    <ol class="steps">
+      <li><span class="k">Jan 2027</span><b>Close</b><span class="c">Buy for $31.4M with a 7&#8209;year fixed-rate loan</span></li>
+      <li><span class="k">Months 1–30</span><b>Renovate</b><span class="c">140 kitchens and bathrooms, about five a month, as leases end</span></li>
+      <li><span class="k">Months 6–36</span><b>Re-let</b><span class="c">Renovated homes let at the street rent of about $1,690</span></li>
+      <li><span class="k">Year 3</span><b>Refinance</b><span class="c">If values allow, return part of investors' money early</span></li>
+      <li><span class="k">Years 5–7</span><b>Sell</b><span class="c">Or refinance and keep paying. Investors told a year ahead</span></li>
+    </ol>
+  </section>
+
+  <section>
+    <div class="two">
+      <div>
+        <h2>Where the money goes</h2>
+        <table>
+          <tr><th>Purchase price</th><td></td><td class="num">$31.40M</td></tr>
+          <tr><th>Renovation</th><td>140 homes, about $30k each</td><td class="num">$4.20M</td></tr>
+          <tr><th>Closing costs</th><td>Legal, lender, title</td><td class="num">$0.62M</td></tr>
+          <tr><th>Acquisition fee</th><td>1.5% of the price</td><td class="num">$0.47M</td></tr>
+          <tr><th>Reserves</th><td>Repairs and surprises</td><td class="num">$0.81M</td></tr>
+          <tfoot><tr><th>Total</th><td></td><td class="num">$37.50M</td></tr></tfoot>
+        </table>
+      </div>
+      <div>
+        <h2>Fees and tax</h2>
+        <table>
+          <tr><th>Acquisition fee</th><td>1.5% of the price ($0.47M), our only fee at purchase</td></tr>
+          <tr><th>Asset management</th><td>1% a year</td></tr>
+          <tr><th>The partners</th><td>$1.25M of their own money, same terms</td></tr>
+          <tr><th>Tax</th><td>A K-1 every year by March 15</td></tr>
+        </table>
+      </div>
+    </div>
+    <p class="note">Paid for with a $25.0M bank loan (Fannie Mae, 7 years fixed at 5.6%, 67% of the total) and $12.5M from investors, including $1.25M from the two partners.</p>
+  </section>
+
+  <footer class="foot"><span>Cedar Row Apartments · Deal summary · The plan</span><span>Page 2 of 3</span></footer>
+</div>
+
+<!-- PAGE 3 · THE TERMS -->
+<div class="sheet sheet-3">
+  <header class="top">
+    <span class="wm"><span class="n">Ledgerstone</span><span class="rule"></span><span class="stack"><span>Residential</span><span>Partners</span></span></span>
+    <span class="top-meta"><b>Deal summary · Current offering</b>Figures as at 26 November 2026</span>
+  </header>
+
+  <section>
+    <h2>Two ways to invest</h2>
+    <table class="ret">
+      <thead><tr><th></th><th>Class A · Income</th><th>Class B · Growth</th></tr></thead>
+      <tbody>
+        <tr><th>Distributions</th><td>Quarterly, $2,000 per $100,000</td><td>None until sale or refinance</td></tr>
+        <tr><th>Preferred return</th><td>8% a year, paid first</td><td>8% a year, added up</td></tr>
+        <tr><th>Share of profit on sale</th><td class="num">20%</td><td class="num">70%</td></tr>
+        <tr><th>Projected return</th><td class="num">10–11% · 1.6×</td><td class="num">16–19% · 2.0–2.3×</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section>
+    <h2>Projected returns, whole deal</h2>
+    <table class="ret">
+      <thead><tr><th></th><th>Downside</th><th class="base">Base case</th><th>Upside</th></tr></thead>
+      <tbody>
+        <tr><th>Rent growth a year</th><td class="num">1%</td><td class="num base">3%</td><td class="num">4%</td></tr>
+        <tr><th>Sale year · sale price</th><td class="num">Year 7 · $36.0M</td><td class="num base">Year 6 · $43.5M</td><td class="num">Year 5 · $48.0M</td></tr>
+        <tr><th>Return a year (IRR)</th><td class="num">6%</td><td class="num base">14–16%</td><td class="num">19%</td></tr>
+        <tr><th>Equity multiple</th><td class="num">1.3×</td><td class="num base">1.9×</td><td class="num">2.2×</td></tr>
+        <tr><th>$100,000 becomes</th><td class="num">$130,000</td><td class="num base">$190,000</td><td class="num">$220,000</td></tr>
+      </tbody>
+    </table>
+    <p class="note">The downside is a real risk, not a formality: it is roughly what happened at Mill Creek.</p>
+  </section>
+
+  <section class="cta">
+    <div>
+      <h2>Questions before you invest? <em>Talk to a partner.</em></h2>
+      <p>30 minutes with Daniel or Elena, by video or phone. No pitch deck. Bring your CPA if you like.</p>
+      <span class="cta-url">Book an intro call at ledgerstone-residential-partners.vercel.app/book</span>
+    </div>
+  </section>
+
+  <p class="fine">Concept site for a fictional company; figures are invented. Not an offer of securities: offerings are made only to accredited investors through the offering documents. Projections are not guaranteed; past performance does not guarantee future results.</p>
+
+  <footer class="foot"><span>Cedar Row Apartments · Deal summary · The terms</span><span>Page 3 of 3</span></footer>
+</div>
+</body>
+</html>

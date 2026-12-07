@@ -1,0 +1,29 @@
+---
+/**
+ * LegalPage: the body of the Disclosures and Privacy pages (canvas component "LegalPage").
+ * A simple hero like Track record (side label, H1 + lead, a "Last updated" note), then one long rich-text section:
+ * a "concept site" box first, then numbered headings, paragraphs and lists, passed in the slot as plain HTML
+ * (h2, p, ul/li, a.tx-link). The copy lives in content/page-text.md ("Disclosures" and "Privacy").
+ */
+interface Props { label: string; title: string; lead: string; updated: string; notice: string }
+const { label, title, lead, updated, notice } = Astro.props;
+---
+
+<section class="oc-sec oc-first">
+  <span class="sec-label">{label}</span>
+  <div class="v3-wrap">
+    <div class="pt-head">
+      <h1 class="h-display" set:html={title} />
+      <p class="pg-lead">{lead}</p>
+    </div>
+    <p class="oc-note">{updated}</p>
+  </div>
+</section>
+<section class="oc-sec lg-sec">
+  <div class="v3-wrap">
+    <div class="lg-text">
+      <aside class="lg-box" set:html={notice} />
+      <slot />
+    </div>
+  </div>
+</section>

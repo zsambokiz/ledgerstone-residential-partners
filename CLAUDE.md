@@ -76,3 +76,4 @@ canvas copy (project/tokens.css) is updated in the same round: repo → canvas.
 - `npm run dev`: local site at http://localhost:4321
 - `npm run build`: static build into `dist/`
 - `npm run check:tokens`: list values outside the design system (`-- --strict` fails if any)
+- `npm run build:pdf`: export the deal summary PDF (`design/pdf/deal-summary.html` → `public/docs/`, needs Chrome). Run it after changing that page or a figure on it.

@@ -24,7 +24,7 @@ Last synced with the code: 26 Nov 2026 (Guide, Track record and Hawthorne Flats 
 - Invest (dropdown)
   - Current offering · The deal open to investors now
   - How investing works · Five steps from intro call to distributions
-  - Deal summary · One-page PDF to share with your CPA
+  - Deal summary · Three-page PDF to share with your CPA (opens the deal summary pop-up)
 - Track record
 - Team
 - Button: Book an intro call
@@ -32,16 +32,16 @@ Last synced with the code: 26 Nov 2026 (Guide, Track record and Hawthorne Flats 
 - On phones (600px and under) the Book an intro call button moves into the menu as its last item, same words.
 
 ### Footer (full)
-- **Invest:** Current offering · How investing works · Deal summary (PDF)
+- **Invest:** Current offering · How investing works · Deal summary (PDF) (opens the deal summary pop-up)
 - **Firm:** Track record · Team · Book an intro call
 - **Office:** Ledgerstone Residential Partners / 200 South Tryon Street / Suite 1400 / Charlotte, NC 28202
 - Legal: Concept site for a fictional company, made for a design challenge. Figures are invented and nothing here is an offer to sell or a solicitation to buy securities. Offerings are made only to accredited investors through the offering documents.
-- © 2026 Ledgerstone Residential Partners LLC · Disclosures · Privacy · Designed and built by [Zoltan Zsamboki](https://zoltanzsamboki.dev) (opens in a new tab; the link may move to a new domain later)
+- © 2026 Ledgerstone Residential Partners LLC · Disclosures (→ /disclosures) · Privacy (→ /privacy) · Designed and built by [Zoltan Zsamboki](https://zoltanzsamboki.dev) (on the right, the rest on the left; at 900px and under on its own line, left; opens in a new tab; the link may move to a new domain later)
 - Big cropped name: Ledgerstone (the name only, in the wordmark G style)
 
 ### Footer (slim, Book page)
 - Concept site for a fictional company, made for a design challenge. Figures are invented and nothing here is an offer to sell or a solicitation to buy securities.
-- © 2026 Ledgerstone Residential Partners LLC · Designed and built by [Zoltan Zsamboki](https://zoltanzsamboki.dev)
+- © 2026 Ledgerstone Residential Partners LLC (left) · Designed and built by [Zoltan Zsamboki](https://zoltanzsamboki.dev) (right)
 
 ### How it works (HowSteps)
 - Side label: How it works
@@ -89,11 +89,11 @@ Team only, between the two partners: **How we started**
 
 **Deal summary** (Home, How investing works, Hawthorne Flats case study)
 - H2: Take the numbers *to your CPA.*
-- Lead: Get the one-page Cedar Row deal summary as a PDF: fees, hold period, projected returns, distributions and K-1 timing. Ready to forward.
+- Lead: Get the three-page Cedar Row deal summary as a PDF: fees, hold period, projected returns, distributions and K-1 timing. Ready to forward.
 - Field: Email address (placeholder "Your email address")
 - Button: Download the deal summary
 - Note: One email with the PDF. No newsletter unless you ask for it.
-- Done: **On its way.** Check your inbox for the Cedar Row deal summary (PDF, 1 page). Forward it to your CPA as it is.
+- Done: **On its way.** Check your inbox for the Cedar Row deal summary (PDF, 3 pages). Forward it to your CPA as it is.
 
 **Contact** (Team, Track record)
 - H2: Ask a partner *directly.*
@@ -139,7 +139,7 @@ Team only, between the two partners: **How we started**
 - H2: Every deal, published with *its result*
 - Lead: Eleven apartment communities across the Carolinas since 2017. We show each one's target next to what it actually returned, including the one that fell short.
 - Figures: 11 · Properties since 2017 | 1,420 · Apartment units | $210M · Acquired* | 4 · Full exits
-- Note: *Total purchase price of all 11 properties. Link "See how we calculate these figures" (goes to Track record, How we calculate), or read the link "full disclosure".
+- Note: *Total purchase price of all 11 properties. Link "See how we calculate these figures" (goes to Track record, How we calculate), or read the link "full disclosure" (→ /disclosures).
 - Fine print: Concept site for a fictional company. Figures are invented and nothing here is an offer to sell securities. Photos: Pexels.
 
 ### Current offering
@@ -498,7 +498,7 @@ See "CTA box", Contact.
 
 - Table heading: Good to read with
   - Your CPA · Chapter 5 is written so you can hand it over as it is.
-  - The deal summary · One page on Cedar Row, the deal open now.
+  - The deal summary · Three pages on Cedar Row, the deal open now.
   - Our questions page · Link "How investing works" has the short answers.
 
 ### Preview pages
@@ -592,7 +592,7 @@ See "CTA box", Guide.
 - Side label: How we calculate
 - H2: How we calculate *these figures*
 - Lead: Every figure is after all fees, from the day investors put money in to the day they got it back. An independent CPA firm checks them every year.
-- Line: Read the link "full disclosure" or ask us in an link "intro call".
+- Line: Read the link "full disclosure" (→ /disclosures) or ask us in an link "intro call".
 - Table heading: The words we use
   - Actual IRR (sold deals) · The return a year investors actually got, after all fees, counting every distribution and the sale.
   - Target IRR · The return a year we projected in the offering documents, before buying. We never change it afterwards.
@@ -767,6 +767,181 @@ Hawthorne Flats is the approved copy (26 Nov). **The other 10 deals are new copy
 
 ---
 
+## Disclosures `/disclosures` (new copy, 7 Dec)
+
+- Browser title: Disclosures · Ledgerstone Residential
+- Meta description: How Ledgerstone calculates its figures, the risks of investing in apartments, our fees and conflicts, and who can invest.
+
+### Hero
+- Side label: Disclosures
+- H1: The fine print, *in plain words*
+- Lead: What our figures mean, what can go wrong, and what we are paid. Please read it before you invest with us, or with anyone else.
+- Note: Last updated 7 December 2026.
+
+### Text
+- Box (first, before the text): **A concept site.** Ledgerstone Residential Partners is a fictional company, made for a design challenge. The firm, its people, its deals and every figure on this site are invented. Nothing here is an offer to sell, or a solicitation of an offer to buy, any security, and nothing here is investment, tax or legal advice.
+
+**1. No offer of securities**
+This website gives general information about Ledgerstone Residential Partners LLC and the apartment communities we have bought. It is not an offer to sell, or a solicitation of an offer to buy, an interest in any fund or property. An offer is made only through a deal's private placement memorandum, operating agreement and subscription documents (together, the offering documents), and only to investors who qualify. If anything on this site differs from the offering documents, the offering documents are right.
+
+**2. Accredited investors only**
+Our offerings are made under Rule 506(c) of Regulation D and are open only to accredited investors, as defined by the U.S. Securities and Exchange Commission. Before you invest, we must verify that you qualify, usually through a letter from your CPA, attorney or financial adviser, or through a third-party verification service. The interests are not registered under the Securities Act of 1933 or any state securities law, and no regulator has approved them or checked this website.
+
+**3. Projections are not promises**
+Target returns, projected returns, hold periods, rent growth and sale prices are estimates. We make them in good faith from our own research, but they depend on things we do not control: interest rates, insurance costs, local jobs, new supply and the market at the time of sale. Actual results will differ, sometimes by a lot. Words like "target", "projected", "plan" and "expect" mark a forward-looking statement.
+
+**4. Past performance**
+Past performance does not guarantee future results. Our track record covers 11 deals since 2017. Four have been sold; seven are still owned, so their final returns are not yet known. One sold deal, Mill Creek Apartments, returned 6.2% a year against an 11% target. We show every deal, including that one.
+
+**5. How we calculate our figures**
+- Actual IRR (sold deals): the return a year investors actually received, after all fees and expenses, from the day their money was invested to the day the last distribution was paid.
+- Cash paid a year (deals we still own): distributions paid so far as a share of the money invested, averaged per year. It is not a return and does not include any gain or loss on sale.
+- Target IRR: the return a year projected in each deal's offering documents before we bought it. We never change a target afterwards.
+- Acquired: the total purchase price of all 11 properties ($210M), not what they are worth today.
+- An independent CPA firm reviews our investor reports every year. Figures on this site are as at 26 November 2026 unless a page says otherwise.
+
+**6. The main risks**
+Investing in private real estate is not right for everyone. You could lose some or all of the money you invest. The main risks are:
+- Your money is tied up. Interests cannot be sold or redeemed when you like; plan to hold for the full 5 to 7 years, or longer.
+- Debt makes losses larger. Each property is financed with a mortgage. If income falls or rates rise when the loan is refinanced, investors are paid last.
+- Distributions can stop. Quarterly distributions depend on the property's cash flow and may be cut or paused, as they were at Mill Creek for three quarters.
+- Our deals are close together. Every property is in North or South Carolina, so a regional downturn, a storm season or a change in local law would affect all of them.
+- Costs can rise faster than rents. Insurance, property taxes and repairs have all risen sharply in recent years.
+- You depend on us. Investors do not manage the property; decisions are made by Ledgerstone as manager.
+
+**7. Fees and conflicts of interest**
+We are paid an acquisition fee of 1.5% of the purchase price and an asset management fee of 1% a year of the money invested. In some deals we also share in profits above a set return. Every fee is listed in the offering documents and in each quarterly report. Our partners invest their own money in every deal, on the same terms as investors. Because we are paid when we buy, we have a reason to buy; because we invest alongside you, we also have a reason to buy well. You should weigh both.
+
+**8. Taxes**
+Real estate investments can bring tax benefits, such as depreciation, and tax costs, such as state filings in North or South Carolina. Each investor receives a Schedule K-1 every year, usually by the end of March. Your situation is your own: please speak to your CPA before investing.
+
+**9. Photos and outside information**
+Photos on this site are from Pexels and stand in for the properties described. Market data comes from public sources we believe to be reliable, but we have not checked all of it independently.
+
+**10. Questions**
+If anything here is unclear, ask us. Write to Ledgerstone Residential Partners, 200 South Tryon Street, Suite 1400, Charlotte, NC 28202, or book an intro call.
+- Link: book an intro call → /book
+
+## Privacy `/privacy` (new copy, 7 Dec)
+
+- Browser title: Privacy · Ledgerstone Residential
+- Meta description: What Ledgerstone collects when you book a call or invest, why we keep it, who sees it and how to have it deleted.
+
+### Hero
+- Side label: Privacy
+- H1: Your details, *kept to a minimum*
+- Lead: We ask only for what we need to talk to you and, if you invest, what the law requires. We never sell it.
+- Note: Last updated 7 December 2026.
+
+### Text
+- Box (first, before the text): **A concept site.** Ledgerstone Residential Partners is a fictional company, made for a design challenge. This page shows how a real firm's privacy notice could read. The booking form on this site does not send or store anything you type.
+
+**1. Who we are**
+Ledgerstone Residential Partners LLC ("Ledgerstone", "we") buys and manages apartment communities in North and South Carolina on behalf of private investors. We are responsible for the personal information described on this page. Our office is at 200 South Tryon Street, Suite 1400, Charlotte, NC 28202.
+
+**2. What we collect**
+- When you book an intro call: your name, email, phone number, the time you picked and your answers about investing (whether you are accredited, a rough amount and timing, and how you heard about us).
+- When you invest: what the law and our fund administrator require, such as your address, date of birth, tax ID, bank details, proof of accredited status and proof of identity.
+- When you browse: basic technical information, such as your browser, device and the pages you visit, collected without cookies that track you across other sites.
+We do not ask for, and please do not send us, information about your health, religion or politics.
+
+**3. How we use it**
+- To prepare for and hold your intro call.
+- To check that you qualify to invest, and to meet anti-money-laundering and tax rules.
+- To run your investment: subscriptions, distributions, quarterly reports and your Schedule K-1.
+- To answer your questions and tell you about a new deal, only if you have asked us to.
+- To keep this website working and secure.
+We do not use your information for automated decisions about you.
+
+**4. Who sees it**
+We never sell or rent your personal information. We share it only with people who help us do the work above, under contracts that limit what they can do with it:
+- our fund administrator and bank, to process investments and payments;
+- our CPA firm, auditor and attorneys;
+- the services that run our calendar, email and investor portal;
+- a regulator or court, if the law requires it.
+
+**5. Cookies**
+This site uses only the cookies it needs to work, such as remembering that you have already seen the opening animation. We do not use advertising cookies, and we do not let other companies track you here.
+
+**6. How long we keep it**
+- Intro call details: up to 2 years after our last contact, unless you invest.
+- Investor records: 7 years after you leave your last deal, as tax and securities rules require.
+- Website logs: 90 days.
+
+**7. Your choices**
+You can ask us to show you what we hold about you, to correct it, or to delete it. You can also stop any emails from us at any time. If you live in a state with its own privacy law, such as California, you have the rights that law gives you, and we will honour them. We reply within 30 days and never charge for it. Some investor records we must keep by law, even if you ask us to delete them; we will tell you which.
+
+**8. Keeping it safe**
+Your information is stored with providers that encrypt it in transit and at rest. Only the people at Ledgerstone who need it can see it, and we will never ask for your password or bank details by email.
+
+**9. Children**
+This site is not for anyone under 18, and we do not knowingly collect their information.
+
+**10. Changes to this notice**
+If we change how we use your information, we will update this page and the date at the top. If the change is important, investors will hear from us first.
+
+**11. Contact**
+For any privacy question or request, write to Privacy, Ledgerstone Residential Partners, 200 South Tryon Street, Suite 1400, Charlotte, NC 28202, or ask during your intro call.
+
+## Deal summary PDF `/docs/cedar-row-deal-summary.pdf` (new copy, 7 Dec; three pages since 7 Dec)
+
+Three designed US Letter pages. Source: `design/pdf/deal-summary.html`, exported with `npm run build:pdf` (the PDF plus a picture of each page for the pop-up). Every figure comes from the Offering page.
+
+### Every page
+- Wordmark: Ledgerstone | RESIDENTIAL / PARTNERS
+- Top right: Deal summary · Current offering / Figures as at 26 November 2026
+- Page foot: Cedar Row Apartments · Deal summary · The deal / The plan / The terms | Page n of 3
+
+### Page 1 · The deal
+- H1: Cedar Row *Apartments*
+- Subheading: 186 homes in Raleigh, North Carolina · Built 1998 / Open to investors until 15 January 2027
+- Lead: A well-let community whose kitchens and bathrooms are from 1998. We buy it, renovate 140 homes while residents stay, bring rents up to the street rate and sell in 5 to 7 years.
+- Alt (photo): Cedar Row Apartments, stepped apartment blocks in warm daylight
+- Figures: Purchase price · $31.4M · $169k per unit | Projected return · 14–16% · IRR a year, not guaranteed | Units · 186 · Built 1998, 140 to renovate | Minimum · $50k · Income or Growth class | Hold · 5–7 yrs · Quarterly distributions | Closes · 15 Jan · 2027, or when fully raised
+
+### Page 2 · The plan
+- **Why it works:** Cedar Row is 94% let, but its kitchens and bathrooms are from 1998. Renovated homes on the same street rent for about $240 more a month. The plan closes that gap, one home at a time, while residents stay.
+- Rent figures: Average rent today · $1,450 · per month, 186 homes | After renovation · $1,690 · per month, 140 renovated homes | Occupancy · 94% · today; plan assumes 93% during works
+- **The plan:** Jan 2027 · Close · Buy for $31.4M with a 7-year fixed-rate loan | Months 1–30 · Renovate · 140 kitchens and bathrooms, about five a month, as leases end | Months 6–36 · Re-let · Renovated homes let at the street rent of about $1,690 | Year 3 · Refinance · If values allow, return part of investors' money early | Years 5–7 · Sell · Or refinance and keep paying. Investors told a year ahead
+- **Where the money goes:** Purchase price · $31.40M | Renovation · 140 homes, about $30k each · $4.20M | Closing costs · Legal, lender, title · $0.62M | Acquisition fee · 1.5% of the price · $0.47M | Reserves · Repairs and surprises · $0.81M | Total · $37.50M
+- **Fees and tax:** Acquisition fee · 1.5% of the price ($0.47M), our only fee at purchase | Asset management · 1% a year | The partners · $1.25M of their own money, same terms | Tax · A K-1 every year by March 15
+- Note: Paid for with a $25.0M bank loan (Fannie Mae, 7 years fixed at 5.6%, 67% of the total) and $12.5M from investors, including $1.25M from the two partners.
+
+### Page 3 · The terms
+- **Two ways to invest** (Class A · Income | Class B · Growth): Distributions · Quarterly, $2,000 per $100,000 | None until sale or refinance · Preferred return · 8% a year, paid first | 8% a year, added up · Share of profit on sale · 20% | 70% · Projected return · 10–11% · 1.6× | 16–19% · 2.0–2.3×
+- **Projected returns, whole deal** (Downside | Base case | Upside): Rent growth a year · 1% | 3% | 4% · Sale year · sale price · Year 7 · $36.0M | Year 6 · $43.5M | Year 5 · $48.0M · Return a year (IRR) · 6% | 14–16% | 19% · Equity multiple · 1.3× | 1.9× | 2.2× · $100,000 becomes · $130,000 | $190,000 | $220,000
+- Note: The downside is a real risk, not a formality: it is roughly what happened at Mill Creek.
+- CTA (ink band): H2: Questions before you invest? *Talk to a partner.* Lead: 30 minutes with Daniel or Elena, by video or phone. No pitch deck. Bring your CPA if you like. Line under the lead (plain text, no button: a PDF is read or printed, not clicked): Book an intro call at ledgerstone-residential-partners.vercel.app/book
+- Fine print: Concept site for a fictional company; figures are invented. Not an offer of securities: offerings are made only to accredited investors through the offering documents. Projections are not guaranteed; past performance does not guarantee future results.
+
+### The pop-up (component DealSummaryModal; opens from "Deal summary" in the nav and footer)
+- Side label: Deal summary
+- H2: Cedar Row, *on three pages*
+- Lead: Fees, hold period, projected returns, distributions and K-1 timing. Ready to forward to your CPA.
+- Button (main): Share with your CPA
+- Button (outline): Download the PDF
+- Link: Open in a new tab
+- Meta: PDF · 3 pages
+- Page viewer: buttons "Previous page" / "Next page" (arrows, names for screen readers), counter "Page 1 of 3"
+- Alt (page pictures): The Cedar Row deal summary, page 1 of 3: the deal / page 2 of 3: the plan / page 3 of 3: the terms
+- Close button (screen readers): Close
+
+**Share with your CPA** (the same pop-up switches to a form)
+- Link (top): ← Back to the summary
+- H2: Share it with *your CPA*
+- Lead: We email them the deal summary (PDF, 3 pages) with your note. They can reply to you directly.
+- Fields: Your name (placeholder "Priya Shah") · Your email (placeholder "you@example.com") · Your CPA's name (placeholder "Michael Chen") · Your CPA's email (placeholder "cpa@example.com") · Message
+- Message (filled in for you): the CPA's name goes after "Dear" and your name under "Thank you," as you type them, also after you edit the rest of the message:
+  Dear [CPA's name, "…" until it is filled in],
+  I'm looking at investing in Cedar Row Apartments with Ledgerstone Residential Partners. Their deal summary is attached: fees, hold period, projected returns, distributions and K-1 timing.
+  Could you take a look and tell me how it would fit my tax position?
+  Thank you,
+  [Your name, "…" until it is filled in]
+- Checkbox: Send me a copy
+- Button: Send to my CPA
+- Note: One email with the PDF attached and your message. We use your CPA's address for nothing else.
+- Done: **Sent to [CPA's email].** [CPA's name] gets the Cedar Row deal summary (PDF, 3 pages) with your message. (+ "A copy is on its way to you." when the box is ticked) · Link: Back to the summary
+
 ## Figures that repeat (change them everywhere at once)
 
 | Figure | Value | Where it appears |
@@ -801,3 +976,8 @@ Hawthorne Flats is the approved copy (26 Nov). **The other 10 deals are new copy
 - 27 Nov 2026 (Zoltan, tablet and phone boards): menu button is now a burger icon ("Open menu" / "Close menu" for screen readers); phone tabs on the Income vs Growth table (Class A · Income / Class B · Growth). No other words changed.
 - 6 Dec 2026 (Zoltan): every deal has its own page with the same sections as Hawthorne Flats; the 10 new deal pages are new copy for him to review ("Deal pages"). The "Owned since" crumb reads "Ongoing since [year]"; owned deals show no value estimate, only figures so far.
 - 7 Dec 2026 (Zoltan): both footers end with "Designed and built by Zoltan Zsamboki", linking to zoltanzsamboki.dev (he may move it to a new domain). The /project page (challenge brief links) is deleted.
+- 7 Dec 2026 (Zoltan): new pages Disclosures and Privacy (made-up but realistic text, each opens with a "concept site" box). Footer links and the "full disclosure" links now go to them. Fees, hold, deal count and the Mill Creek result match "Figures that repeat".
+
+- 7 Dec 2026 (Zoltan): new Cedar Row deal summary PDF (ends with a "Book an intro call" CTA) and its pop-up; "Deal summary" in the nav and footer opens it. Same day: two pages instead of one (too crowded), then three pages with more room at the bottom; the pop-up flips between the pages.
+- 7 Dec 2026 (Zoltan): the deal summary PDF CTA has no button; the last line says "Book an intro call at ledgerstone-residential-partners.vercel.app/book" as plain text.
+- 7 Dec 2026 (Zoltan): the deal summary pop-up gets "Share with your CPA" (main button; Download the PDF becomes the outline button). It switches the pop-up to a form: your name and email, your CPA's name and email, and a message filled in for you ("Dear …, I'm looking at investing in Cedar Row …").

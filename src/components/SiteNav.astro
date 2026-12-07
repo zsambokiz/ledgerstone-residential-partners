@@ -13,11 +13,12 @@ interface Props {
   bookOpens?: string;
 }
 const { current, bookOpens } = Astro.props;
+import { DEAL_SUMMARY_PDF } from '../data/docs';
 
 const invest = [
   { title: 'Current offering', text: 'The deal open to investors now', href: '/offering' },
   { title: 'How investing works', text: 'Five steps from intro call to distributions', href: '/how-it-works' },
-  { title: 'Deal summary', text: 'One-page PDF to share with your CPA', href: '/#deal-summary' },
+  { title: 'Deal summary', text: 'Three-page PDF to share with your CPA', href: DEAL_SUMMARY_PDF, ds: true },
 ];
 const investCurrent = current === 'offering' || current === 'how';
 ---
@@ -34,7 +35,7 @@ const investCurrent = current === 'offering' || current === 'how';
           </button>
           <ul class="v3-dd" id="invest-menu" hidden>
             {invest.map((l) => (
-              <li><a href={l.href}><b class="nav-dd-title">{l.title}</b><span class="nav-dd-text">{l.text}</span></a></li>
+              <li><a href={l.href} data-ds-open={l.ds ? '' : undefined}><b class="nav-dd-title">{l.title}</b><span class="nav-dd-text">{l.text}</span></a></li>
             ))}
           </ul>
         </li>

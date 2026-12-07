@@ -1,0 +1,179 @@
+---
+/**
+ * DealSummaryModal: the Cedar Row deal summary (three-page PDF) in the site's pop-up shell (canvas component "DealSummaryModal").
+ * On every page (Layout). Any link with data-ds-open opens it ("Deal summary" in the nav and the footer); without JS the link
+ * opens the PDF itself. The pages show as pictures in a stone frame with the brand's stepped cut (same everywhere, phones too);
+ * flip with the arrow buttons, the keyboard arrows or a swipe. "Download the PDF" and "Open in a new tab" give the real PDF.
+ * "Share with your CPA" switches the pop-up to a form (names, emails, a message filled in for you); "Send" shows a done message.
+ * Concept site: nothing is sent, as with the other forms.
+ * The PDF and pictures: design/pdf/deal-summary.html, exported with `npm run build:pdf`. Copy: page-text.md "Deal summary PDF".
+ */
+import Button from './Button.astro';
+import { DEAL_SUMMARY_PDF, DEAL_SUMMARY_PAGES } from '../data/docs';
+const total = DEAL_SUMMARY_PAGES.length;
+---
+
+<dialog data-lenis-prevent class="modal mdl ds-dialog" id="deal-summary" aria-labelledby="ds-title" data-ds>
+  <div class="mdl-shell">
+    <button type="button" class="mdl-close" aria-label="Close" data-ds-close>×</button>
+    <div class="mdl-panel ds-panel">
+      <span class="sec-label mdl-label">Deal summary</span>
+      <div data-ds-doc>
+      <div class="ds-head">
+        <div>
+          <h2 class="ds-title" id="ds-title">Cedar Row, <em>on three pages</em></h2>
+          <p class="ds-lead">Fees, hold period, projected returns, distributions and K-1 timing. Ready to forward to your CPA.</p>
+        </div>
+        <div class="ds-actions">
+          <Button type="button" data-ds-go="share">Share with your CPA</Button>
+          <Button variant="line" href={DEAL_SUMMARY_PDF} download="Ledgerstone-Cedar-Row-deal-summary.pdf">Download the PDF</Button>
+          <a href={DEAL_SUMMARY_PDF} class="tx-link" target="_blank" rel="noopener">Open in a new tab</a>
+          <span class="ds-meta">PDF · {total} pages</span>
+        </div>
+      </div>
+
+      <div class="ds-nav">
+        <button type="button" class="ds-arrow" aria-label="Previous page" data-ds-prev disabled>
+          <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M12.5 4 6.5 10l6 6" fill="none" stroke="currentColor" stroke-width="1.6"></path></svg>
+        </button>
+        <span class="ds-count" aria-live="polite">Page <b data-ds-num>1</b> of {total}</span>
+        <button type="button" class="ds-arrow" aria-label="Next page" data-ds-next>
+          <svg viewBox="0 0 20 20" aria-hidden="true"><path d="m7.5 4 6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.6"></path></svg>
+        </button>
+      </div>
+      <div class="ds-view" data-ds-view>
+        {DEAL_SUMMARY_PAGES.map((pg, i) => (
+          <img class="ds-page" src={pg.src} alt={pg.alt} width="1632" height="2112" loading="lazy" decoding="async" data-ds-page={i} hidden={i > 0} />
+        ))}
+      </div>
+      </div>
+
+      <!-- SHARE WITH YOUR CPA -->
+      <div class="ds-share" data-ds-sharebox hidden>
+        <button type="button" class="bp-link ds-back" data-ds-go="doc">← Back to the summary</button>
+        <h2 class="ds-title">Share it with <em>your CPA</em></h2>
+        <p class="ds-lead">We email them the deal summary (PDF, 3 pages) with your note. They can reply to you directly.</p>
+        <form class="ds-form" data-ds-form novalidate>
+          <div class="bp-fields">
+            <label class="bp-field"><span>Your name</span><input type="text" name="name" autocomplete="name" placeholder="Priya Shah" required /></label>
+            <label class="bp-field"><span>Your email</span><input type="email" name="email" autocomplete="email" placeholder="you@example.com" required /></label>
+            <label class="bp-field"><span>Your CPA's name</span><input type="text" name="cpaName" autocomplete="off" placeholder="Michael Chen" required /></label>
+            <label class="bp-field"><span>Your CPA's email</span><input type="email" name="cpaEmail" autocomplete="off" placeholder="cpa@example.com" required /></label>
+            <label class="bp-field full"><span>Message</span><textarea name="message" rows="10" required></textarea></label>
+            <label class="bp-check full"><input type="checkbox" name="copy" checked /> Send me a copy</label>
+          </div>
+          <div class="ds-form-foot">
+            <Button type="submit">Send to my CPA</Button>
+            <p class="ds-meta">One email with the PDF attached and your message. We use your CPA's address for nothing else.</p>
+          </div>
+        </form>
+      </div>
+      <div class="ds-sent" data-ds-sent role="status" hidden>
+        <span class="ds-tick" aria-hidden="true">✓</span>
+        <div>
+          <p><b>Sent to <span data-ds-sent-email></span>.</b> <span data-ds-sent-name></span> gets the Cedar Row deal summary (PDF, 3 pages) with your message.<span data-ds-sent-copy> A copy is on its way to you.</span></p>
+          <button type="button" class="bp-link" data-ds-go="doc">Back to the summary</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</dialog>
+
+<script>
+  type LenisLike = { stop(): void; start(): void };
+  const getLenis = () => (window as Window & { lenis?: LenisLike }).lenis;
+
+  document.addEventListener('astro:page-load', () => {
+    const d = document.querySelector<HTMLDialogElement>('[data-ds]');
+    if (!d) return;
+    const pages = [...d.querySelectorAll<HTMLImageElement>('[data-ds-page]')];
+    const prev = d.querySelector<HTMLButtonElement>('[data-ds-prev]')!;
+    const next = d.querySelector<HTMLButtonElement>('[data-ds-next]')!;
+    const num = d.querySelector<HTMLElement>('[data-ds-num]')!;
+    let cur = 0;
+    const go = (i: number) => {
+      cur = Math.max(0, Math.min(pages.length - 1, i));
+      pages.forEach((p, k) => { p.hidden = k !== cur; });
+      num.textContent = String(cur + 1);
+      prev.disabled = cur === 0;
+      next.disabled = cur === pages.length - 1;
+    };
+    // views: the summary, the share form, the done message
+    const doc = d.querySelector<HTMLElement>('[data-ds-doc]')!;
+    const shareBox = d.querySelector<HTMLElement>('[data-ds-sharebox]')!;
+    const sent = d.querySelector<HTMLElement>('[data-ds-sent]')!;
+    const form = d.querySelector<HTMLFormElement>('[data-ds-form]')!;
+    const show = (v: 'doc' | 'share' | 'sent') => {
+      doc.hidden = v !== 'doc'; shareBox.hidden = v !== 'share'; sent.hidden = v !== 'sent';
+      d.scrollTop = 0;
+      if (v === 'share') form.querySelector<HTMLInputElement>('input')?.focus();
+    };
+    d.querySelectorAll<HTMLElement>('[data-ds-go]').forEach((b) => b.addEventListener('click', () => show(b.dataset.dsGo as 'doc' | 'share')));
+    // The message is written for the person: the CPA's name goes after "Dear", their own name under "Thank you,".
+    // Typing a name changes only those two spots, so anything else they edit in the message stays.
+    const f = form.elements as HTMLFormControlsCollection & Record<string, HTMLInputElement>;
+    const msg = form.querySelector<HTMLTextAreaElement>('textarea')!;
+    const body = "I'm looking at investing in Cedar Row Apartments with Ledgerstone Residential Partners. Their deal summary is attached: fees, hold period, projected returns, distributions and K-1 timing.\n\nCould you take a look and tell me how it would fit my tax position?";
+    let cpaWas = '…', meWas = '…'; // shown until the names are filled in
+    msg.value = `Dear ${cpaWas},\n\n${body}\n\nThank you,\n${meWas}`;
+    f.cpaName.addEventListener('input', () => {
+      const now = f.cpaName.value.trim() || '…';
+      msg.value = msg.value.replace(`Dear ${cpaWas},`, `Dear ${now},`);
+      cpaWas = now;
+    });
+    f.name.addEventListener('input', () => {
+      const now = f.name.value.trim() || '…', sign = 'Thank you,\n';
+      const i = msg.value.lastIndexOf(sign + meWas);
+      if (i >= 0) msg.value = msg.value.slice(0, i) + sign + now + msg.value.slice(i + sign.length + meWas.length);
+      meWas = now;
+    });
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      if (!form.checkValidity()) { form.reportValidity(); return; }
+      d.querySelector('[data-ds-sent-email]')!.textContent = f.cpaEmail.value.trim();
+      d.querySelector('[data-ds-sent-name]')!.textContent = f.cpaName.value.trim();
+      (d.querySelector('[data-ds-sent-copy]') as HTMLElement).hidden = !(f.copy as HTMLInputElement).checked;
+      show('sent');
+    });
+    d.addEventListener('close', () => show('doc'));
+    prev.addEventListener('click', () => go(cur - 1));
+    next.addEventListener('click', () => go(cur + 1));
+    d.addEventListener('keydown', (e) => {
+      if (doc.hidden || (e.target as HTMLElement).closest('input, textarea')) return;
+      if (e.key === 'ArrowRight') go(cur + 1);
+      if (e.key === 'ArrowLeft') go(cur - 1);
+    });
+    // swipe left / right on the page
+    const view = d.querySelector<HTMLElement>('[data-ds-view]')!;
+    let x0: number | null = null;
+    view.addEventListener('touchstart', (e) => { x0 = e.touches[0].clientX; }, { passive: true });
+    view.addEventListener('touchend', (e) => {
+      if (x0 === null) return;
+      const dx = e.changedTouches[0].clientX - x0;
+      if (Math.abs(dx) > 40) go(cur + (dx < 0 ? 1 : -1));
+      x0 = null;
+    });
+    const open = () => {
+      pages.forEach((p) => { p.loading = 'eager'; }); // load both so flipping is instant
+      go(0);
+      document.querySelectorAll<HTMLElement>('[data-site-nav] [aria-expanded="true"]').forEach((b) => b.click());
+      d.showModal();
+      d.scrollTop = 0;
+      document.documentElement.classList.add('modal-open');
+      getLenis()?.stop();
+    };
+    document.querySelectorAll<HTMLAnchorElement>('[data-ds-open]').forEach((a) =>
+      a.addEventListener('click', (e) => {
+        if (e.metaKey || e.ctrlKey || e.shiftKey) return; // let people open the file in a new tab
+        e.preventDefault();
+        open();
+      }),
+    );
+    d.querySelector('[data-ds-close]')?.addEventListener('click', () => d.close());
+    d.addEventListener('click', (e) => { if (e.target === d) d.close(); });
+    d.addEventListener('close', () => {
+      document.documentElement.classList.remove('modal-open');
+      getLenis()?.start();
+    });
+  });
+</script>

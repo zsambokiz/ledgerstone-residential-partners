@@ -2,6 +2,7 @@
 import '../styles/tokens.css';
 import '../styles/site.css';
 import { ClientRouter } from 'astro:transitions';
+import DealSummaryModal from '../components/DealSummaryModal.astro';
 
 interface Props {
   title?: string;
@@ -54,6 +55,7 @@ const {
   </head>
   <body class={['g12', bodyClass].filter(Boolean).join(' ')}>
     <slot />
+    <DealSummaryModal />
   </body>
 </html>
 

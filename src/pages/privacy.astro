@@ -1,0 +1,81 @@
+---
+/**
+ * Privacy: canvas board "Privacy". SiteNav · LegalPage (hero + rich text) · SiteFooter (full).
+ * Copy: content/page-text.md, "Privacy".
+ */
+import Layout from '../layouts/Layout.astro';
+import SiteNav from '../components/SiteNav.astro';
+import LegalPage from '../components/LegalPage.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+---
+
+<Layout title="Privacy · Ledgerstone Residential" description="What Ledgerstone collects when you book a call or invest, why we keep it, who sees it and how to have it deleted.">
+  <div class="v3-light page">
+    <SiteNav />
+    <main>
+      <LegalPage
+        label="Privacy"
+        title="Your details, <em>kept to a minimum</em>"
+        lead="We ask only for what we need to talk to you and, if you invest, what the law requires. We never sell it."
+        updated="Last updated 7 December 2026."
+        notice="<p><strong>A concept site.</strong> Ledgerstone Residential Partners is a fictional company, made for a design challenge. This page shows how a real firm's privacy notice could read. The booking form on this site does not send or store anything you type.</p>"
+      >
+        <h2>1. Who we are</h2>
+        <p>Ledgerstone Residential Partners LLC ("Ledgerstone", "we") buys and manages apartment communities in North and South Carolina on behalf of private investors. We are responsible for the personal information described on this page. Our office is at 200 South Tryon Street, Suite 1400, Charlotte, NC 28202.</p>
+
+        <h2>2. What we collect</h2>
+        <ul>
+          <li><strong>When you book an intro call:</strong> your name, email, phone number, the time you picked and your answers about investing (whether you are accredited, a rough amount and timing, and how you heard about us).</li>
+          <li><strong>When you invest:</strong> what the law and our fund administrator require, such as your address, date of birth, tax ID, bank details, proof of accredited status and proof of identity.</li>
+          <li><strong>When you browse:</strong> basic technical information, such as your browser, device and the pages you visit, collected without cookies that track you across other sites.</li>
+        </ul>
+        <p>We do not ask for, and please do not send us, information about your health, religion or politics.</p>
+
+        <h2>3. How we use it</h2>
+        <ul>
+          <li>To prepare for and hold your intro call.</li>
+          <li>To check that you qualify to invest, and to meet anti-money-laundering and tax rules.</li>
+          <li>To run your investment: subscriptions, distributions, quarterly reports and your Schedule K-1.</li>
+          <li>To answer your questions and tell you about a new deal, only if you have asked us to.</li>
+          <li>To keep this website working and secure.</li>
+        </ul>
+        <p>We do not use your information for automated decisions about you.</p>
+
+        <h2>4. Who sees it</h2>
+        <p>We never sell or rent your personal information. We share it only with people who help us do the work above, under contracts that limit what they can do with it:</p>
+        <ul>
+          <li>our fund administrator and bank, to process investments and payments;</li>
+          <li>our CPA firm, auditor and attorneys;</li>
+          <li>the services that run our calendar, email and investor portal;</li>
+          <li>a regulator or court, if the law requires it.</li>
+        </ul>
+
+        <h2>5. Cookies</h2>
+        <p>This site uses only the cookies it needs to work, such as remembering that you have already seen the opening animation. We do not use advertising cookies, and we do not let other companies track you here.</p>
+
+        <h2>6. How long we keep it</h2>
+        <ul>
+          <li><strong>Intro call details:</strong> up to 2 years after our last contact, unless you invest.</li>
+          <li><strong>Investor records:</strong> 7 years after you leave your last deal, as tax and securities rules require.</li>
+          <li><strong>Website logs:</strong> 90 days.</li>
+        </ul>
+
+        <h2>7. Your choices</h2>
+        <p>You can ask us to show you what we hold about you, to correct it, or to delete it. You can also stop any emails from us at any time. If you live in a state with its own privacy law, such as California, you have the rights that law gives you, and we will honour them. We reply within 30 days and never charge for it. Some investor records we must keep by law, even if you ask us to delete them; we will tell you which.</p>
+
+        <h2>8. Keeping it safe</h2>
+        <p>Your information is stored with providers that encrypt it in transit and at rest. Only the people at Ledgerstone who need it can see it, and we will never ask for your password or bank details by email.</p>
+
+        <h2>9. Children</h2>
+        <p>This site is not for anyone under 18, and we do not knowingly collect their information.</p>
+
+        <h2>10. Changes to this notice</h2>
+        <p>If we change how we use your information, we will update this page and the date at the top. If the change is important, investors will hear from us first.</p>
+
+        <h2>11. Contact</h2>
+        <p>For any privacy question or request, write to Privacy, Ledgerstone Residential Partners, 200 South Tryon Street, Suite 1400, Charlotte, NC 28202, or ask during your <a href="/book" class="tx-link">intro call</a>.</p>
+      </LegalPage>
+    </main>
+    <SiteFooter variant="full" />
+  </div>
+</Layout>

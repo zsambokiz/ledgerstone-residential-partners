@@ -28,7 +28,7 @@ const { variant = 'deal-summary', bookOpens, id, flush = false } = Astro.props;
       {variant === 'deal-summary' && (
         <>
           <h2 class="cta-h">Take the numbers <em>to your CPA.</em></h2>
-          <p class="cta-lead">Get the one-page Cedar Row deal summary as a PDF: fees, hold period, projected returns, distributions and K-1 timing. Ready to forward.</p>
+          <p class="cta-lead">Get the three-page Cedar Row deal summary as a PDF: fees, hold period, projected returns, distributions and K-1 timing. Ready to forward.</p>
           <div data-cta-form>
             <form class="dl-form">
               <label class="dl-field"><span class="dl-sr">Email address</span><input type="email" name="email" required autocomplete="email" placeholder="Your email address" /></label>
@@ -36,7 +36,7 @@ const { variant = 'deal-summary', bookOpens, id, flush = false } = Astro.props;
             </form>
             <p class="dl-note">One email with the PDF. No newsletter unless you ask for it.</p>
           </div>
-          <div class="dl-done" role="status" data-cta-done hidden><span class="dl-tick" aria-hidden="true">✓</span><div><b>On its way.</b> Check your inbox for the Cedar Row deal summary (PDF, 1 page). Forward it to your CPA as it is.</div></div>
+          <div class="dl-done" role="status" data-cta-done hidden><span class="dl-tick" aria-hidden="true">✓</span><div><b>On its way.</b> Check your inbox for the Cedar Row deal summary (PDF, 3 pages). Forward it to your CPA as it is.</div></div>
         </>
       )}
       {variant === 'contact' && (

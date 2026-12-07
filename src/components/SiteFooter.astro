@@ -13,6 +13,7 @@ interface Props {
 const { variant = 'full', bookOpens } = Astro.props;
 // Designer credit: one place to change the link later
 const credit = { name: 'Zoltan Zsamboki', href: 'https://zoltanzsamboki.dev' };
+import { DEAL_SUMMARY_PDF } from '../data/docs';
 ---
 
 {variant === 'full' ? (
@@ -24,7 +25,7 @@ const credit = { name: 'Zoltan Zsamboki', href: 'https://zoltanzsamboki.dev' };
           <ul class="ft-list">
             <li><a href="/offering" class="ft-link">Current offering</a></li>
             <li><a href="/how-it-works" class="ft-link">How investing works</a></li>
-            <li><a href="/#deal-summary" class="ft-link">Deal summary (PDF)</a></li>
+            <li><a href={DEAL_SUMMARY_PDF} class="ft-link" data-ds-open>Deal summary (PDF)</a></li>
           </ul>
         </div>
         <div>
@@ -42,13 +43,13 @@ const credit = { name: 'Zoltan Zsamboki', href: 'https://zoltanzsamboki.dev' };
       </div>
       <div class="ft-bottom">
         <p class="ft-legal">Concept site for a fictional company, made for a design challenge. Figures are invented and nothing here is an offer to sell or a solicitation to buy securities. Offerings are made only to accredited investors through the offering documents.</p>
-        <span class="ft-meta"><span>© 2026 Ledgerstone Residential Partners LLC</span><a href="#" class="ft-link ft-small">Disclosures</a><a href="#" class="ft-link ft-small">Privacy</a><span>Designed and built by <a href={credit.href} class="ft-link ft-small" target="_blank" rel="noopener">{credit.name}</a></span></span>
+        <span class="ft-meta"><span>© 2026 Ledgerstone Residential Partners LLC</span><a href="/disclosures" class="ft-link ft-small">Disclosures</a><a href="/privacy" class="ft-link ft-small">Privacy</a><span class="ft-credit">Designed and built by <a href={credit.href} class="ft-link ft-small" target="_blank" rel="noopener">{credit.name}</a></span></span>
       </div>
       <div class="ft-name" aria-hidden="true">Ledgerstone</div>
     </div>
   </footer>
 ) : (
   <footer class="bp-foot">
-    <div class="v3-wrap"><span class="ft-legal">Concept site for a fictional company, made for a design challenge. Figures are invented and nothing here is an offer to sell or a solicitation to buy securities.</span><span>© 2026 Ledgerstone Residential Partners LLC · Designed and built by <a href={credit.href} target="_blank" rel="noopener">{credit.name}</a></span></div>
+    <div class="v3-wrap"><span class="ft-legal">Concept site for a fictional company, made for a design challenge. Figures are invented and nothing here is an offer to sell or a solicitation to buy securities.</span><span>© 2026 Ledgerstone Residential Partners LLC</span><span class="ft-credit">Designed and built by <a href={credit.href} target="_blank" rel="noopener">{credit.name}</a></span></div>
   </footer>
 )}
