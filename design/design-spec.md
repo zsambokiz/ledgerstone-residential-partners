@@ -267,8 +267,11 @@ background paper). One source: `scripts/build-icons.mjs` (`npm run build:icons`)
 **Share image (Open Graph card):** one per page, 1200 x 630 JPG in `public/og/`, drawn at 600 x 315 and exported at 2x
 from `design/og/og.html` (`npm run build:og`, needs Chrome). Paper, left 61%: wordmark G at nav size; label
 (`--text-label` caps, forest); the page H1 in `--text-h3` Newsreader 300 with the *accent* in forest italic, balanced;
-one muted line (`--text-small`); deal pages add their first figure (`--text-h4`) over a `--line-strong` rule, with the
-rust "Below target" flag where it applies; foot in Plex Mono caps over a `--line` rule: tagline left, address right.
+one muted line (`--text-small`; deal pages: none, the label is [City] · Sold in / Ongoing since [year], with the rust
+"Below target" flag beside it where it applies); deal pages add their first figure (`--text-h4`) over a `--line-strong`
+rule; foot over a `--line` rule: the site's ink button (`.btn` look: `--action`, `--on-action`, `--radius`, `--text-small`
+500) "Book an intro call" left, tagline over the address in Plex Mono caps right. Titles at most 60 characters,
+descriptions at most 110 (copy file).
 Right 39%: the page's photo (deal pages: the deal's after/now photo) with the brand cut (staircase top-right
 `--space-8`/`--space-6`, notch bottom-left `--space-6`). Layout.astro adds canonical, og:* and twitter:* tags
 (summary_large_image) to every page; pages without their own card use the Home card.
@@ -292,6 +295,7 @@ Right 39%: the page's photo (deal pages: the deal's after/now photo) with the br
 One dated line per design decision, from the canvas or the code. The sections above hold the current
 state; this log holds the history.
 
+- 8 Dec 2026 (Zoltan, after an Open Graph checker): every share card ends with the ink "Book an intro call" button (the Home hero button look); deal cards drop the place line and carry the city in the label. Section 5.8 updated.
 - 8 Dec 2026 (Zoltan asked): favicon set and share images, new section 5.8. The favicon is the wordmark G cut to "L" and its brass rule on ink (replaces the default Astro icon). Every page, the 11 deal pages included, gets its own 1200 x 630 share card from one template (`design/og/og.html`), plus canonical, Open Graph and Twitter tags. No new tokens.
 - 2026-11-26: Design system v1 set up. All components moved onto tokens (token check: 315 → 0).
   Body text 15px → 16px for iPad reading. Type scale fitted to the built site: biggest heading

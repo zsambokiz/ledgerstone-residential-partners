@@ -2,6 +2,7 @@
   "_note": "Share images (Open Graph), one per page. Words: content/page-text.md \"Share images\". Deal pages are added from deals.json. Rebuild: npm run build:og",
   "site": "https://ledgerstone.zoltanzsamboki.dev",
   "tagline": "Real assets. Open books.",
+  "cta": "Book an intro call",
   "domain": "ledgerstone.zoltanzsamboki.dev",
   "pages": [
     { "key": "home", "path": "/", "label": "Minimum $50,000 per deal", "h1": "Apartment investing with the *books open*", "sub": "Accredited investors only. Quarterly distributions, typical hold 5 to 7 years.", "photo": "hero-facade.jpg" },

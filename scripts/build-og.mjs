@@ -7,7 +7,7 @@ import { createRequire } from 'node:module';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
-import { cards, tagline, domain } from '../src/data/share.ts';
+import { cards, tagline, domain, cta } from '../src/data/share.ts';
 
 const require = createRequire(import.meta.url);
 const sharp = createRequire(require.resolve('astro/package.json'))('sharp'); // Astro's own image library
@@ -28,7 +28,7 @@ const only = process.argv[2];
 for (const card of cards) {
   if (only && card.key !== only) continue;
   const png = join(tmp, `${card.key}.png`);
-  const hash = encodeURIComponent(JSON.stringify({ ...card, tagline, domain }));
+  const hash = encodeURIComponent(JSON.stringify({ ...card, tagline, domain, cta }));
   execFileSync(chrome, [
     '--headless=new', '--disable-gpu', '--hide-scrollbars', '--allow-file-access-from-files',
     '--virtual-time-budget=8000', '--log-level=3',

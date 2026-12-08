@@ -23,7 +23,7 @@ const sold = deal.sold;
 const now = sold ? `When we sold, ${deal.to}` : 'Now, September 2026';
 ---
 
-<Layout title={`${deal.name}, ${deal.accent} · Ledgerstone Residential`} description={deal.meta}>
+<Layout title={`${deal.name}, ${deal.place.split(',')[0]} · Ledgerstone Residential`} description={deal.meta}>
   <div class="v3-light page">
     <SiteNav current="track" />
     <main>

@@ -13,16 +13,16 @@ export interface ShareCard {
 export const site = share.site;
 export const tagline = share.tagline;
 export const domain = share.domain;
+export const cta = share.cta;
 
 export const cards: ShareCard[] = [
   ...(share.pages as ShareCard[]),
   ...deals.deals.map((d: any) => ({
     key: `track-record-${d.slug}`,
     path: `/track-record/${d.slug}`,
-    label: d.sold ? `Case study · Sold in ${d.to}` : `Case study · Ongoing since ${d.from}`,
+    label: d.sold ? `${d.place.split(',')[0]} · Sold in ${d.to}` : `${d.place.split(',')[0]} · Ongoing since ${d.from}`,
     flag: d.below ? 'Below target' : undefined,
     h1: `${d.name}, *${d.accent}*`,
-    sub: d.sold ? `${d.place} · ${d.from} to ${d.to}` : `${d.place} · since ${d.from}`,
     stat: d.figs[0],
     photo: `deals/${d.photo}.jpg`,
   })),

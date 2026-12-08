@@ -122,10 +122,10 @@ Team only, between the two partners: **How we started**
 - Home testimonials dots: Testimonial pages
 
 ### Share images and link previews (new 8 Dec)
-What a link to the site shows in Slack, iMessage, LinkedIn, X and search results. Each page's browser title and
+What a link to the site shows in Slack, iMessage, LinkedIn, X and search results. Limits (8 Dec, from Zoltan's Open Graph checker): browser title at most 60 characters, meta description at most 110. Each page's browser title and
 meta description (listed under each page below) are also its share title and share text. The share image is a card,
 1200 x 630 (`public/og/<page>.jpg`, made with `npm run build:og`; the words also live in `src/data/share.json`).
-- On every card: Wordmark (Ledgerstone | RESIDENTIAL / PARTNERS) · Foot: Real assets. Open books. · ledgerstone.zoltanzsamboki.dev
+- On every card: Wordmark (Ledgerstone | RESIDENTIAL / PARTNERS) · Button (ink): Book an intro call · beside it: Real assets. Open books. / ledgerstone.zoltanzsamboki.dev
 - Alt (share image): the page's browser title
 - Card words (label · H1 · line under it):
   - Home: Minimum $50,000 per deal · Apartment investing with the *books open* · Accredited investors only. Quarterly distributions, typical hold 5 to 7 years.
@@ -137,14 +137,14 @@ meta description (listed under each page below) are also its share title and sha
   - Investor guide: Investor guide · How we invest: *an honest guide* · Fees, taxes and risks in plain words, with real numbers.
   - Disclosures: Disclosures · The fine print, *in plain words* · What our figures mean, what can go wrong, and what we are paid.
   - Privacy: Privacy · Your details, *kept to a minimum* · We ask only for what we need. We never sell it.
-  - Each deal page (from deals.json): Case study · Sold in [year] (sold) or Case study · Ongoing since [year] (still owned) · the deal's H1 · [City, State] · [year] to [year] (sold) or · since [year] (owned) · then its first figure, e.g. **17.8%** Actual return (IRR a year, target was 15%) or **7.4%** Cash paid a year (so far, target IRR 14%). Mill Creek also gets the rust flag: Below target
+  - Each deal page (from deals.json): [City] · Sold in [year] (sold) or [City] · Ongoing since [year] (still owned) · the deal's H1 · then its first figure, e.g. **17.8%** Actual return (IRR a year, target was 15%) or **7.4%** Cash paid a year (so far, target IRR 14%). Mill Creek also gets the rust flag: Below target
 - Saved to a phone's home screen (site.webmanifest): name Ledgerstone Residential Partners · short name Ledgerstone · description Apartment investing with the books open.
 
 ---
 
 ## Home `/`
 
-- Browser title: Ledgerstone Residential · Apartment investing with the books open
+- Browser title: Apartment investing with the books open · Ledgerstone
 - Meta description: Apartment investing with the books open. Every Ledgerstone deal is published with its result.
 
 ### Hero
@@ -218,8 +218,8 @@ See "CTA box", Deal summary.
 
 ## Current offering `/offering`
 
-- Browser title: Current offering: Cedar Row Apartments · Ledgerstone Residential
-- Meta description: Cedar Row Apartments, Raleigh: every figure from the offering documents on one page, and the Income and Growth classes compared.
+- Browser title: Current offering: Cedar Row · Ledgerstone Residential
+- Meta description: Cedar Row Apartments, Raleigh: every figure from the offering documents on one page, both classes compared.
 
 ### The numbers behind the deal
 - Side label: Current offering
@@ -488,7 +488,7 @@ See "CTA box", Contact.
 ## Investor guide `/guide` (not in the nav or footer yet)
 
 - Browser title: Investor guide · Ledgerstone Residential
-- Meta description: How we invest: an honest guide. 32 pages on fees, taxes and risks in plain words, with real numbers. Free PDF.
+- Meta description: How we invest: an honest guide. 32 pages on fees, taxes and risks in plain words. Free PDF.
 
 ### Hero
 - Side label: Investor guide
@@ -543,7 +543,7 @@ See "CTA box", Guide.
 ## Track record `/track-record`
 
 - Browser title: Track record · Ledgerstone Residential
-- Meta description: Every Ledgerstone deal since 2017, with its target next to what it actually returned, including the one that fell short.
+- Meta description: Every Ledgerstone deal since 2017, its target next to what it returned, including the one that fell short.
 
 ### Hero
 - Side label: Track record
@@ -630,7 +630,7 @@ One page per deal, 11 pages, all built from one template (src/data/deals.json ho
 Hawthorne Flats is the approved copy (26 Nov). **The other 10 deals are new copy (6 Dec), for Zoltan to review.** The figures agree with the Track record table (units, price, years, target, result).
 
 ### Words on every deal page
-- Browser title: [Deal], [accent] · Ledgerstone Residential
+- Browser title: [Deal], [city] · Ledgerstone Residential (e.g. Hawthorne Flats, Charlotte · Ledgerstone Residential; at most 60 characters)
 - Hero side label: Case study · Above the H1: link "Track record" · *Sold in [year]* (sold) or *Ongoing since [year]* (still owned). A deal below its target also gets the rust flag: Below target
 - Subheading: [City, State] · [year] to [year] (sold) or · since [year] (owned)
 - Alt (photo): [Deal], exterior
@@ -644,7 +644,7 @@ Hawthorne Flats is the approved copy (26 Nov). **The other 10 deals are new copy
 - Photos (6 Dec, Zoltan approved): each deal has its own Pexels photos (free licence, no credit needed), in public/images/deals/. Before = a worn building, after/now = a renovated one; the after photo is also the hero and the map photo. The two photos are not the same building. Pexels IDs: Hawthorne Flats: before = Zoltan's own image of the same courtyard, after/now 31656168; Brookline Commons: before 5511097, after/now 31656143; Larkspur Court: Zoltan's own pair of the same pool courtyard (before weathered, after renovated), not Pexels; Mill Creek: before 8708036, after/now 29007345; Ashby Station: before 6071745, after/now 27307397; Wren Hollow: before 4916165, after/now 27992248; Granite Mill Lofts: before 34581697, after/now 24811113; Sable Point: Zoltan's own pair of the same building (before worn, after renovated), not Pexels; Quarry Ridge: Zoltan's own pair of the same building (before worn, now renovated), not Pexels; Fenwick Row: before 12474718, after/now 15409440; Harbor Oaks: Zoltan's own pair of the same building (before worn, now renovated), not Pexels.
 
 ### Hawthorne Flats `/track-record/hawthorne-flats`
-- Meta description: Hawthorne Flats, Charlotte: 212 apartments bought in 2017, renovated while residents stayed, sold in 2022 at 17.8% a year against a 15% target.
+- Meta description: Hawthorne Flats, Charlotte: 212 apartments, renovated while residents stayed, sold in 2022 at 17.8% a year.
 - H1: Hawthorne Flats, *our first deal*
 - Subheading: Charlotte, North Carolina · 2017 to 2022
 - Lead: 212 apartments near South End, bought from a family owner, renovated while residents stayed, and sold after five years above its target.
@@ -656,7 +656,7 @@ Hawthorne Flats is the approved copy (26 Nov). **The other 10 deals are new copy
 - Quote: Priya S., Orthopedic surgeon, Charlotte · kicker $100,000 in Hawthorne Flats · “The quarterly reports told me when the renovation slipped two months, before I would ever have noticed. That is why I invested again.” · Alt: Portrait of Priya S., orthopedic surgeon
 
 ### Brookline Commons `/track-record/brookline-commons` (new copy, 6 Dec)
-- Meta description: Brookline Commons, Durham: 264 apartments bought in 2018, 40% of capital returned early in year three, sold in 2023 at 14.1% a year against a 13% target.
+- Meta description: Brookline Commons, Durham: 264 apartments, 40% of capital back in year three, sold in 2023 at 14.1% a year.
 - H1: Brookline Commons, *capital back early*
 - Subheading: Durham, North Carolina · 2018 to 2023
 - Lead: 264 apartments in a modern mid-rise close to Duke, bought from the developer after lease-up. A refinance in year three gave investors 40% of their money back early.
@@ -668,7 +668,7 @@ Hawthorne Flats is the approved copy (26 Nov). **The other 10 deals are new copy
 - Quote: Marcus T., Corporate attorney, Raleigh · kicker $150,000 in Brookline Commons · “Getting 40% of my money back in year three, with a letter that showed exactly how, told me more than any pitch deck.” · Alt: Portrait of Marcus T., corporate attorney
 
 ### Larkspur Court `/track-record/larkspur-court` (new copy, 6 Dec)
-- Meta description: Larkspur Court, Wilmington: 96 homes bought in 2018, all renovated, sold in 2024 at 15.2% a year against a 13% target.
+- Meta description: Larkspur Court, Wilmington: 96 homes, all renovated, sold in 2024 at 15.2% a year against a 13% target.
 - H1: Larkspur Court, *a small deal, done well*
 - Subheading: Wilmington, North Carolina · 2018 to 2024
 - Lead: 96 homes near the coast, bought when the owner retired. We renovated every one, added a pool and a dog park, and sold to a national owner after six years.
@@ -680,7 +680,7 @@ Hawthorne Flats is the approved copy (26 Nov). **The other 10 deals are new copy
 - Quote: David K., Dentist and practice owner, Greensboro · kicker $50,000 in Larkspur Court · “It was my first deal with them, and a small one. The final report ran to twelve pages, and every number tied back to the offering.” · Alt: Portrait of David K., dentist
 
 ### Mill Creek Apartments `/track-record/mill-creek-apartments` (new copy, 6 Dec)
-- Meta description: Mill Creek Apartments, Greensboro: 168 apartments bought in 2019 and sold in 2024 at 6.2% a year, below its 11% target. What went wrong and what we changed.
+- Meta description: Mill Creek Apartments, Greensboro: sold in 2024 at 6.2% a year, below its 11% target. What went wrong.
 - H1: Mill Creek Apartments, *the deal that fell short*
 - Subheading: Greensboro, North Carolina · 2019 to 2024 · flag: Below target
 - Lead: 168 apartments bought in 2019. Insurance costs doubled and the roofs needed repairs our inspection missed. It returned 6.2% a year against an 11% target, and this page explains why.
@@ -693,7 +693,7 @@ Hawthorne Flats is the approved copy (26 Nov). **The other 10 deals are new copy
 - Quote: Helen R., Anesthesiologist, Durham · kicker $75,000 in Mill Creek Apartments · “Elena called me before the report came out and walked me through the roof bills line by line. I invested again the next year.” · Alt: Portrait of Helen R., anesthesiologist
 
 ### Ashby Station `/track-record/ashby-station` (new copy, 6 Dec)
-- Meta description: Ashby Station, Charlotte: 124 apartments owned since 2020. Occupancy up from 76% to 96%, paying 7.4% a year in cash so far against a 14% target IRR.
+- Meta description: Ashby Station, Charlotte: 124 apartments since 2020, occupancy up from 76% to 96%, paying 7.4% a year.
 - H1: Ashby Station, *thirty empty homes*
 - Subheading: Charlotte, North Carolina · since 2020
 - Lead: 124 apartments bought in 2020 from an owner who had left 30 of them empty. We let every empty home within a year, and it now pays investors ahead of plan.
@@ -705,7 +705,7 @@ Hawthorne Flats is the approved copy (26 Nov). **The other 10 deals are new copy
 - Quote: Priya S., Orthopedic surgeon, Charlotte · kicker $100,000 in Ashby Station · “After Hawthorne I knew how they report. Ashby was an easy decision: the same quarterly letters, the same plain numbers.” · Alt: Portrait of Priya S., orthopedic surgeon
 
 ### Wren Hollow `/track-record/wren-hollow` (new copy, 6 Dec)
-- Meta description: Wren Hollow, Asheville: 88 garden homes owned since 2021, 60 renovated and every roof insulated, paying 6.9% a year in cash so far against a 13% target IRR.
+- Meta description: Wren Hollow, Asheville: 88 garden homes since 2021, 60 renovated, every roof insulated, paying 6.9% a year.
 - H1: Wren Hollow, *a long hold in the mountains*
 - Subheading: Asheville, North Carolina · since 2021
 - Lead: 88 garden homes in a city that builds very few new ones. We renovated 60 homes and insulated every roof, and we plan to own it for seven years.
@@ -717,7 +717,7 @@ Hawthorne Flats is the approved copy (26 Nov). **The other 10 deals are new copy
 - Quote: David K., Dentist and practice owner, Greensboro · kicker $50,000 in Wren Hollow · “They told us up front this one is a seven-year hold. I like knowing the plan before I send the money.” · Alt: Portrait of David K., dentist
 
 ### Granite Mill Lofts `/track-record/granite-mill-lofts` (new copy, 6 Dec)
-- Meta description: Granite Mill Lofts, Durham: 140 loft homes in a converted tobacco mill, owned since 2021, paying 6.1% a year in cash so far against a 15% target IRR.
+- Meta description: Granite Mill Lofts, Durham: 140 loft homes in a converted tobacco mill since 2021, paying 6.1% a year.
 - H1: Granite Mill Lofts, *a tobacco mill, lived in*
 - Subheading: Durham, North Carolina · since 2021
 - Lead: 140 loft homes in a converted tobacco mill near downtown Durham. We repaired the brick and windows and turned 40 studios into the one-bedroom homes renters ask for.
@@ -729,7 +729,7 @@ Hawthorne Flats is the approved copy (26 Nov). **The other 10 deals are new copy
 - Quote: Helen R., Anesthesiologist, Durham · kicker $75,000 in Granite Mill Lofts · “I live ten minutes from the mill. I can drive past and see the brickwork the quarterly reports describe.” · Alt: Portrait of Helen R., anesthesiologist
 
 ### Sable Point `/track-record/sable-point` (new copy, 6 Dec)
-- Meta description: Sable Point, Wilmington: 76 apartments owned since 2022, flood-proofed, insurance down by a third, paying 5.8% a year in cash so far against a 13% target IRR.
+- Meta description: Sable Point, Wilmington: 76 apartments since 2022, flood-proofed, insurance down a third, paying 5.8% a year.
 - H1: Sable Point, *ready for the next flood*
 - Subheading: Wilmington, North Carolina · since 2022
 - Lead: 76 apartments close to the university and the river. We flood-proofed the ground floor and moved the electrics up, which lowered the insurance bill by a third.
@@ -741,7 +741,7 @@ Hawthorne Flats is the approved copy (26 Nov). **The other 10 deals are new copy
 - Quote: Marcus T., Corporate attorney, Raleigh · kicker $100,000 in Sable Point · “I asked about flood risk on the first call. They had already priced the flood-proofing into the plan.” · Alt: Portrait of Marcus T., corporate attorney
 
 ### Quarry Ridge `/track-record/quarry-ridge` (new copy, 6 Dec)
-- Meta description: Quarry Ridge, Raleigh: 96 apartments owned since 2022, 70 kitchens renovated, paying 6.3% a year in cash so far against a 14% target IRR.
+- Meta description: Quarry Ridge, Raleigh: 96 apartments since 2022, 70 kitchens renovated, paying 6.3% a year in cash so far.
 - H1: Quarry Ridge, *homes for the Triangle*
 - Subheading: Raleigh, North Carolina · since 2022
 - Lead: 96 apartments ten minutes from Research Triangle Park, where most residents work. We renovated 70 kitchens and kept rent rises below the city average to keep good residents.
@@ -753,7 +753,7 @@ Hawthorne Flats is the approved copy (26 Nov). **The other 10 deals are new copy
 - Quote: Marcus T., Corporate attorney, Raleigh · kicker $150,000 in Quarry Ridge · “Keeping rents below the city average sounded soft to me. The renewal numbers in the reports changed my mind.” · Alt: Portrait of Marcus T., corporate attorney
 
 ### Fenwick Row `/track-record/fenwick-row` (new copy, 6 Dec)
-- Meta description: Fenwick Row, Greenville SC: 80 townhomes owned since 2023, being renovated two a month, paying 5.2% a year in cash so far against a 14% target IRR.
+- Meta description: Fenwick Row, Greenville SC: 80 townhomes since 2023, renovated two a month, paying 5.2% a year so far.
 - H1: Fenwick Row, *our first deal in South Carolina*
 - Subheading: Greenville, South Carolina · since 2023
 - Lead: 80 townhomes in a city where new employers keep arriving. We are renovating every home over three years, about two a month, and it pays investors while the work goes on.
@@ -765,7 +765,7 @@ Hawthorne Flats is the approved copy (26 Nov). **The other 10 deals are new copy
 - Quote: Priya S., Orthopedic surgeon, Charlotte · kicker $100,000 in Fenwick Row · “Every quarterly report counts the homes finished so far. I can watch the plan happen, two homes a month.” · Alt: Portrait of Priya S., orthopedic surgeon
 
 ### Harbor Oaks `/track-record/harbor-oaks` (new copy, 6 Dec)
-- Meta description: Harbor Oaks, Charleston: 76 apartments owned since 2024, every roof and window being replaced, paying 3.9% a year in cash so far against a 15% target IRR.
+- Meta description: Harbor Oaks, Charleston: 76 apartments since 2024, every roof and window being replaced, paying 3.9% a year.
 - H1: Harbor Oaks, *still being renovated*
 - Subheading: Charleston, South Carolina · since 2024
 - Lead: 76 apartments bought in 2024. We are replacing every roof and window before the next storm season, so the cash it pays is low for now, as the plan said it would be.
@@ -789,7 +789,7 @@ Hawthorne Flats is the approved copy (26 Nov). **The other 10 deals are new copy
 ## Disclosures `/disclosures` (new copy, 7 Dec)
 
 - Browser title: Disclosures · Ledgerstone Residential
-- Meta description: How Ledgerstone calculates its figures, the risks of investing in apartments, our fees and conflicts, and who can invest.
+- Meta description: How we calculate our figures, the risks of apartment investing, our fees and conflicts, and who can invest.
 
 ### Hero
 - Side label: Disclosures
@@ -844,7 +844,7 @@ If anything here is unclear, ask us. Write to Ledgerstone Residential Partners, 
 ## Privacy `/privacy` (new copy, 7 Dec)
 
 - Browser title: Privacy · Ledgerstone Residential
-- Meta description: What Ledgerstone collects when you book a call or invest, why we keep it, who sees it and how to have it deleted.
+- Meta description: What Ledgerstone collects when you book a call or invest, why, who sees it and how to have it deleted.
 
 ### Hero
 - Side label: Privacy
@@ -1001,3 +1001,4 @@ Three designed US Letter pages. Source: `design/pdf/deal-summary.html`, exported
 - 7 Dec 2026 (Zoltan): the deal summary PDF CTA has no button; the last line says "Book an intro call at ledgerstone-residential-partners.vercel.app/book" as plain text.
 - 7 Dec 2026 (Zoltan): the deal summary pop-up gets "Share with your CPA" (main button; Download the PDF becomes the outline button). It switches the pop-up to a form: your name and email, your CPA's name and email, and a message filled in for you ("Dear …, I'm looking at investing in Cedar Row …").
 - 8 Dec 2026: share images and link previews for every page (Zoltan asked): one card per page with the label, H1 and one line already on that page, plus the tagline and the site address. Browser titles and meta descriptions unchanged; each page already had its own.
+- 8 Dec 2026 (Zoltan, after an Open Graph checker): every share card gets the ink button Book an intro call. Titles at most 60 characters and descriptions at most 110: Home and Offering titles shortened, deal titles now [Deal], [city] instead of [Deal], [accent], and the descriptions of Offering, Track record, Guide, Disclosures, Privacy and all 11 deals shortened.

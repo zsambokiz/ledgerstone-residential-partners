@@ -9,7 +9,7 @@
     {
       "slug": "hawthorne-flats", "name": "Hawthorne Flats", "accent": "our first deal", "place": "Charlotte, North Carolina", "sold": true, "from": "2017", "to": "2022", "photo": "hawthorne-flats",
       "lead": "212 apartments near South End, bought from a family owner, renovated while residents stayed, and sold after five years above its target.",
-      "meta": "Hawthorne Flats, Charlotte: 212 apartments bought in 2017, renovated while residents stayed, sold in 2022 at 17.8% a year against a 15% target.",
+      "meta": "Hawthorne Flats, Charlotte: 212 apartments, renovated while residents stayed, sold in 2022 at 17.8% a year.",
       "figs": [["Actual return", "17.8%", "(IRR a year, target was 15%)"], ["Equity multiple", "2.1×", "($100,000 became $210,000)"], ["Held", "5 yrs", "(bought 2017, sold 2022)"], ["Bought for", "$18.4M", "($87k per unit)"], ["Sold for", "$29.6M", "(to a regional owner)"], ["Investors", "84", "(including the two partners)"]],
       "intro": "A well-built 1998 community with dated interiors and rents six years behind the street. The plan was simple and it mostly went to schedule.",
       "bought": [["Property", "three-storey garden buildings, built 1998", "212 units"], ["Purchase price", "", "$18.40M"], ["Renovation budget", "about $14,000 per unit", "$2.97M"], ["Closing costs, fee and reserves", "", "$1.13M"], ["Bank loan", "7 years fixed at 4.4%", "$15.70M"], ["Investors' equity", "", "$6.80M"]],
@@ -21,7 +21,7 @@
     {
       "slug": "brookline-commons", "name": "Brookline Commons", "accent": "capital back early", "place": "Durham, North Carolina", "sold": true, "from": "2018", "to": "2023", "photo": "brookline-commons",
       "lead": "264 apartments in a modern mid-rise close to Duke, bought from the developer after lease-up. A refinance in year three gave investors 40% of their money back early.",
-      "meta": "Brookline Commons, Durham: 264 apartments bought in 2018, 40% of capital returned early in year three, sold in 2023 at 14.1% a year against a 13% target.",
+      "meta": "Brookline Commons, Durham: 264 apartments, 40% of capital back in year three, sold in 2023 at 14.1% a year.",
       "figs": [["Actual return", "14.1%", "(IRR a year, target was 13%)"], ["Equity multiple", "1.8×", "($100,000 became $180,000)"], ["Held", "5 yrs", "(bought 2018, sold 2023)"], ["Bought for", "$26.1M", "($99k per unit)"], ["Sold for", "$36.9M", "(to a pension fund buyer)"], ["Investors", "126", "(40% of their capital back in 2021)"]],
       "intro": "A 2015 mid-rise that was well built but run by a developer who wanted to move on. We kept what worked, upgraded the interiors that were already tired and found income in empty space.",
       "bought": [["Property", "five-storey mid-rise, built 2015", "264 units"], ["Purchase price", "", "$26.10M"], ["Renovation budget", "about $12,600 per unit, 190 units", "$2.40M"], ["Closing costs, fee and reserves", "", "$1.30M"], ["Bank loan", "7 years fixed at 4.1%", "$19.60M"], ["Investors' equity", "", "$10.20M"]],
@@ -33,7 +33,7 @@
     {
       "slug": "larkspur-court", "name": "Larkspur Court", "accent": "a small deal, done well", "place": "Wilmington, North Carolina", "sold": true, "from": "2018", "to": "2024", "photo": "larkspur-court",
       "lead": "96 homes near the coast, bought when the owner retired. We renovated every one, added a pool and a dog park, and sold to a national owner after six years.",
-      "meta": "Larkspur Court, Wilmington: 96 homes bought in 2018, all renovated, sold in 2024 at 15.2% a year against a 13% target.",
+      "meta": "Larkspur Court, Wilmington: 96 homes, all renovated, sold in 2024 at 15.2% a year against a 13% target.",
       "figs": [["Actual return", "15.2%", "(IRR a year, target was 13%)"], ["Equity multiple", "2.2×", "($100,000 became $220,000)"], ["Held", "6 yrs", "(bought 2018, sold 2024)"], ["Bought for", "$11.8M", "($123k per unit)"], ["Sold for", "$19.9M", "(to a national owner)"], ["Investors", "52", "(our smallest group of investors)"]],
       "intro": "A tidy 1986 community whose owner had looked after the buildings but never the interiors. Small enough to renovate every home, close enough to the coast to need it.",
       "bought": [["Property", "two-storey garden buildings, built 1986", "96 units"], ["Purchase price", "", "$11.80M"], ["Renovation budget", "about $20,000 per unit", "$1.92M"], ["Closing costs, fee and reserves", "", "$0.58M"], ["Bank loan", "7 years fixed at 4.3%", "$9.40M"], ["Investors' equity", "", "$4.90M"]],
@@ -45,7 +45,7 @@
     {
       "slug": "mill-creek-apartments", "name": "Mill Creek Apartments", "accent": "the deal that fell short", "place": "Greensboro, North Carolina", "sold": true, "from": "2019", "to": "2024", "photo": "mill-creek-apartments", "below": true,
       "lead": "168 apartments bought in 2019. Insurance costs doubled and the roofs needed repairs our inspection missed. It returned 6.2% a year against an 11% target, and this page explains why.",
-      "meta": "Mill Creek Apartments, Greensboro: 168 apartments bought in 2019 and sold in 2024 at 6.2% a year, below its 11% target. What went wrong and what we changed.",
+      "meta": "Mill Creek Apartments, Greensboro: sold in 2024 at 6.2% a year, below its 11% target. What went wrong.",
       "figs": [["Actual return", "6.2%", "(IRR a year, target was 11%)"], ["Equity multiple", "1.3×", "($100,000 became $130,000)"], ["Held", "5 yrs", "(bought 2019, sold 2024)"], ["Bought for", "$14.2M", "($85k per unit)"], ["Sold for", "$17.6M", "(to a local owner)"], ["Investors", "61", "(told of every problem first)"]],
       "intro": "A 1984 community with good rents for the area and a light renovation plan. The plan was fine. What we missed was underneath it: the roofs, and how fast insurance would rise.",
       "bought": [["Property", "two-storey garden buildings, built 1984", "168 units"], ["Purchase price", "", "$14.20M"], ["Renovation budget", "about $10,700 per unit", "$1.80M"], ["Closing costs, fee and reserves", "", "$0.70M"], ["Bank loan", "7 years fixed at 4.2%", "$11.00M"], ["Investors' equity", "", "$5.70M"]],
@@ -58,7 +58,7 @@
     {
       "slug": "ashby-station", "name": "Ashby Station", "accent": "thirty empty homes", "place": "Charlotte, North Carolina", "sold": false, "from": "2020", "photo": "ashby-station",
       "lead": "124 apartments bought in 2020 from an owner who had left 30 of them empty. We let every empty home within a year, and it now pays investors ahead of plan.",
-      "meta": "Ashby Station, Charlotte: 124 apartments owned since 2020. Occupancy up from 76% to 96%, paying 7.4% a year in cash so far against a 14% target IRR.",
+      "meta": "Ashby Station, Charlotte: 124 apartments since 2020, occupancy up from 76% to 96%, paying 7.4% a year.",
       "figs": [["Cash paid a year", "7.4%", "(so far, target IRR 14%)"], ["Owned since", "2020", "(6 years so far)"], ["Bought for", "$19.6M", "($158k per unit)"], ["Homes", "124", "(built 2003)"], ["Occupancy now", "96%", "(76% when we bought)"], ["Investors", "96", "(paid every quarter since 2021)"]],
       "intro": "A sound 2003 community with a quarter of its homes empty, because the owner had stopped fixing them. The plan: fix the empty homes first, then the boilers.",
       "bought": [["Property", "three-storey buildings, built 2003", "124 units"], ["Purchase price", "", "$19.60M"], ["Renovation budget", "about $13,000 per unit", "$1.60M"], ["Closing costs, fee and reserves", "", "$0.90M"], ["Bank loan", "10 years fixed at 3.6%", "$14.40M"], ["Investors' equity", "", "$7.70M"]],
@@ -70,7 +70,7 @@
     {
       "slug": "wren-hollow", "name": "Wren Hollow", "accent": "a long hold in the mountains", "place": "Asheville, North Carolina", "sold": false, "from": "2021", "photo": "wren-hollow",
       "lead": "88 garden homes in a city that builds very few new ones. We renovated 60 homes and insulated every roof, and we plan to own it for seven years.",
-      "meta": "Wren Hollow, Asheville: 88 garden homes owned since 2021, 60 renovated and every roof insulated, paying 6.9% a year in cash so far against a 13% target IRR.",
+      "meta": "Wren Hollow, Asheville: 88 garden homes since 2021, 60 renovated, every roof insulated, paying 6.9% a year.",
       "figs": [["Cash paid a year", "6.9%", "(so far, target IRR 13%)"], ["Owned since", "2021", "(5 years so far)"], ["Bought for", "$13.9M", "($158k per unit)"], ["Homes", "88", "(built 1979)"], ["Occupancy now", "97%", "(93% when we bought)"], ["Investors", "61", "(plan: sell in 2028)"]],
       "intro": "An older garden community in a mountain city where new homes are scarce. Cold winters and thin roofs meant high bills and residents who moved on. That was the problem to fix.",
       "bought": [["Property", "one and two-storey garden homes, built 1979", "88 units"], ["Purchase price", "", "$13.90M"], ["Renovation budget", "60 homes and every roof", "$1.30M"], ["Closing costs, fee and reserves", "", "$0.60M"], ["Bank loan", "10 years fixed at 3.9%", "$10.20M"], ["Investors' equity", "", "$5.60M"]],
@@ -82,7 +82,7 @@
     {
       "slug": "granite-mill-lofts", "name": "Granite Mill Lofts", "accent": "a tobacco mill, lived in", "place": "Durham, North Carolina", "sold": false, "from": "2021", "photo": "granite-mill-lofts",
       "lead": "140 loft homes in a converted tobacco mill near downtown Durham. We repaired the brick and windows and turned 40 studios into the one-bedroom homes renters ask for.",
-      "meta": "Granite Mill Lofts, Durham: 140 loft homes in a converted tobacco mill, owned since 2021, paying 6.1% a year in cash so far against a 15% target IRR.",
+      "meta": "Granite Mill Lofts, Durham: 140 loft homes in a converted tobacco mill since 2021, paying 6.1% a year.",
       "figs": [["Cash paid a year", "6.1%", "(so far, target IRR 15%)"], ["Owned since", "2021", "(5 years so far)"], ["Bought for", "$27.2M", "($194k per unit)"], ["Homes", "140", "(mill built 1911, homes 2006)"], ["Occupancy now", "95%", "(90% when we bought)"], ["Investors", "134", "(our largest group of investors)"]],
       "intro": "A 1911 tobacco mill converted to lofts in 2006. Beautiful, but with too many studios for a city where young professionals now want a separate bedroom, and a facade that needed care.",
       "bought": [["Property", "converted mill, five floors", "140 units"], ["Purchase price", "", "$27.20M"], ["Renovation budget", "brick, windows and 40 conversions", "$3.40M"], ["Closing costs, fee and reserves", "", "$1.20M"], ["Bank loan", "10 years fixed at 4.0%", "$20.40M"], ["Investors' equity", "", "$11.40M"]],
@@ -94,7 +94,7 @@
     {
       "slug": "sable-point", "name": "Sable Point", "accent": "ready for the next flood", "place": "Wilmington, North Carolina", "sold": false, "from": "2022", "photo": "sable-point",
       "lead": "76 apartments close to the university and the river. We flood-proofed the ground floor and moved the electrics up, which lowered the insurance bill by a third.",
-      "meta": "Sable Point, Wilmington: 76 apartments owned since 2022, flood-proofed, insurance down by a third, paying 5.8% a year in cash so far against a 13% target IRR.",
+      "meta": "Sable Point, Wilmington: 76 apartments since 2022, flood-proofed, insurance down a third, paying 5.8% a year.",
       "figs": [["Cash paid a year", "5.8%", "(so far, target IRR 13%)"], ["Owned since", "2022", "(4 years so far)"], ["Bought for", "$12.4M", "($163k per unit)"], ["Homes", "76", "(built 1997)"], ["Occupancy now", "96%", "(92% when we bought)"], ["Investors", "49", "(plan: sell in 2029)"]],
       "intro": "A well-located 1997 community with one real risk: water. We bought it knowing the flood work would come first and the rent rises second.",
       "bought": [["Property", "three-storey buildings, built 1997", "76 units"], ["Purchase price", "", "$12.40M"], ["Renovation budget", "mostly flood protection", "$0.90M"], ["Closing costs, fee and reserves", "", "$0.50M"], ["Bank loan", "7 years fixed at 5.1%", "$8.60M"], ["Investors' equity", "", "$5.20M"]],
@@ -106,7 +106,7 @@
     {
       "slug": "quarry-ridge", "name": "Quarry Ridge", "accent": "homes for the Triangle", "place": "Raleigh, North Carolina", "sold": false, "from": "2022", "photo": "quarry-ridge",
       "lead": "96 apartments ten minutes from Research Triangle Park, where most residents work. We renovated 70 kitchens and kept rent rises below the city average to keep good residents.",
-      "meta": "Quarry Ridge, Raleigh: 96 apartments owned since 2022, 70 kitchens renovated, paying 6.3% a year in cash so far against a 14% target IRR.",
+      "meta": "Quarry Ridge, Raleigh: 96 apartments since 2022, 70 kitchens renovated, paying 6.3% a year in cash so far.",
       "figs": [["Cash paid a year", "6.3%", "(so far, target IRR 14%)"], ["Owned since", "2022", "(4 years so far)"], ["Bought for", "$22.1M", "($230k per unit)"], ["Homes", "96", "(built 2008)"], ["Occupancy now", "97%", "(93% when we bought)"], ["Investors", "88", "(plan: sell in 2029)"]],
       "intro": "A 2008 community full of engineers and researchers who stay if they are treated well. The plan was to earn more from each home without pushing good residents out.",
       "bought": [["Property", "three-storey buildings, built 2008", "96 units"], ["Purchase price", "", "$22.10M"], ["Renovation budget", "70 kitchens, lockers and chargers", "$1.50M"], ["Closing costs, fee and reserves", "", "$0.90M"], ["Bank loan", "7 years fixed at 5.3%", "$15.30M"], ["Investors' equity", "", "$9.20M"]],
@@ -118,7 +118,7 @@
     {
       "slug": "fenwick-row", "name": "Fenwick Row", "accent": "our first deal in South Carolina", "place": "Greenville, South Carolina", "sold": false, "from": "2023", "photo": "fenwick-row",
       "lead": "80 townhomes in a city where new employers keep arriving. We are renovating every home over three years, about two a month, and it pays investors while the work goes on.",
-      "meta": "Fenwick Row, Greenville SC: 80 townhomes owned since 2023, being renovated two a month, paying 5.2% a year in cash so far against a 14% target IRR.",
+      "meta": "Fenwick Row, Greenville SC: 80 townhomes since 2023, renovated two a month, paying 5.2% a year so far.",
       "figs": [["Cash paid a year", "5.2%", "(so far, target IRR 14%)"], ["Owned since", "2023", "(3 years so far)"], ["Bought for", "$18.9M", "($236k per unit)"], ["Homes", "80", "(townhomes, built 1999)"], ["Renovated so far", "64", "(of 80, two a month)"], ["Investors", "79", "(plan: sell in 2030)"]],
       "intro": "Our first property outside North Carolina, in a city with fast job growth. The townhomes were sound but unchanged since 1999, so the plan is a steady renovation, home by home.",
       "bought": [["Property", "two-storey townhomes, built 1999", "80 units"], ["Purchase price", "", "$18.90M"], ["Renovation budget", "about $22,500 per unit", "$1.80M"], ["Closing costs, fee and reserves", "", "$0.80M"], ["Bank loan", "7 years fixed at 6.0%", "$13.20M"], ["Investors' equity", "", "$8.30M"]],
@@ -130,7 +130,7 @@
     {
       "slug": "harbor-oaks", "name": "Harbor Oaks", "accent": "still being renovated", "place": "Charleston, South Carolina", "sold": false, "from": "2024", "photo": "harbor-oaks",
       "lead": "76 apartments bought in 2024. We are replacing every roof and window before the next storm season, so the cash it pays is low for now, as the plan said it would be.",
-      "meta": "Harbor Oaks, Charleston: 76 apartments owned since 2024, every roof and window being replaced, paying 3.9% a year in cash so far against a 15% target IRR.",
+      "meta": "Harbor Oaks, Charleston: 76 apartments since 2024, every roof and window being replaced, paying 3.9% a year.",
       "figs": [["Cash paid a year", "3.9%", "(so far, low by plan, target IRR 15%)"], ["Owned since", "2024", "(2 years so far)"], ["Bought for", "$25.4M", "($334k per unit)"], ["Homes", "76", "(built 2001)"], ["Buildings done", "6", "(of 9, new roofs and windows)"], ["Investors", "102", "(plan: sell in 2031)"]],
       "intro": "A well-located 2001 community near the harbour with tired roofs and single-glazed windows. We bought it to do that work first, and to raise rents only once it is done.",
       "bought": [["Property", "nine three-storey buildings, built 2001", "76 units"], ["Purchase price", "", "$25.40M"], ["Renovation budget", "every roof and window, then interiors", "$2.60M"], ["Closing costs, fee and reserves", "", "$1.00M"], ["Bank loan", "7 years fixed at 6.2%", "$17.80M"], ["Investors' equity", "", "$11.20M"]],
