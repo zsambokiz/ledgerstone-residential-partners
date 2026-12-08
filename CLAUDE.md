@@ -77,3 +77,5 @@ canvas copy (project/tokens.css) is updated in the same round: repo → canvas.
 - `npm run build`: static build into `dist/`
 - `npm run check:tokens`: list values outside the design system (`-- --strict` fails if any)
 - `npm run build:pdf`: export the deal summary PDF (`design/pdf/deal-summary.html` → `public/docs/`, needs Chrome). Run it after changing that page or a figure on it.
+- `npm run build:og`: make the share images (`design/og/og.html` → `public/og/<page>.jpg`, needs Chrome). Run it after changing a page's H1, a share line in `src/data/share.json` or a deal's first figure. `npm run build:og -- home` makes one.
+- `npm run build:icons`: make the favicon set (`scripts/build-icons.mjs` → `public/`).

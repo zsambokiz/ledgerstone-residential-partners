@@ -254,6 +254,25 @@ The canvas board "Wordmark" shows it large, on ink, in the nav and on a phone. T
 "Ledgerstone" only (no rule, no caps): Newsreader 400, -0.01em, paper on ink, `--text-wordmark` clamp(64px, 16.2vw, 234px)
 so it keeps the old width, cut at the bottom.
 
+### 5.8 Favicon and share images
+
+**Favicon (the mark):** the wordmark G cut to its first letter and its rule. A paper "L" (Newsreader 400, the nav's
+optical size, outlined so no font is needed) and a brass rule (`--detail`) as tall as the cap, on an ink square.
+Tab sizes (16 to 48px and favicon.svg) draw the mark larger and a touch heavier with a wider rule so it stays crisp;
+favicon.svg and .ico have the brand radius (2px at 32px); the Apple and Android icons are square (the phone rounds
+them) and the maskable icon sits inside the safe circle. Files in `public/`: favicon.svg, favicon.ico (16/32/48),
+apple-touch-icon.png (180), icon-192.png, icon-512.png, icon-maskable-512.png, site.webmanifest (theme ink,
+background paper). One source: `scripts/build-icons.mjs` (`npm run build:icons`).
+
+**Share image (Open Graph card):** one per page, 1200 x 630 JPG in `public/og/`, drawn at 600 x 315 and exported at 2x
+from `design/og/og.html` (`npm run build:og`, needs Chrome). Paper, left 61%: wordmark G at nav size; label
+(`--text-label` caps, forest); the page H1 in `--text-h3` Newsreader 300 with the *accent* in forest italic, balanced;
+one muted line (`--text-small`); deal pages add their first figure (`--text-h4`) over a `--line-strong` rule, with the
+rust "Below target" flag where it applies; foot in Plex Mono caps over a `--line` rule: tagline left, address right.
+Right 39%: the page's photo (deal pages: the deal's after/now photo) with the brand cut (staircase top-right
+`--space-8`/`--space-6`, notch bottom-left `--space-6`). Layout.astro adds canonical, og:* and twitter:* tags
+(summary_large_image) to every page; pages without their own card use the Home card.
+
 ## 6. House rules
 
 1. This file first: a design change is not done until the right section here says so.
@@ -273,6 +292,7 @@ so it keeps the old width, cut at the bottom.
 One dated line per design decision, from the canvas or the code. The sections above hold the current
 state; this log holds the history.
 
+- 8 Dec 2026 (Zoltan asked): favicon set and share images, new section 5.8. The favicon is the wordmark G cut to "L" and its brass rule on ink (replaces the default Astro icon). Every page, the 11 deal pages included, gets its own 1200 x 630 share card from one template (`design/og/og.html`), plus canonical, Open Graph and Twitter tags. No new tokens.
 - 2026-11-26: Design system v1 set up. All components moved onto tokens (token check: 315 → 0).
   Body text 15px → 16px for iPad reading. Type scale fitted to the built site: biggest heading
   116px → 92px, track record figures 76px → 64px. Spacing rounded to the 10-step scale.

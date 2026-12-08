@@ -1,0 +1,17 @@
+{
+  "_note": "Share images (Open Graph), one per page. Words: content/page-text.md \"Share images\". Deal pages are added from deals.json. Rebuild: npm run build:og",
+  "site": "https://ledgerstone.zoltanzsamboki.dev",
+  "tagline": "Real assets. Open books.",
+  "domain": "ledgerstone.zoltanzsamboki.dev",
+  "pages": [
+    { "key": "home", "path": "/", "label": "Minimum $50,000 per deal", "h1": "Apartment investing with the *books open*", "sub": "Accredited investors only. Quarterly distributions, typical hold 5 to 7 years.", "photo": "hero-facade.jpg" },
+    { "key": "offering", "path": "/offering", "label": "Current offering", "h1": "The numbers behind *the deal*", "sub": "Cedar Row Apartments · Raleigh, North Carolina", "photo": "cedar-row.jpg" },
+    { "key": "how-it-works", "path": "/how-it-works", "label": "How investing works", "h1": "How investing *works*", "sub": "Five steps from a first call to quarterly distributions.", "photo": "offering-terraces.jpg" },
+    { "key": "team", "path": "/team", "label": "Team", "h1": "Who you'll *talk to*", "sub": "Two partners, a small team and an independent advisory board.", "photo": "team-partners.jpg", "position": "72% center" },
+    { "key": "book", "path": "/book", "label": "Book an intro call", "h1": "Book an intro *call*", "sub": "30 minutes with a partner, by video or phone.", "photo": "office-charlotte.jpg" },
+    { "key": "track-record", "path": "/track-record", "label": "Track record", "h1": "Every deal, published with *its result*", "sub": "Eleven apartment communities across the Carolinas since 2017.", "photo": "past-deal-1.jpg" },
+    { "key": "guide", "path": "/guide", "label": "Investor guide", "h1": "How we invest: *an honest guide*", "sub": "Fees, taxes and risks in plain words, with real numbers.", "photo": "past-deal-2.jpg" },
+    { "key": "disclosures", "path": "/disclosures", "label": "Disclosures", "h1": "The fine print, *in plain words*", "sub": "What our figures mean, what can go wrong, and what we are paid.", "photo": "hero-facade.jpg", "position": "70% 60%" },
+    { "key": "privacy", "path": "/privacy", "label": "Privacy", "h1": "Your details, *kept to a minimum*", "sub": "We ask only for what we need. We never sell it.", "photo": "office-charlotte.jpg" }
+  ]
+}

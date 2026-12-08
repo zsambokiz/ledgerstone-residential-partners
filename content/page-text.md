@@ -121,6 +121,25 @@ Team only, between the two partners: **How we started**
 - Book page: Booking steps · each day button reads as "[Weekday] [date] December", e.g. Tuesday 1 December
 - Home testimonials dots: Testimonial pages
 
+### Share images and link previews (new 8 Dec)
+What a link to the site shows in Slack, iMessage, LinkedIn, X and search results. Each page's browser title and
+meta description (listed under each page below) are also its share title and share text. The share image is a card,
+1200 x 630 (`public/og/<page>.jpg`, made with `npm run build:og`; the words also live in `src/data/share.json`).
+- On every card: Wordmark (Ledgerstone | RESIDENTIAL / PARTNERS) · Foot: Real assets. Open books. · ledgerstone.zoltanzsamboki.dev
+- Alt (share image): the page's browser title
+- Card words (label · H1 · line under it):
+  - Home: Minimum $50,000 per deal · Apartment investing with the *books open* · Accredited investors only. Quarterly distributions, typical hold 5 to 7 years.
+  - Current offering: Current offering · The numbers behind *the deal* · Cedar Row Apartments · Raleigh, North Carolina
+  - How investing works: How investing works · How investing *works* · Five steps from a first call to quarterly distributions.
+  - Team: Team · Who you'll *talk to* · Two partners, a small team and an independent advisory board.
+  - Book an intro call: Book an intro call · Book an intro *call* · 30 minutes with a partner, by video or phone.
+  - Track record: Track record · Every deal, published with *its result* · Eleven apartment communities across the Carolinas since 2017.
+  - Investor guide: Investor guide · How we invest: *an honest guide* · Fees, taxes and risks in plain words, with real numbers.
+  - Disclosures: Disclosures · The fine print, *in plain words* · What our figures mean, what can go wrong, and what we are paid.
+  - Privacy: Privacy · Your details, *kept to a minimum* · We ask only for what we need. We never sell it.
+  - Each deal page (from deals.json): Case study · Sold in [year] (sold) or Case study · Ongoing since [year] (still owned) · the deal's H1 · [City, State] · [year] to [year] (sold) or · since [year] (owned) · then its first figure, e.g. **17.8%** Actual return (IRR a year, target was 15%) or **7.4%** Cash paid a year (so far, target IRR 14%). Mill Creek also gets the rust flag: Below target
+- Saved to a phone's home screen (site.webmanifest): name Ledgerstone Residential Partners · short name Ledgerstone · description Apartment investing with the books open.
+
 ---
 
 ## Home `/`
@@ -981,3 +1000,4 @@ Three designed US Letter pages. Source: `design/pdf/deal-summary.html`, exported
 - 7 Dec 2026 (Zoltan): new Cedar Row deal summary PDF (ends with a "Book an intro call" CTA) and its pop-up; "Deal summary" in the nav and footer opens it. Same day: two pages instead of one (too crowded), then three pages with more room at the bottom; the pop-up flips between the pages.
 - 7 Dec 2026 (Zoltan): the deal summary PDF CTA has no button; the last line says "Book an intro call at ledgerstone-residential-partners.vercel.app/book" as plain text.
 - 7 Dec 2026 (Zoltan): the deal summary pop-up gets "Share with your CPA" (main button; Download the PDF becomes the outline button). It switches the pop-up to a form: your name and email, your CPA's name and email, and a message filled in for you ("Dear …, I'm looking at investing in Cedar Row …").
+- 8 Dec 2026: share images and link previews for every page (Zoltan asked): one card per page with the label, H1 and one line already on that page, plus the tagline and the site address. Browser titles and meta descriptions unchanged; each page already had its own.

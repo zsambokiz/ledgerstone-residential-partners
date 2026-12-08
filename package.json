@@ -8,7 +8,9 @@
     "preview": "astro preview",
     "astro": "astro",
     "check:tokens": "node scripts/check-tokens.mjs",
-    "build:pdf": "node scripts/build-pdf.mjs"
+    "build:pdf": "node scripts/build-pdf.mjs",
+    "build:og": "node scripts/build-og.mjs",
+    "build:icons": "node scripts/build-icons.mjs"
   },
   "dependencies": {
     "astro": "^7.4.1",
