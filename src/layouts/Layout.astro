@@ -4,6 +4,8 @@ import '../styles/site.css';
 import { ClientRouter } from 'astro:transitions';
 import DealSummaryModal from '../components/DealSummaryModal.astro';
 import { cardFor, site } from '../data/share';
+import { readFileSync } from 'node:fs';
+import { createHash } from 'node:crypto';
 
 interface Props {
   title?: string;
@@ -20,7 +22,11 @@ const {
 // Canonical address and share (Open Graph) image: public/og/<key>.jpg, made by npm run build:og
 const path = Astro.url.pathname.replace(/\/+$/, '') || '/'; // no trailing slash, as in the site's own links
 const canonical = new URL(path, Astro.site ?? site).href;
-const ogImage = new URL(`/og/${cardFor(path).key}.jpg`, Astro.site ?? site).href;
+const ogFile = `/og/${cardFor(path).key}.jpg`;
+// ?v= is the image's own fingerprint: a new image gets a new address, so share checkers and
+// social sites fetch it again instead of showing their cached copy.
+const ogVersion = createHash('md5').update(readFileSync(`public${ogFile}`)).digest('hex').slice(0, 8);
+const ogImage = new URL(`${ogFile}?v=${ogVersion}`, Astro.site ?? site).href;
 ---
 
 <!doctype html>

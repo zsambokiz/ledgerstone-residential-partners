@@ -274,7 +274,8 @@ rule; foot over a `--line` rule: the site's ink button (`.btn` look: `--action`,
 descriptions at most 110 (copy file).
 Right 39%: the page's photo (deal pages: the deal's after/now photo) with the brand cut (staircase top-right
 `--space-8`/`--space-6`, notch bottom-left `--space-6`). Layout.astro adds canonical, og:* and twitter:* tags
-(summary_large_image) to every page; pages without their own card use the Home card.
+(summary_large_image) to every page; pages without their own card use the Home card. The image address ends in
+`?v=` and the image's fingerprint, so a changed card gets a new address and checkers fetch it fresh.
 
 ## 6. House rules
 
